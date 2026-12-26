@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ground: #080a0f;
+  --color-ground-2: #0d1018;
+  --color-card: #121722;
+  --color-raised: #1a2130;
+  --color-line: rgb(161 168 183 / 0.16);
+  --color-line-strong: rgb(161 168 183 / 0.32);
+  --color-ink: #ffffff;
+  --color-mute: #a1a8b7;
+  --color-blue: #477bff;
+  /* The accent, a shade deeper, so white text on it stays readable. */
+  --color-blue-deep: #3666f0;
+  --color-violet: #795cff;
+  --color-frost: #c9d5ff;
+  --font-sans: var(--font-mona), system-ui, "Segoe UI", sans-serif;
+  --breakpoint-nav: 70rem;
+  --breakpoint-3xl: 110rem;
+  --radius-control: 0.5rem;
+  --radius-panel: 0.875rem;
+  --ease-settle: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@layer base {
+  html {
+    background: var(--color-ground);
+    color: var(--color-ink);
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  /* Everything grows with very large screens instead of staying small in the middle. */
+  @media (min-width: 118rem) {
+    html { font-size: clamp(1rem, 0.85vw, 2rem); }
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+  h1, h2, h3, h4 { text-wrap: balance; }
+  p, li, dd { text-wrap: pretty; }
+  ::selection { background: rgb(71 123 255 / 0.45); }
+  :focus-visible { outline: 2px solid var(--color-frost); outline-offset: 3px; border-radius: 4px; }
+  button, summary, [role="tab"] { cursor: pointer; }
+}
+
+@utility shell {
+  width: 100%;
+  max-width: 94rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 4rem);
+}
+/* ARCYN's voice: Mona Sans set wide. */
+@utility display {
+  font-stretch: 116%;
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.022em;
+}
+@utility heading {
+  font-stretch: 112%;
+  font-weight: 650;
+  line-height: 1.15;
+  letter-spacing: -0.012em;
+}
+@utility section { padding-block: clamp(5rem, 10vw, 10rem); }
+
+@layer components {
+  .field {
+    width: 100%;
+    border-radius: var(--radius-control);
+    border: 1px solid var(--color-line-strong);
+    background: var(--color-ground-2);
+    padding: 0.75rem 0.9rem;
+    color: var(--color-ink);
+    transition: border-color 0.2s;
+  }
+  .field:hover { border-color: rgb(161 168 183 / 0.5); }
+  .field:focus-visible { outline-offset: 0; border-color: transparent; }
+  .field[aria-invalid="true"] { border-color: #ff8a8a; }
+  .field::placeholder { color: #7f8798; }
+
+  /* The product window: a screen with a lit upper edge. */
+  .window {
+    position: relative;
+    overflow: hidden;
+    border-radius: clamp(0.5rem, 0.9vw, 0.875rem);
+    background: var(--color-card);
+    box-shadow: 0 0 0 1px rgb(161 168 183 / 0.18), 0 2.5rem 6rem -1.5rem rgb(0 0 0 / 0.8);
+  }
+  .window::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--edge, #8fb0ff), transparent);
+    opacity: 0.8;
+  }
+
+  /* Text of an article. */
+  .prose { max-width: 68ch; font-size: 1.125rem; line-height: 1.7; color: #cfd5e3; }
+  .prose > * + * { margin-top: 1.25em; }
+  .prose h2 { margin-top: 2.2em; font-stretch: 112%; font-weight: 650; font-size: 1.5rem; line-height: 1.25; color: var(--color-ink); }
+  .prose h2 + * { margin-top: 0.6em; }
+  .prose h3 { margin-top: 1.8em; font-weight: 650; font-size: 1.2rem; color: var(--color-ink); }
+  .prose a { color: #a9c1ff; text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+  .prose a:hover { color: var(--color-ink); }
+  .prose ul, .prose ol { padding-left: 1.25em; }
+  .prose ul { list-style: disc; }
+  .prose ol { list-style: decimal; }
+  .prose li + li { margin-top: 0.4em; }
+  .prose strong { color: var(--color-ink); font-weight: 650; }
+  .prose code { font-size: 0.92em; background: var(--color-card); border-radius: 4px; padding: 0.15em 0.4em; }
+
+  .page-in { animation: page-in 0.45s var(--ease-settle); }
+  .shimmer { animation: shimmer 1.6s ease-in-out infinite; }
+
+  dialog::backdrop { background: rgb(4 5 9 / 0.72); }
+  dialog[open] { animation: dialog-in 0.22s var(--ease-settle); }
+  details summary::-webkit-details-marker { display: none; }
+}
+
+@keyframes page-in { from { opacity: 0; } }
+@keyframes shimmer { 50% { opacity: 0.45; } }
+@keyframes dialog-in { from { opacity: 0; transform: translateY(-0.75rem) scale(0.985); } }
+@keyframes float { 50% { transform: translateY(-0.6rem); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, ::before, ::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}

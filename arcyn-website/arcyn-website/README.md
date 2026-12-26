@@ -44,14 +44,14 @@ Open http://localhost:3000. Changes appear while you save.
 
 ### Publish a new version
 
-1. Put the installer in `public/files`, for example `ARCYN-Launcher-0.6.0-setup.exe`.
+1. Put the installer in `public/files`, for example `ARCYN-Launcher-0.7.0-setup.exe`.
 2. In `src/content/products.ts`, add a release at the top of the product's `releases`:
 
    ```ts
    {
-     version: "0.6.0",
+     version: "0.7.0",
      date: "2027-01-31",
-     installer: { url: "/files/ARCYN-Launcher-0.6.0-setup.exe", platform: "Windows" },
+     installer: { url: "/files/ARCYN-Launcher-0.7.0-setup.exe", platform: "Windows" },
      notes: [{ title: "What changed", text: "One sentence about it." }],
    },
    ```

@@ -21,6 +21,7 @@ export const products: Product[] = [
       { src: "/images/launcher/library.webp", alt: "The library page with a grid of game covers from several platforms", caption: "Library. Games from every platform you connect, with filters and search." },
       { src: "/images/launcher/game.webp", alt: "The page of one game with its cover, description, playtime and frames per second", caption: "Game page. Playtime, size, version and average frames per second." },
       { src: "/images/launcher/friends.webp", alt: "The friends page with people in a game, online and offline", caption: "Friends. Who is online on Steam and what they are playing." },
+      { src: "/images/launcher/stay.webp", alt: "The ARCYN Stay page, active for a game, with a ring counting down to the next input", caption: "ARCYN Stay. Active for a game, with the time until the next input." },
       { src: "/images/launcher/statistics.webp", alt: "The statistics page with totals, most played games and games per platform", caption: "Statistics. Where your hours went." },
       { src: "/images/launcher/controller-test.webp", alt: "The controller test bench showing every button of an Xbox controller as working", caption: "Controller test bench. Checks every button, both sticks and vibration." },
     ],
@@ -31,11 +32,11 @@ export const products: Product[] = [
       { title: "Playtime and frames per second", text: "Records how long you play and, with your permission, the average frames per second of each game.", state: "available" },
       { title: "My PC", text: "Shows how busy your processor, memory and graphics card are, and what fills your drives.", state: "available" },
       { title: "Steam friends", text: "Shows who is online and what they play. Chat and joining a game open in Steam.", state: "available" },
+      { title: "ARCYN Stay", text: "Keeps a game from disconnecting you for inactivity while you step away. It stays off in games with an anti-cheat system or a ban on automated input, and some games ignore it.", state: "available" },
       { title: "Controller test", text: "Stick Drift, a small arcade game with a test bench for Xbox and PlayStation controllers.", state: "available" },
       { title: "Ask about your library", text: "Type a question and get an answer from your own library. Connecting an AI provider is optional.", state: "available" },
       { title: "Make it yours", text: "Colors, shapes, layout and saved looks. The app speaks English and Spanish.", state: "available" },
-      { title: "ARCYN accounts", text: "One profile for your settings and library.", state: "planned" },
-      { title: "Friends and messages in ARCYN", text: "A friends list and conversations that don't depend on another platform.", state: "planned" },
+      { title: "Friends in ARCYN", text: "A friends list that doesn't depend on another platform.", state: "planned" },
       { title: "Automatic updates", text: "New versions that install without a visit to this website.", state: "planned" },
       { title: "More integrations", text: "Connections with other platforms and with future ARCYN applications.", state: "planned" },
     ],
@@ -58,6 +59,16 @@ export const products: Product[] = [
       "Installing a new version replaces the old one and keeps your library and settings.",
     ],
     releases: [
+      {
+        version: "0.6.2",
+        date: "2026-12-26",
+        installer: { url: "/files/ARCYN-Launcher-0.6.2-setup.exe", platform: "Windows" },
+        notes: [
+          { title: "ARCYN Stay", text: "Keeps a game from disconnecting you for inactivity while you step away. You activate it for the game that is open and choose the interval." },
+          { title: "Off where it could hurt you", text: "ARCYN Stay refuses games with an anti-cheat system or a ban on automated input, and asks you to check the rules of every other game once." },
+          { title: "Much lighter while it is open", text: "It looks the same and does far less drawing work while its window is open. Minimized, it gives memory back to your PC." },
+        ],
+      },
       {
         version: "0.5.0",
         date: "2026-12-26",

@@ -21,6 +21,7 @@ export const products: Product[] = [
       { src: "/images/launcher/library.webp", alt: "The library page with a grid of game covers from several platforms", caption: "Library. Games from every platform you connect, with filters and search." },
       { src: "/images/launcher/game.webp", alt: "The page of one game with its cover, description, playtime and frames per second", caption: "Game page. Playtime, size, version and average frames per second." },
       { src: "/images/launcher/friends.webp", alt: "The friends page with people in a game, online and offline", caption: "Friends. Who is online on Steam and what they are playing." },
+      { src: "/images/launcher/capture.webp", alt: "The ARCYN Capture page with buttons to record and take a screenshot, and a grid of recordings and screenshots", caption: "ARCYN Capture. Record a game, and find everything you captured." },
       { src: "/images/launcher/stay.webp", alt: "The ARCYN Stay page, active for a game, with a ring counting down to the next input", caption: "ARCYN Stay. Active for a game, with the time until the next input." },
       { src: "/images/launcher/statistics.webp", alt: "The statistics page with totals, most played games and games per platform", caption: "Statistics. Where your hours went." },
       { src: "/images/launcher/controller-test.webp", alt: "The controller test bench showing every button of an Xbox controller as working", caption: "Controller test bench. Checks every button, both sticks and vibration." },
@@ -28,10 +29,14 @@ export const products: Product[] = [
     features: [
       { title: "One library for ten platforms", text: "Reads games from Steam, Epic Games, GOG Galaxy, Ubisoft Connect, EA app, Xbox, Battle.net, Amazon Games, itch.io and Riot Client.", state: "available" },
       { title: "Organize and search", text: "Favorites, hidden games, filters, your own game names, and a search that opens with Ctrl K.", state: "available" },
-      { title: "Launch from anywhere", text: "A small overlay opens over your desktop with a shortcut and starts any game.", state: "available" },
+      { title: "Launch from anywhere", text: "A small window opens over your desktop with a shortcut and starts any game.", state: "available" },
       { title: "Playtime and frames per second", text: "Records how long you play and, with your permission, the average frames per second of each game.", state: "available" },
       { title: "My PC", text: "Shows how busy your processor, memory and graphics card are, and what fills your drives.", state: "available" },
       { title: "Steam friends", text: "Shows who is online and what they play. Chat and joining a game open in Steam.", state: "available" },
+      { title: "ARCYN Capture", text: "Records games as MP4 or MKV with the encoder on your graphics card: NVIDIA NVENC, AMD AMF or Intel Quick Sync. Without one, the processor does it. New in 0.9.0 and still being tried on different graphics cards.", state: "available" },
+      { title: "Instant Replay and screenshots", text: "Saves the last 15 seconds to 10 minutes with one shortcut, and takes screenshots with another. Both are your own shortcuts to choose.", state: "available" },
+      { title: "ARCYN Overlay", text: "Frames per second and how busy your PC is, on top of a borderless or windowed game. Nothing is loaded into the game.", state: "available" },
+      { title: "Light while you play", text: "Closes its own window while a game covers it, which gives most of its memory back. The Performance Monitor shows what the launcher itself uses.", state: "available" },
       { title: "ARCYN Stay", text: "Keeps a game from disconnecting you for inactivity while you step away. It stays off in games with an anti-cheat system or a ban on automated input, and some games ignore it.", state: "available" },
       { title: "Controller test", text: "Stick Drift, a small arcade game with a test bench for Xbox and PlayStation controllers.", state: "available" },
       { title: "Ask about your library", text: "Type a question and get an answer from your own library. Connecting an AI provider is optional.", state: "available" },
@@ -50,7 +55,8 @@ export const products: Product[] = [
     ],
     requirements: [
       ["Operating system", "Windows 10 or 11, 64-bit"],
-      ["Disk space", "About 15 MB, plus game artwork"],
+      ["Disk space", "About 15 MB, plus game artwork and what you record"],
+      ["Recording", "A graphics card with a video encoder is best. Recording only the game's sound needs Windows 11."],
       ["Other software", "Microsoft Edge WebView2, already part of most Windows PCs. The installer adds it if it is missing."],
       ["Internet", "Optional. Needed for artwork, descriptions, Steam friends and updates."],
     ],
@@ -59,6 +65,26 @@ export const products: Product[] = [
       "Installing a new version replaces the old one and keeps your library and settings. From 0.7.0 on, the launcher can do this by itself when you agree.",
     ],
     releases: [
+      {
+        version: "0.9.0",
+        date: "2026-12-26",
+        installer: { url: "/files/ARCYN-Launcher-0.9.0-setup.exe", platform: "Windows" },
+        notes: [
+          { title: "ARCYN Capture, on NVIDIA and AMD Radeon", text: "Record games with the encoder on your own graphics card: NVENC on GeForce, AMF on Radeon, Quick Sync on Intel. The launcher finds it by itself, and without one the processor does it." },
+          { title: "Save what already happened", text: "Instant Replay keeps the last 15 seconds to 10 minutes while you play. One shortcut turns them into a video. It is off until you turn it on." },
+          { title: "Screenshots and a library", text: "Everything you capture is on one page, where you can watch, copy, rename or delete it." },
+          { title: "Your sound, your choice", text: "Everything you hear or only the game, with your microphone on its own track if you want. The microphone is off until you choose one." },
+          { title: "What it can't do yet", text: "The mouse pointer isn't recorded, and HDR games come out in standard colors." },
+        ],
+      },
+      {
+        version: "0.8.0",
+        notes: [
+          { title: "ARCYN Overlay", text: "Frames per second, processor, graphics card, memory and time played on top of your game." },
+          { title: "Lightweight Mode", text: "While you play, the launcher closes the browser engine that draws its window, which is most of its memory, and opens again where you left it." },
+          { title: "Performance Monitor", text: "Shows what the launcher itself costs your PC." },
+        ],
+      },
       {
         version: "0.7.0",
         date: "2026-12-26",

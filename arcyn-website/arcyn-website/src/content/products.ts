@@ -36,8 +36,8 @@ export const products: Product[] = [
       { title: "Controller test", text: "Stick Drift, a small arcade game with a test bench for Xbox and PlayStation controllers.", state: "available" },
       { title: "Ask about your library", text: "Type a question and get an answer from your own library. Connecting an AI provider is optional.", state: "available" },
       { title: "Make it yours", text: "Colors, shapes, layout and saved looks. The app speaks English and Spanish.", state: "available" },
+      { title: "Updates inside the launcher", text: "Tells you when there is a newer version and installs it when you say so. Every update carries ARCYN's signature.", state: "available" },
       { title: "Friends in ARCYN", text: "A friends list that doesn't depend on another platform.", state: "planned" },
-      { title: "Automatic updates", text: "New versions that install without a visit to this website.", state: "planned" },
       { title: "More integrations", text: "Connections with other platforms and with future ARCYN applications.", state: "planned" },
     ],
     technical: [
@@ -52,13 +52,22 @@ export const products: Product[] = [
       ["Operating system", "Windows 10 or 11, 64-bit"],
       ["Disk space", "About 15 MB, plus game artwork"],
       ["Other software", "Microsoft Edge WebView2, already part of most Windows PCs. The installer adds it if it is missing."],
-      ["Internet", "Optional. Needed for artwork, descriptions and Steam friends."],
+      ["Internet", "Optional. Needed for artwork, descriptions, Steam friends and updates."],
     ],
     notes: [
       "The installer isn't digitally signed yet, so Windows may show a warning before it runs. You can compare the file with the SHA-256 value on this page.",
-      "Installing a new version replaces the old one and keeps your library and settings.",
+      "Installing a new version replaces the old one and keeps your library and settings. From 0.7.0 on, the launcher can do this by itself when you agree.",
     ],
     releases: [
+      {
+        version: "0.7.0",
+        date: "2026-12-26",
+        installer: { url: "/files/ARCYN-Launcher-0.7.0-setup.exe", platform: "Windows" },
+        notes: [
+          { title: "Updates without the website", text: "The launcher tells you when there is a newer version, shows what changed and installs it when you press Update now. Versions before 0.7.0 can't do this, so this one has to be downloaded here." },
+          { title: "Checked before it runs", text: "Every update carries ARCYN's signature. A file that was changed on the way is deleted, never opened." },
+        ],
+      },
       {
         version: "0.6.2",
         date: "2026-12-26",

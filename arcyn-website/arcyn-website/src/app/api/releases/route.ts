@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { siteUrl } from "@/config/site";
 import { downloadable, downloadHref, getProducts } from "@/lib/catalog";
-import { installerFacts } from "@/lib/installers";
+import { checkUpdateFile, installerFacts } from "@/lib/installers";
 
 export const dynamic = "force-static";
 
@@ -12,6 +12,7 @@ export async function GET() {
     products.map(async (p) => {
       const release = downloadable(p);
       const facts = release && (await installerFacts(release));
+      if (release && facts && p.slug === "launcher") await checkUpdateFile(release, facts);
       return release && facts ? { product: p.slug, name: p.name, version: release.version, date: release.date ?? null, platform: release.installer.platform, size: facts.size, sha256: facts.sha256, url: `${siteUrl()}${downloadHref(p, release.version)}`, changelog: `${siteUrl()}/products/${p.slug}#changelog` } : null;
     }),
   );

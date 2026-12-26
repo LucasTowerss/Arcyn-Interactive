@@ -26,3 +26,18 @@ export async function installerFacts(release: Release): Promise<InstallerFacts |
   });
   return { fileName, size: bytes.byteLength, sha256: createHash("sha256").update(bytes).digest("hex") };
 }
+
+/**
+ * Installed launchers read `public/updates/launcher.json` to find new versions. It is made by
+ * `scripts/sign-update.mjs` in the launcher's project. If it doesn't describe the newest release,
+ * the build stops, because every launcher would refuse the download.
+ */
+export async function checkUpdateFile(release: Release, facts: InstallerFacts): Promise<void> {
+  const text = await readFile(path.join(process.cwd(), "public", "updates", "launcher.json"), "utf8").catch(() => {
+    throw new Error("public/updates/launcher.json is missing. Create it with scripts/sign-update.mjs in the launcher's project.");
+  });
+  const { version, size, sha256 } = JSON.parse(JSON.parse(text).payload) as { version: string; size: number; sha256: string };
+  if (version !== release.version || size !== facts.size || sha256 !== facts.sha256) {
+    throw new Error(`public/updates/launcher.json is for ${version}, but it doesn't match the installer of ARCYN Launcher ${release.version}. Sign the new installer with scripts/sign-update.mjs.`);
+  }
+}

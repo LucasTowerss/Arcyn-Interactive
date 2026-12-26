@@ -42,21 +42,33 @@ Open http://localhost:3000. Changes appear while you save.
 | Colors and type | `src/app/globals.css` |
 | Privacy policy and terms | `src/app/privacy/page.tsx`, `src/app/terms/page.tsx` |
 
-### Publish a new version
+### Publish a new version of ARCYN Launcher
 
-1. Put the installer in `public/files`, for example `ARCYN-Launcher-0.7.0-setup.exe`.
-2. In `src/content/products.ts`, add a release at the top of the product's `releases`:
+Installed launchers look at `public/updates/launcher.json` to find new versions, so it has to be signed together with the installer.
+
+1. In the launcher's project, with your private signing key:
+
+   ```
+   ARCYN_UPDATE_KEY=/path/to/arcyn-update.key node scripts/sign-update.mjs path/to/ARCYN-setup.exe path/to/this/website
+   ```
+
+   It copies the installer into `public/files` and writes `public/updates/launcher.json`. Never put the private key in this folder.
+2. In `src/content/products.ts`, add a release at the top of the launcher's `releases`:
 
    ```ts
    {
-     version: "0.7.0",
+     version: "0.8.0",
      date: "2027-01-31",
-     installer: { url: "/files/ARCYN-Launcher-0.7.0-setup.exe", platform: "Windows" },
+     installer: { url: "/files/ARCYN-Launcher-0.8.0-setup.exe", platform: "Windows" },
      notes: [{ title: "What changed", text: "One sentence about it." }],
    },
    ```
 
-3. Commit and push. Size and SHA-256 are read from the file. If the file is missing, the build stops and says so.
+3. Commit and push everything together. Size and SHA-256 are read from the file. If the file is missing, or the signed file belongs to another version, the build stops and says so.
+
+Other products need no signed file: put the installer in `public/files` and add the release.
+
+Launchers have this website's address built in. If you move to another domain, keep `arcyn-interactive.vercel.app` working too.
 
 GitHub refuses files over 100 MB. Host larger installers elsewhere, such as GitHub Releases, and use the complete `https://` address with `size` (in bytes) and `sha256`.
 

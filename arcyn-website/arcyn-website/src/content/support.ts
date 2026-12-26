@@ -5,7 +5,7 @@ export const support: { id: string; topic: string; questions: { id: string; ques
     topic: "Installing ARCYN Launcher",
     questions: [
       { id: "windows-warning", question: "Windows says it protected my PC. What now?", answer: "Windows shows this for installers without a digital signature, and ARCYN Launcher doesn't have one yet. Download it only from this website. You can compare the file with the SHA-256 value in the download center: in PowerShell, run Get-FileHash followed by the file's name. If the values match and you want to continue, choose More info, then Run anyway." },
-      { id: "update", question: "How do I update?", answer: "Download the newest version and run it. It replaces the version you have and keeps your library, settings and keys. The launcher doesn't look for new versions by itself yet." },
+      { id: "update", question: "How do I update?", answer: "From version 0.7.0 on, the launcher tells you when there is a newer one, and Update now installs it. You can also look yourself in Settings, under About. If you have an older version, download the newest one here and run it. Either way, your library, settings and keys are kept." },
       { id: "remove", question: "How do I remove it?", answer: "Open Settings in Windows, then Apps, find ARCYN and choose Uninstall. Your games aren't touched." },
       { id: "systems", question: "Does it run on Windows 7, macOS or Linux?", answer: "No. ARCYN Launcher needs Windows 10 or 11, 64-bit." },
     ],

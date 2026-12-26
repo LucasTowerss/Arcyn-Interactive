@@ -24,6 +24,7 @@ export default function Privacy() {
         <li>It reads information from a gaming platform only after you allow that platform.</li>
         <li>It never asks for the password of a gaming platform. Keys you add yourself are kept in Windows Credential Manager.</li>
         <li>To show artwork and descriptions, it contacts the platforms and stores the games come from. You can turn this off.</li>
+        <li>It asks this website whether there is a newer version when it opens and every few hours. The request contains the version you use and, like every request, your IP address. You can turn this off in its settings, under About.</li>
         <li>If you connect an AI provider, your questions and the details needed to answer them go to that provider, under its own terms.</li>
       </ul>
       <h2>Your choices</h2>

@@ -10,7 +10,7 @@ export default function Privacy() {
     <LegalPage title="PRIVACY POLICY">
       <p>This page explains what ARCYN Interactive does with your data when you visit this website and when you use ARCYN Launcher.</p>
       <h2>This website</h2>
-      <p>The website doesn’t use cookies, advertising or visitor tracking, and it has no user accounts. Fonts and pictures come from the website itself.</p>
+      <p>The website doesn’t use cookies, advertising or visitor tracking, and you don’t need an account to use it. Fonts and pictures come from the website itself.</p>
       <p>Like every website, it runs on servers that receive your IP address and browser type with each request. The hosting provider may keep this for a limited time to operate and protect the service.</p>
       <h2>Contact form</h2>
       {mailReady() ? (
@@ -18,9 +18,19 @@ export default function Privacy() {
       ) : (
         <p>The contact form isn’t enabled yet, so it doesn’t send or save anything.</p>
       )}
+      <h2>ARCYN account</h2>
+      <p>An account is optional. If you create one, we store:</p>
+      <ul>
+        <li>Your email address, the name you give, and your password in a form that can’t be read back.</li>
+        <li>What you let ARCYN Launcher save: your preferences and personalization, the games you marked as favorite or hidden, the names you gave them, and which game you played when. You can turn off each of these in the launcher.</li>
+      </ul>
+      <p>We use this only to provide the account: to sign you in, to give your launcher its settings back, and to send emails about the account itself. We don’t sell it or use it for advertising.</p>
+      <p>The accounts run on Supabase, a database service, on servers in the United States. Supabase also keeps technical records such as IP addresses and sign-in times for a limited time to protect the service.</p>
+      <p>On this website, being signed in lasts until you close the tab. It is remembered in your browser’s storage, not in a cookie.</p>
+      <p>You can download or delete everything at any time on <Link href="/account">the account page</Link>. Deleting works at once. Backups of the database can keep a copy for a limited time.</p>
       <h2>ARCYN Launcher</h2>
       <ul>
-        <li>Your library, settings and playtime are stored on your PC. The launcher doesn’t send them to us.</li>
+        <li>Your library, settings and playtime are stored on your PC. The launcher sends them to us only if you sign in to an ARCYN account, as described above.</li>
         <li>It reads information from a gaming platform only after you allow that platform.</li>
         <li>It never asks for the password of a gaming platform. Keys you add yourself are kept in Windows Credential Manager.</li>
         <li>To show artwork and descriptions, it contacts the platforms and stores the games come from. You can turn this off.</li>

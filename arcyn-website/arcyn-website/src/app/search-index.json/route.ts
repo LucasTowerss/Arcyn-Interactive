@@ -17,6 +17,7 @@ export async function GET() {
     { title: "About Us", text: "Who we are and who founded ARCYN", href: "/about", group: "Resources", words: "company story founder lucas torres values mission meaning" },
     { title: "Our Vision", text: "One ecosystem of independent applications", href: "/vision", group: "Resources", words: "future diagram roadmap" },
     { title: "Contact", text: "General, technical and business inquiries, partnerships and feedback", href: "/contact", group: "Resources", words: "email message help" },
+    { title: "Account", text: "Create an ARCYN account, sign in or change your password", href: "/account", group: "Resources", words: "login register sign up email password delete" },
     { title: "Support", text: "Answers about installing and using ARCYN applications", href: "/support", group: "Resources", words: "help faq questions" },
     ...support.flatMap((t) => t.questions.map((q): SearchEntry => ({ title: q.question, text: q.answer, href: `/support#${q.id}`, group: "Resources", words: t.topic }))),
     { title: "Privacy Policy", text: "What this website and ARCYN Launcher do with data", href: "/privacy", group: "Resources", words: "cookies tracking" },

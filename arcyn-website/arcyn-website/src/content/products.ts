@@ -40,6 +40,7 @@ export const products: Product[] = [
       { title: "ARCYN Stay", text: "Keeps a game from disconnecting you for inactivity while you step away. It stays off in games with an anti-cheat system or a ban on automated input, and some games ignore it.", state: "available" },
       { title: "Controller test", text: "Stick Drift, a small arcade game with a test bench for Xbox and PlayStation controllers.", state: "available" },
       { title: "Ask about your library", text: "Type a question and get an answer from your own library. Connecting an AI provider is optional.", state: "available" },
+      { title: "ARCYN account", text: "Optional and free. Keeps your preferences, looks, shortcuts, favorites and playtime, and brings them back on every PC where you sign in. New in 0.10.0: accounts are just opening, and not every email address is accepted yet.", state: "available" },
       { title: "Make it yours", text: "Colors, shapes, layout and saved looks. The app speaks English and Spanish.", state: "available" },
       { title: "Updates inside the launcher", text: "Tells you when there is a newer version and installs it when you say so. Every update carries ARCYN's signature.", state: "available" },
       { title: "Friends in ARCYN", text: "A friends list that doesn't depend on another platform.", state: "planned" },
@@ -48,7 +49,7 @@ export const products: Product[] = [
     technical: [
       ["Type", "Native Windows application"],
       ["Built with", "Tauri, Rust, React and TypeScript"],
-      ["Your data", "Stored on your PC in a local database"],
+      ["Your data", "Stored on your PC in a local database, and in your ARCYN account if you make one"],
       ["Keys you add", "Kept in Windows Credential Manager"],
       ["Languages", "English, Spanish"],
       ["Installer", "Per user, no administrator rights needed"],
@@ -58,13 +59,23 @@ export const products: Product[] = [
       ["Disk space", "About 15 MB, plus game artwork and what you record"],
       ["Recording", "A graphics card with a video encoder is best. Recording only the game's sound needs Windows 11."],
       ["Other software", "Microsoft Edge WebView2, already part of most Windows PCs. The installer adds it if it is missing."],
-      ["Internet", "Optional. Needed for artwork, descriptions, Steam friends and updates."],
+      ["Internet", "Optional. Needed for artwork, descriptions, Steam friends, updates and an ARCYN account."],
     ],
     notes: [
       "The installer isn't digitally signed yet, so Windows may show a warning before it runs. You can compare the file with the SHA-256 value on this page.",
       "Installing a new version replaces the old one and keeps your library and settings. From 0.7.0 on, the launcher can do this by itself when you agree.",
     ],
     releases: [
+      {
+        version: "0.10.0",
+        date: "2026-12-26",
+        installer: { url: "/files/ARCYN-Launcher-0.10.0-setup.exe", platform: "Windows" },
+        notes: [
+          { title: "ARCYN accounts", text: "Create a free account with your email. Your preferences, looks, layouts and shortcuts are saved to it and come back on any PC where you sign in. The launcher works without one, too." },
+          { title: "Your library remembers you", text: "Favorites, hidden games, your own names and your playtime are kept too, and added up over all your PCs." },
+          { title: "What stays with you", text: "API keys, folders, screenshots and recordings never leave your PC. You choose what is saved, and you can delete the account and everything in it at any time." },
+        ],
+      },
       {
         version: "0.9.0",
         date: "2026-12-26",

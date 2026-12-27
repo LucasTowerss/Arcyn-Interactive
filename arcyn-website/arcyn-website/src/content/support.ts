@@ -24,6 +24,16 @@ export const support: { id: string; topic: string; questions: { id: string; ques
     ],
   },
   {
+    id: "account",
+    topic: "ARCYN account",
+    questions: [
+      { id: "account-need", question: "Do I need an account?", answer: "No. ARCYN Launcher works without one. An account keeps your preferences, looks, shortcuts, favorites and playtime, so they come back on another PC or after installing Windows again." },
+      { id: "account-email", question: "The email with the link doesn't arrive. What can I do?", answer: "Look in the spam folder first. If it isn't there, open the account page or the launcher and send it again. Links work once and only for a short time, so use the newest one." },
+      { id: "account-saved", question: "What is saved in my account?", answer: "Your preferences and personalization, favorites, hidden games, the names you gave games, and when you played. API keys, folders, screenshots, recordings and anything about your Steam or other platform accounts stay on your PC." },
+      { id: "account-delete", question: "How do I delete my account?", answer: "On the account page of this website, or in the launcher in Settings, under Account. It needs your password, works at once and can't be undone. Your PCs keep their own copy of your settings." },
+    ],
+  },
+  {
     id: "products",
     topic: "Other products",
     questions: [

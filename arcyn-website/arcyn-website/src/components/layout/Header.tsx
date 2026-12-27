@@ -1,6 +1,6 @@
 "use client";
 
-import { Menu, Search, X } from "lucide-react";
+import { CircleUserRound, Menu, Search, X } from "lucide-react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -73,6 +73,9 @@ export function Header() {
           <button type="button" aria-label="Search" title="Search (Ctrl K)" onClick={() => setSearching(true)} className="grid size-11 place-items-center rounded-control text-mute transition-colors hover:bg-white/[0.07] hover:text-white">
             <Search className="size-5" aria-hidden="true" />
           </button>
+          <Link href="/account" aria-label="Account" title="Account" aria-current={isHere("/account") ? "page" : undefined} className={cx("hidden size-11 min-[24rem]:grid place-items-center rounded-control transition-colors hover:bg-white/[0.07] hover:text-white", isHere("/account") ? "text-white" : "text-mute")}>
+            <CircleUserRound className="size-5" aria-hidden="true" />
+          </Link>
           <div className="hidden sm:block">
             <ButtonLink href="/products" className="tracking-wide">
               EXPLORE PRODUCTS
@@ -93,7 +96,7 @@ export function Header() {
         </div>
         <nav aria-label="Menu" className="shell pt-4 pb-10">
           <ul>
-            {navigation.map((n) => (
+            {[...navigation, { label: "Account", href: "/account" }].map((n) => (
               <li key={n.href} className="border-b border-line">
                 <Link href={n.href} onClick={() => setOpen(false)} aria-current={isHere(n.href) ? "page" : undefined} className={cx("heading flex items-center justify-between py-4 text-[1.625rem]", isHere(n.href) ? "text-white" : "text-mute")}>
                   {n.label}

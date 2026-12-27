@@ -13,6 +13,8 @@ export const site = {
   },
   /** Only real profiles belong here. While the list is empty, the footer leaves the section out. */
   social: [] as { name: string; url: string }[],
+  /** Set to false once confirmation emails reach everyone (Supabase, Authentication, SMTP Settings). */
+  accountsOpening: true,
   /** When the privacy policy and the terms last changed. */
   legalUpdated: "2026-12-26",
 } as const;

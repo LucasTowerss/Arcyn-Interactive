@@ -9,7 +9,7 @@ export async function Footer() {
   const groups: { title: string; links: { label: string; href: string }[] }[] = [
     { title: "Company", links: [{ label: "About Us", href: "/about" }, { label: "Our Vision", href: "/vision" }, { label: "Contact", href: "/contact" }] },
     { title: "Products", links: products.map((p) => ({ label: p.name, href: `/products/${p.slug}` })) },
-    { title: "Resources", links: [{ label: "Downloads", href: "/downloads" }, { label: "News", href: "/news" }, { label: "Support", href: "/support" }, { label: "Privacy Policy", href: "/privacy" }, { label: "Terms of Service", href: "/terms" }] },
+    { title: "Resources", links: [{ label: "Downloads", href: "/downloads" }, { label: "News", href: "/news" }, { label: "Support", href: "/support" }, { label: "Account", href: "/account" }, { label: "Privacy Policy", href: "/privacy" }, { label: "Terms of Service", href: "/terms" }] },
     ...(site.social.length ? [{ title: "Social", links: site.social.map((s) => ({ label: s.name, href: s.url })) }] : []),
   ];
   return (

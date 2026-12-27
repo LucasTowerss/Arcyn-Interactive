@@ -184,7 +184,7 @@ export const products: Product[] = [
       { title: "What sets the pace", text: "Tells whether the processor or the graphics card limits a game, or neither.", state: "available" },
       { title: "Intelligence", text: "Learns what is normal for your PC and tells you when something changes, like a game that got slower or a card that runs hotter. Every finding says how sure it is. What it learns stays on your PC.", state: "available" },
       { title: "Latency and stutters", text: "Shows when a recorded game stuttered and what happened at that moment. It names what an app cannot measure, like the way from the mouse to the screen.", state: "available" },
-      { title: "Debloat", text: "Finds the apps that came with Windows and removes only what you confirm. Windows itself, drivers and security are out of reach. It checks that an app is really gone and offers it back.", state: "available" },
+      { title: "Debloat", text: "Finds the apps that came with Windows and removes only what you confirm. It asks Windows what is a part of the system, a driver or protection, and keeps those out of reach. It checks that an app is really gone and offers it back.", state: "available" },
       { title: "Boost", text: "Findings from real readings: power plan, background programs, startup. You review every change, and each one can be undone.", state: "available" },
       { title: "Gaming Mode", text: "Applies a profile when a game starts and puts everything back when it ends.", state: "available" },
       { title: "Rules", text: "Does what you set when a game starts, memory runs short or a card stays hot, and puts it back afterwards. A rule never closes programs or tunes hardware.", state: "available" },
@@ -222,6 +222,17 @@ export const products: Product[] = [
       "Installing a new version replaces the old one and keeps your settings. From 1.2.0 on, the app can do this by itself when you agree.",
     ],
     releases: [
+      {
+        version: "2.0.1",
+        date: "2026-12-27",
+        installer: { url: "/files/Arcyn-Performance-2.0.1-setup.exe", platform: "Windows" },
+        picture: "/images/performance-2/debloat.webp",
+        notes: [
+          { title: "Debloat knows better what belongs to Windows", text: "Arcyn now asks Windows about every app: who signed it, where it lies, what needs it, and whether it belongs to a driver or protects the PC. Parts of Windows can no longer be selected, even ones Arcyn has never seen." },
+          { title: "Tools of Windows are protected", text: "Photos, Notepad, Snipping Tool, Terminal and others cannot be removed by accident. A switch in Debloat under Options allows it." },
+          { title: "How Arcyn knows", text: "Open an app in the list to see what its category is based on." },
+        ],
+      },
       {
         version: "2.0.0",
         date: "2026-12-27",

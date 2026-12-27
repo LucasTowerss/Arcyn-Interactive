@@ -41,10 +41,10 @@ export default function Privacy() {
       </ul>
       <h2>Arcyn Performance</h2>
       <ul>
-        <li>Readings of your PC, game sessions, benchmark results and conversations are stored on your PC and are never sent to us.</li>
-        <li>If you connect an AI provider and ask a question, the question goes to that provider, together with readings of your PC if you leave sharing on. Names of programs go along only if you allow it. The provider’s own terms apply.</li>
+        <li>Readings of your PC, what Arcyn Intelligence learns from them, game sessions, benchmark results, rules, messages, the list of removed apps and conversations are stored on your PC and are never sent to us.</li>
+        <li>If you connect an AI provider and ask a question, the question goes to that provider, together with readings of your PC if you leave sharing on. These include averages of past days, driver versions, and crashes and errors that Windows recorded. Names of programs go along only if you allow it. You can see the exact text in the settings. The provider’s own terms apply.</li>
         <li>Keys you add are kept in Windows Credential Manager.</li>
-        <li>It asks this website whether there is a newer version when it opens and every few hours. The request contains your IP address, like every request. You can turn this off in its settings, under About. Otherwise it contacts us only if you sign in to an ARCYN account, as described above.</li>
+        <li>It asks this website whether there is a newer version when it opens and every few hours. The request contains your IP address, like every request. You can turn this off in its settings, under About. If you let it look for drivers, Windows asks Microsoft’s Windows Update. Apps you bring back come from Microsoft Store. Otherwise it contacts us only if you sign in to an ARCYN account, as described above.</li>
       </ul>
       <h2>Your choices</h2>
       <p>The uninstaller of Arcyn Performance removes everything it stored if you select “Delete the application data”. You can delete everything ARCYN Launcher has stored from its settings, under Privacy. Recordings and screenshots stay in their folder until you delete them. For questions about a message you sent us, <Link href="/contact">use the contact page</Link>.</p>

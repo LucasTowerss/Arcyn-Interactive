@@ -30,7 +30,7 @@ const address = (p: Product, r: Release) => `${p.name} ${r.version}`.toLowerCase
  */
 export function announcement(product: Product, release: Release): Article | null {
   if (!release.date || !release.installer || !release.notes.length) return null;
-  const picture = product.screenshots.find((s) => s.src === release.picture) ?? product.screenshots[0];
+  const picture = product.screenshots.find((s) => s.src === release.picture) ?? (release.picture ? { src: release.picture, alt: `${product.name} ${release.version}` } : product.screenshots[0]);
   return {
     slug: address(product, release),
     title: `${product.name} ${release.version} is ready to download`,

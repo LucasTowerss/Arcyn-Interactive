@@ -32,7 +32,7 @@ export interface Release {
   date?: string;
   notes: { title: string; text: string }[];
   installer?: Installer;
-  /** The screenshot its news article shows, such as "/images/launcher/capture.webp". */
+  /** The screenshot its news article shows, such as "/images/launcher/capture.webp". An older one of the same product is fine. */
   picture?: string;
 }
 

@@ -185,6 +185,7 @@ export const products: Product[] = [
       { title: "Arcyn AI", text: "Answers questions and writes reports from your PC's readings, with your own AI provider. Web research works with OpenAI, Anthropic and Google Gemini.", state: "available" },
       { title: "Benchmarks and sessions", text: "Own tests with a comparison that says when it isn't fair, and a record of how your games ran.", state: "available" },
       { title: "Make it yours", text: "Eight looks, your own colors, shapes, charts, page order and Overview. English and Spanish.", state: "available" },
+      { title: "Updates inside the app", text: "Tells you when there is a newer version and installs it when you say so. Every update carries ARCYN's signature.", state: "available" },
       { title: "ARCYN account", text: "Optional. The same account as in ARCYN Launcher keeps your settings and looks on every PC. Accounts are just opening, and not every email address is accepted yet.", state: "available" },
     ],
     technical: [
@@ -201,14 +202,24 @@ export const products: Product[] = [
       ["Tuning", "An NVIDIA or AMD graphics card whose driver allows it"],
       ["Processor temperature", "Windows doesn't offer it. The free program LibreHardwareMonitor can provide it."],
       ["Other software", "Microsoft Edge WebView2, already part of most Windows PCs. The installer adds it if it is missing."],
-      ["Internet", "Optional. Needed for Arcyn AI and an ARCYN account."],
+      ["Internet", "Optional. Needed for Arcyn AI, updates and an ARCYN account."],
     ],
     notes: [
       "This is an early version. It was tested with stand-ins for the graphics drivers and has not run on many real cards yet. Take small steps when you tune.",
       "Running a graphics card outside its normal values makes it hotter, can make games crash and may affect its warranty.",
       "The installer isn't digitally signed yet, so Windows may show a warning before it runs. You can compare the file with the SHA-256 value on this page.",
+      "Installing a new version replaces the old one and keeps your settings. From 1.2.0 on, the app can do this by itself when you agree.",
     ],
     releases: [
+      {
+        version: "1.2.0",
+        date: "2026-12-27",
+        installer: { url: "/files/Arcyn-Performance-1.2.0-setup.exe", platform: "Windows" },
+        notes: [
+          { title: "Updates without the website", text: "The app tells you when there is a newer version, shows what changed and installs it when you press Update now. Versions before 1.2.0 can't do this, so this one has to be downloaded here once more." },
+          { title: "Checked before it runs", text: "Every update carries ARCYN's signature. A file that was changed on the way is deleted, never opened." },
+        ],
+      },
       {
         version: "1.1.0",
         date: "2026-12-27",
@@ -223,29 +234,6 @@ export const products: Product[] = [
       },
       { version: "1.0.0", notes: [{ title: "First test build", text: "Monitoring, Boost, Graphics, Overclock, Arcyn AI and benchmarks." }] },
     ],
-  },
-  {
-    slug: "boost",
-    name: "ARCYN Boost",
-    category: "Gaming Performance",
-    status: "coming-soon",
-    question: "How is my PC handling this?",
-    description: "Tools designed to help gamers understand, monitor, and improve their PC gaming experience.",
-    details: "The idea is to turn the numbers behind a game into something you can read at a glance, so you know what your hardware is doing and why.",
-    color: "#5cc8ff",
-    icon: "boost",
-    screenshots: [],
-    features: [
-      { title: "Performance monitoring", text: "Follow how your PC behaves while a game runs.", state: "planned" },
-      { title: "System information", text: "What is inside your PC, in plain words.", state: "planned" },
-      { title: "Hardware statistics", text: "Processor, graphics card, memory and temperatures over time.", state: "planned" },
-      { title: "Performance analysis", text: "Compare sessions and see what changed between them.", state: "planned" },
-      { title: "Gaming utilities", text: "Small tools for common tasks before and after playing.", state: "planned" },
-    ],
-    technical: [["Platform", "Windows"], ["Details", "To be announced"]],
-    requirements: [["All requirements", "To be announced"]],
-    notes: [],
-    releases: [],
   },
   {
     slug: "connect",

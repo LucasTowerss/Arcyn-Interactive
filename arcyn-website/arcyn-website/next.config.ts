@@ -3,6 +3,10 @@ import type { NextConfig } from "next";
 const config: NextConfig = {
   poweredByHeader: false,
   images: { formats: ["image/avif", "image/webp"], qualities: [75, 85] },
+  // Arcyn Boost became Arcyn Performance.
+  async redirects() {
+    return [{ source: "/products/boost", destination: "/products/performance", permanent: true }];
+  },
   async headers() {
     return [
       {

@@ -44,7 +44,7 @@ Open http://localhost:3000. Changes appear while you save.
 
 ### Publish a new version of ARCYN Launcher
 
-Installed launchers look at `public/updates/launcher.json` to find new versions, so it has to be signed together with the installer.
+Installed copies look at `public/updates/launcher.json` or `performance.json` to find new versions, so each has to be signed together with its installer.
 
 1. In the launcher's project, with your private signing key:
 
@@ -52,7 +52,7 @@ Installed launchers look at `public/updates/launcher.json` to find new versions,
    ARCYN_UPDATE_KEY=/path/to/arcyn-update.key node scripts/sign-update.mjs path/to/ARCYN-setup.exe path/to/this/website
    ```
 
-   It copies the installer into `public/files` and writes `public/updates/launcher.json`. Never put the private key in this folder.
+   It copies the installer into `public/files` and writes the file in `public/updates`. Never put the private key in this folder.
 2. In `src/content/products.ts`, add a release at the top of the launcher's `releases`:
 
    ```ts

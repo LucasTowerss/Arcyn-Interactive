@@ -7,42 +7,6 @@ import { cx } from "@/lib/format";
  * Pictures of ideas, not of software: what an unreleased product could look like. They are drawn
  * with the page and scale with their frame, and every place that shows one says "Concept".
  */
-const line = (values: number[]) => values.map((v, i) => `${i ? "L" : "M"}${(i / (values.length - 1)) * 100} ${40 - v * 38}`).join("");
-const TRACE = [0.42, 0.46, 0.44, 0.5, 0.48, 0.53, 0.5, 0.56, 0.6, 0.55, 0.58, 0.63, 0.6, 0.66, 0.62, 0.68, 0.71, 0.65, 0.7, 0.74, 0.69, 0.73, 0.77, 0.72, 0.76];
-const TRACE_2 = [0.2, 0.22, 0.21, 0.26, 0.24, 0.28, 0.3, 0.27, 0.31, 0.34, 0.3, 0.33, 0.37, 0.34, 0.38, 0.36, 0.41, 0.39, 0.42, 0.4, 0.45, 0.42, 0.47, 0.44, 0.48];
-
-function Boost() {
-  return (
-    <div className="grid h-full grid-cols-[1fr_14em] gap-[1.6em] p-[1.7em]">
-      <div className="flex min-w-0 flex-col">
-        <p className="text-[1.05em] text-mute">This session</p>
-        <p className="display text-[2.5em]">Running smoothly</p>
-        <div className="relative mt-[1.6em] flex-1 border-b border-line-strong">
-          {[25, 50, 75].map((y) => (
-            <span key={y} className="absolute inset-x-0 border-t border-line" style={{ top: `${y}%` }} />
-          ))}
-          <svg viewBox="0 0 100 40" preserveAspectRatio="none" className="absolute inset-0 h-full w-full overflow-visible">
-            <path d={`${line(TRACE)}L100 40L0 40Z`} fill="var(--c)" opacity="0.14" />
-            <path d={line(TRACE)} fill="none" stroke="var(--c)" strokeWidth="2.5" vectorEffect="non-scaling-stroke" />
-            <path d={line(TRACE_2)} fill="none" stroke="#8a93ab" strokeWidth="1.5" strokeDasharray="4 4" vectorEffect="non-scaling-stroke" />
-          </svg>
-        </div>
-        <div className="mt-[0.9em] flex gap-[1.6em] text-[0.95em] text-mute">
-          <span className="flex items-center gap-[0.5em]"><i className="h-[0.2em] w-[1.4em] bg-[var(--c)]" />Graphics card</span>
-          <span className="flex items-center gap-[0.5em]"><i className="h-[0.2em] w-[1.4em] bg-[#8a93ab]" />Processor</span>
-        </div>
-      </div>
-      <div className="flex flex-col justify-center gap-[1.7em] border-l border-line pl-[1.8em]">
-        {[["Graphics card", 0.76], ["Video memory", 0.58], ["Processor", 0.48], ["Memory", 0.61]].map(([name, v]) => (
-          <div key={name}>
-            <p className="font-semibold">{name}</p>
-            <div className="mt-[0.7em] h-[0.45em] rounded-full bg-raised"><div className="h-full rounded-full bg-[var(--c)]" style={{ width: `${Number(v) * 100}%` }} /></div>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
 
 const Face = ({ letter, on, size = "2.7em" }: { letter: string; on?: boolean; size?: string }) => (
   <span className="relative grid shrink-0 place-items-center rounded-full bg-raised font-semibold text-frost" style={{ width: size, height: size }}>
@@ -99,7 +63,7 @@ function Hub() {
   );
 }
 
-const SCREENS: Partial<Record<Product["icon"], () => React.ReactNode>> = { boost: Boost, connect: Connect, hub: Hub };
+const SCREENS: Partial<Record<Product["icon"], () => React.ReactNode>> = { connect: Connect, hub: Hub };
 
 export function ConceptPreview({ product, className }: { product: Product; className?: string }) {
   const Screen = SCREENS[product.icon];

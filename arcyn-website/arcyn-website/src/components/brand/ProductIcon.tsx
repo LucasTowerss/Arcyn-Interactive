@@ -7,13 +7,6 @@ const SHAPES: Record<Product["icon"], React.ReactNode> = {
   launcher: <path d={MARK.peak} stroke="url(#mark-fill)" strokeWidth="7.5" strokeLinejoin="round" mask="url(#mark-cut)" />,
   // A pulse, as in the readings
   performance: <path d="M13 29h9l4.5-12L34 38l5-15 3 6h9" strokeWidth="5.2" strokeLinecap="round" strokeLinejoin="round" />,
-  // A gauge with its needle
-  boost: (
-    <>
-      <path d="M13.5 38.5A19 19 0 0 1 50.5 38.5" strokeWidth="5.4" strokeLinecap="round" />
-      <path d="M32 38 41.5 25.5" strokeWidth="5.4" strokeLinecap="round" />
-    </>
-  ),
   // Two people, side by side and joined
   connect: (
     <>

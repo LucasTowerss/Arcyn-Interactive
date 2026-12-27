@@ -73,7 +73,7 @@ export default async function Downloads() {
           <Item key={p.slug} product={p} />
         ))}
         {later.length > 0 && (
-          <div className="grid gap-5 md:gap-6 lg:grid-cols-3">
+          <div className="grid gap-5 md:gap-6 lg:grid-cols-2">
             {later.map((p) => (
               <Item key={p.slug} product={p} />
             ))}

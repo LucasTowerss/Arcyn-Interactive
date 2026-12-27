@@ -31,7 +31,7 @@ export const support: { id: string; topic: string; questions: { id: string; ques
       { id: "performance-temperature", question: "Why is there no processor temperature?", answer: "Windows gives apps no supported way to read it. If you use the free program LibreHardwareMonitor and switch on its Remote Web Server, Arcyn Performance can read it from there. You find this in Settings, under Monitoring." },
       { id: "performance-tuning", question: "Can overclocking damage my graphics card?", answer: "The app only offers the ranges of your driver, never raises a voltage and doesn't touch the card's own protections. Still, a card outside its normal values gets hotter, can crash and may lose its warranty. After each change you have some seconds to keep it, or the old values come back. A restart also puts everything back." },
       { id: "performance-ai", question: "Does Arcyn AI cost anything?", answer: "Arcyn doesn't charge for it. It uses your own account with an AI provider, which may charge you, or a free model that runs on your PC with Ollama or LM Studio." },
-      { id: "performance-update", question: "How do I update it?", answer: "Download the newest version here and run it. It replaces the old one and keeps your settings. New versions are announced on the news page." },
+      { id: "performance-update", question: "How do I update it?", answer: "From version 1.2.0 on, the app tells you when there is a newer one, and Update now installs it. You can also look yourself in Settings, under About. If you have an older version, download the newest one here and run it. Your settings stay." },
     ],
   },
   {
@@ -48,7 +48,7 @@ export const support: { id: string; topic: string; questions: { id: string; ques
     id: "products",
     topic: "Other products",
     questions: [
-      { id: "when", question: "When will Boost, Connect and Hub be released?", answer: "There are no dates yet. When there is something to share, it will be on the news page and in the download center." },
+      { id: "when", question: "When will Connect and Hub be released?", answer: "There are no dates yet. When there is something to share, it will be on the news page and in the download center." },
       { id: "together", question: "Do the applications work together?", answer: "Not today. Each one is planned to work on its own. Connections between them are part of the long-term vision." },
     ],
   },

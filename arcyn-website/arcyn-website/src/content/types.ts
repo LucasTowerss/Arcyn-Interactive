@@ -32,6 +32,8 @@ export interface Release {
   date?: string;
   notes: { title: string; text: string }[];
   installer?: Installer;
+  /** The screenshot its news article shows, such as "/images/launcher/capture.webp". */
+  picture?: string;
 }
 
 export interface Screenshot {
@@ -52,7 +54,7 @@ export interface Product {
   details: string;
   /** The product's own color, for its icon and highlights. */
   color: string;
-  icon: "launcher" | "boost" | "connect" | "hub" | "generic";
+  icon: "launcher" | "performance" | "boost" | "connect" | "hub" | "generic";
   /** Real pictures of the app. Without any, the page shows a preview marked as a concept. */
   screenshots: Screenshot[];
   features: Feature[];
@@ -77,6 +79,8 @@ export interface Article {
   imageAlt: string;
   /** Slug of the product it is about, if any. */
   product?: string;
+  /** The version it announces, if any. */
+  version?: string;
   /** Markdown */
   body: string;
 }

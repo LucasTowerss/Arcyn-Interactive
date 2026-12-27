@@ -5,6 +5,8 @@ import { MARK } from "./Mark";
 /** What stands on the horizon. Every product shares the ground and brings its own shape. */
 const SHAPES: Record<Product["icon"], React.ReactNode> = {
   launcher: <path d={MARK.peak} stroke="url(#mark-fill)" strokeWidth="7.5" strokeLinejoin="round" mask="url(#mark-cut)" />,
+  // A pulse, as in the readings
+  performance: <path d="M13 29h9l4.5-12L34 38l5-15 3 6h9" strokeWidth="5.2" strokeLinecap="round" strokeLinejoin="round" />,
   // A gauge with its needle
   boost: (
     <>

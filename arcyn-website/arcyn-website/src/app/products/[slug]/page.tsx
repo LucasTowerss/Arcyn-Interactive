@@ -75,7 +75,7 @@ export default async function ProductPage({ params }: Props) {
       {rest.length > 0 ? (
         <section className="section shell">
           <h2 className="heading text-[clamp(1.75rem,3vw,2.75rem)]">See it</h2>
-          <p className="mt-2 mb-9 max-w-[62ch] text-mute">Pictures of the current version, shown with sample games and people.</p>
+          <p className="mt-2 mb-9 max-w-[62ch] text-mute">Pictures of the current version, shown with example content.</p>
           <Gallery shots={rest} />
         </section>
       ) : (

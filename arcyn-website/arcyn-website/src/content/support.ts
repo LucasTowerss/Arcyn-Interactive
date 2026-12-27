@@ -24,13 +24,24 @@ export const support: { id: string; topic: string; questions: { id: string; ques
     ],
   },
   {
+    id: "performance",
+    topic: "Using Arcyn Performance",
+    questions: [
+      { id: "performance-warning", question: "Windows warns me about the installer. Is that normal?", answer: "Yes, for now. The installer has no digital signature yet. Download it only from this website and compare the file with the SHA-256 value in the download center if you want to be sure." },
+      { id: "performance-temperature", question: "Why is there no processor temperature?", answer: "Windows gives apps no supported way to read it. If you use the free program LibreHardwareMonitor and switch on its Remote Web Server, Arcyn Performance can read it from there. You find this in Settings, under Monitoring." },
+      { id: "performance-tuning", question: "Can overclocking damage my graphics card?", answer: "The app only offers the ranges of your driver, never raises a voltage and doesn't touch the card's own protections. Still, a card outside its normal values gets hotter, can crash and may lose its warranty. After each change you have some seconds to keep it, or the old values come back. A restart also puts everything back." },
+      { id: "performance-ai", question: "Does Arcyn AI cost anything?", answer: "Arcyn doesn't charge for it. It uses your own account with an AI provider, which may charge you, or a free model that runs on your PC with Ollama or LM Studio." },
+      { id: "performance-update", question: "How do I update it?", answer: "Download the newest version here and run it. It replaces the old one and keeps your settings. New versions are announced on the news page." },
+    ],
+  },
+  {
     id: "account",
     topic: "ARCYN account",
     questions: [
-      { id: "account-need", question: "Do I need an account?", answer: "No. ARCYN Launcher works without one. An account keeps your preferences, looks, shortcuts, favorites and playtime, so they come back on another PC or after installing Windows again." },
-      { id: "account-email", question: "The email with the link doesn't arrive. What can I do?", answer: "Look in the spam folder first. If it isn't there, open the account page or the launcher and send it again. Links work once and only for a short time, so use the newest one." },
-      { id: "account-saved", question: "What is saved in my account?", answer: "Your preferences and personalization, favorites, hidden games, the names you gave games, and when you played. API keys, folders, screenshots, recordings and anything about your Steam or other platform accounts stay on your PC." },
-      { id: "account-delete", question: "How do I delete my account?", answer: "On the account page of this website, or in the launcher in Settings, under Account. It needs your password, works at once and can't be undone. Your PCs keep their own copy of your settings." },
+      { id: "account-need", question: "Do I need an account?", answer: "No. ARCYN Launcher and Arcyn Performance work without one. An account keeps your preferences and looks in both, and your favorites and playtime in the launcher, so they come back on another PC or after installing Windows again." },
+      { id: "account-email", question: "The email with the link doesn't arrive. What can I do?", answer: "Look in the spam folder first. If it isn't there, open the account page or one of the apps and send it again. Links work once and only for a short time, so use the newest one." },
+      { id: "account-saved", question: "What is saved in my account?", answer: "From ARCYN Launcher: your preferences and personalization, favorites, hidden games, the names you gave games, and when you played. From Arcyn Performance: its settings, looks and Boost profiles. Readings of your PC, API keys, folders, screenshots, recordings and anything about your Steam or other platform accounts stay on your PC." },
+      { id: "account-delete", question: "How do I delete my account?", answer: "On the account page of this website, or in either app in Settings, under Account. It deletes what both apps saved, needs your password, works at once and can't be undone. Your PCs keep their own copy of your settings." },
     ],
   },
   {

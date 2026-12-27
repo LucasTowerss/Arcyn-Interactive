@@ -25,6 +25,7 @@ export default async function ArticlePage({ params }: Props) {
   const article = await getArticle((await params).slug);
   if (!article) notFound();
   const product = article.product ? await getProduct(article.product) : null;
+  const newest = product && downloadable(product)?.version;
   return (
     <article className="shell pt-28 pb-24 md:pt-36">
       <Link href="/news" className="inline-flex min-h-11 items-center gap-2 text-[0.9375rem] font-medium text-mute hover:text-white">
@@ -36,11 +37,17 @@ export default async function ArticlePage({ params }: Props) {
           {article.category}, <time dateTime={article.date}>{formatDate(article.date)}</time>
         </p>
       </header>
-      <Image src={article.image} alt={article.imageAlt} width={2000} height={1250} sizes="(min-width: 94rem) 86rem, 94vw" preload className="mt-10 aspect-[16/8] w-full rounded-panel border border-line object-cover" />
+      <Image src={article.image} alt={article.imageAlt} width={2000} height={1250} sizes="(min-width: 94rem) 86rem, 94vw" preload className="mt-10 aspect-[16/8] w-full rounded-panel border border-line object-cover object-top" />
       <div className="mt-14 grid gap-x-20 gap-y-14 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <div className="prose">
-          <p className="text-[1.3rem] leading-relaxed text-white">{article.summary}</p>
+          {/* The text of an automatic article already begins with it. */}
+          {!article.body.includes(article.summary) && <p className="text-[1.3rem] leading-relaxed text-white">{article.summary}</p>}
           <Markdown>{article.body}</Markdown>
+          {newest && article.version && newest !== article.version && (
+            <p>
+              This article is about version {article.version}. The newest one is {newest}, and <Link href={`/products/${product?.slug}#changelog`}>its changes are listed here</Link>.
+            </p>
+          )}
         </div>
         {product && (
           <aside aria-label="About this product" className="h-fit rounded-panel border border-line bg-card p-6 lg:sticky lg:top-28">

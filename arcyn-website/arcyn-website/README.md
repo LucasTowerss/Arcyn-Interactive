@@ -36,7 +36,7 @@ Open http://localhost:3000. Changes appear while you save.
 | To change | Edit |
 |---|---|
 | Products, features, versions, installers | `src/content/products.ts` |
-| News | One Markdown file per article in `content/news` |
+| News | Every published version announces itself. Other articles: one Markdown file each in `content/news` |
 | Support answers | `src/content/support.ts` |
 | Company facts, founder photo, social links, menu | `src/config/site.ts` |
 | Colors and type | `src/app/globals.css` |

@@ -1,14 +1,14 @@
 import { PageHead } from "@/components/ui/PageHead";
 import { ProductCard } from "@/components/ui/ProductCard";
 import { STATUS } from "@/content/types";
-import { getProducts } from "@/lib/catalog";
+import { downloadable, getProducts } from "@/lib/catalog";
 import { pageMetadata } from "@/lib/seo";
 
-export const metadata = pageMetadata({ title: "Products", description: "The ARCYN applications: Launcher, a library for all your games, and the upcoming Boost, Connect and Hub.", path: "/products" });
+export const metadata = pageMetadata({ title: "Products", description: "The ARCYN applications: Launcher, a library for all your games, Performance, which shows what your PC is doing, and the upcoming Boost, Connect and Hub.", path: "/products" });
 
 export default async function Products() {
   const products = await getProducts();
-  const [first, ...others] = products;
+  const others = products.filter((p) => !downloadable(p));
   const used = [...new Set(products.map((p) => p.status))];
   return (
     <>
@@ -17,7 +17,7 @@ export default async function Products() {
       </PageHead>
       <section className="shell py-16 md:py-24">
         <h2 className="sr-only">All products</h2>
-        {first && <ProductCard product={first} wide />}
+        <div className="grid gap-5 md:gap-6">{products.filter((p) => downloadable(p)).map((p) => <ProductCard key={p.slug} product={p} wide />)}</div>
         <div className="mt-5 grid gap-5 md:mt-6 md:gap-6 lg:grid-cols-3">
           {others.map((p) => (
             <ProductCard key={p.slug} product={p} />

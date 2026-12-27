@@ -27,7 +27,7 @@ export function NewsList({ articles, categories }: { articles: Item[]; categorie
             <li key={a.slug} className={cx(i === 0 && "md:col-span-2 xl:col-span-3")}>
               <article className={cx("group relative", i === 0 && "grid items-center gap-x-12 gap-y-6 lg:grid-cols-[1.4fr_1fr]")}>
                 <div className="overflow-hidden rounded-panel border border-line">
-                  <Image src={a.image} alt={a.imageAlt} width={2000} height={1250} sizes={i === 0 ? "(min-width: 64rem) 54vw, 92vw" : "(min-width: 64rem) 30vw, 92vw"} preload={i === 0} className="aspect-[16/9] w-full object-cover transition-transform duration-700 ease-settle group-hover:scale-[1.02]" />
+                  <Image src={a.image} alt={a.imageAlt} width={2000} height={1250} sizes={i === 0 ? "(min-width: 64rem) 54vw, 92vw" : "(min-width: 64rem) 30vw, 92vw"} preload={i === 0} className="aspect-[16/9] w-full object-cover object-top transition-transform duration-700 ease-settle group-hover:scale-[1.02]" />
                 </div>
                 <div className={cx(i !== 0 && "mt-5")}>
                   <p className="text-[0.9375rem] text-mute">

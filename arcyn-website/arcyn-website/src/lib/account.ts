@@ -1,5 +1,5 @@
 /**
- * ARCYN accounts in the browser. Talks to the same service as ARCYN Launcher (Supabase).
+ * ARCYN accounts in the browser. Talks to the same service as the applications (Supabase).
  *
  * The key below is public by design: it only says which project is meant. Every rule about who
  * may read or change something is enforced by the database for the signed-in person. Secret keys
@@ -19,6 +19,7 @@ export interface Session {
 export interface Saved {
   name: string | null;
   settingsAt: string | null;
+  performanceAt: string | null;
   games: number;
   hours: number;
 }
@@ -151,13 +152,14 @@ async function everything(session: Session): Promise<Everything> {
 }
 export async function overview(session: Session): Promise<Saved> {
   const s = await good(session);
-  const [all, row] = await Promise.all([everything(s), call("/rest/v1/accounts?select=settings_at", { method: "GET", token: s.token }) as Promise<{ settings_at: string | null }[]>]);
-  return { name: all.name, settingsAt: row[0]?.settings_at ?? null, games: all.games.filter((g) => g.favorite || g.hidden || g.title).length, hours: all.sessions.reduce((n, [, a, b]) => n + (b - a), 0) / 3600 };
+  const [all, row, performance] = await Promise.all([everything(s), ...["accounts", "account_performance"].map((t) => call(`/rest/v1/${t}?select=settings_at`, { method: "GET", token: s.token }) as Promise<{ settings_at: string | null }[]>)]);
+  return { name: all.name, settingsAt: row?.[0]?.settings_at ?? null, performanceAt: performance?.[0]?.settings_at ?? null, games: all.games.filter((g) => g.favorite || g.hidden || g.title).length, hours: all.sessions.reduce((n, [, a, b]) => n + (b - a), 0) / 3600 };
 }
 /** Everything the account holds, for the person it belongs to. */
 export async function download(session: Session) {
-  const { name, settings, games, sessions } = await everything(session);
-  const data = { account: session.email, name, exportedAt: new Date().toISOString(), settings, games: games.map(({ at, ...g }) => ({ ...g, changedAt: new Date(at).toISOString() })), sessions: sessions.map(([game, a, b]) => ({ game, from: new Date(a * 1000).toISOString(), to: new Date(b * 1000).toISOString() })) };
+  const s = await good(session);
+  const [{ name, settings, games, sessions }, performance] = await Promise.all([everything(s), call("/rest/v1/account_performance?select=settings", { method: "GET", token: s.token }) as Promise<{ settings: unknown }[]>]);
+  const data = { account: session.email, name, exportedAt: new Date().toISOString(), settings, performanceSettings: performance[0]?.settings ?? null, games: games.map(({ at, ...g }) => ({ ...g, changedAt: new Date(at).toISOString() })), sessions: sessions.map(([game, a, b]) => ({ game, from: new Date(a * 1000).toISOString(), to: new Date(b * 1000).toISOString() })) };
   const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }));
   Object.assign(document.createElement("a"), { href: url, download: "arcyn-account.json" }).click();
   setTimeout(() => URL.revokeObjectURL(url), 10_000);

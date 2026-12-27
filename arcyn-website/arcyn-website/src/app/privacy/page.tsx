@@ -3,12 +3,12 @@ import { LegalPage } from "@/components/ui/LegalPage";
 import { mailReady } from "@/lib/mail";
 import { pageMetadata } from "@/lib/seo";
 
-export const metadata = pageMetadata({ title: "Privacy Policy", description: "What this website and ARCYN Launcher do with your data.", path: "/privacy" });
+export const metadata = pageMetadata({ title: "Privacy Policy", description: "What this website, ARCYN Launcher and Arcyn Performance do with your data.", path: "/privacy" });
 
 export default function Privacy() {
   return (
     <LegalPage title="PRIVACY POLICY">
-      <p>This page explains what ARCYN Interactive does with your data when you visit this website and when you use ARCYN Launcher.</p>
+      <p>This page explains what ARCYN Interactive does with your data when you visit this website and when you use ARCYN Launcher or Arcyn Performance.</p>
       <h2>This website</h2>
       <p>The website doesn’t use cookies, advertising or visitor tracking, and you don’t need an account to use it. Fonts and pictures come from the website itself.</p>
       <p>Like every website, it runs on servers that receive your IP address and browser type with each request. The hosting provider may keep this for a limited time to operate and protect the service.</p>
@@ -23,8 +23,9 @@ export default function Privacy() {
       <ul>
         <li>Your email address, the name you give, and your password in a form that can’t be read back.</li>
         <li>What you let ARCYN Launcher save: your preferences and personalization, the games you marked as favorite or hidden, the names you gave them, and which game you played when. You can turn off each of these in the launcher.</li>
+        <li>What you let Arcyn Performance save: its settings, your looks and layout, and your Boost profiles, which can contain names of programs. You can turn this off in the app.</li>
       </ul>
-      <p>We use this only to provide the account: to sign you in, to give your launcher its settings back, and to send emails about the account itself. We don’t sell it or use it for advertising.</p>
+      <p>We use this only to provide the account: to sign you in, to give your applications their settings back, and to send emails about the account itself. We don’t sell it or use it for advertising.</p>
       <p>The accounts run on Supabase, a database service, on servers in the United States. Supabase also keeps technical records such as IP addresses and sign-in times for a limited time to protect the service.</p>
       <p>On this website, being signed in lasts until you close the tab. It is remembered in your browser’s storage, not in a cookie.</p>
       <p>You can download or delete everything at any time on <Link href="/account">the account page</Link>. Deleting works at once. Backups of the database can keep a copy for a limited time.</p>
@@ -38,8 +39,15 @@ export default function Privacy() {
         <li>Recordings, replays and screenshots are saved in a folder on your PC and are never uploaded. The launcher records only when you start it or turn on Instant Replay, and it uses your microphone only after you choose one.</li>
         <li>If you connect an AI provider, your questions and the details needed to answer them go to that provider, under its own terms.</li>
       </ul>
+      <h2>Arcyn Performance</h2>
+      <ul>
+        <li>Readings of your PC, game sessions, benchmark results and conversations are stored on your PC and are never sent to us.</li>
+        <li>If you connect an AI provider and ask a question, the question goes to that provider, together with readings of your PC if you leave sharing on. Names of programs go along only if you allow it. The provider’s own terms apply.</li>
+        <li>Keys you add are kept in Windows Credential Manager.</li>
+        <li>It contacts us only if you sign in to an ARCYN account, as described above.</li>
+      </ul>
       <h2>Your choices</h2>
-      <p>You can delete everything ARCYN Launcher has stored from its settings, under Privacy. Recordings and screenshots stay in their folder until you delete them. For questions about a message you sent us, <Link href="/contact">use the contact page</Link>.</p>
+      <p>The uninstaller of Arcyn Performance removes everything it stored if you select “Delete the application data”. You can delete everything ARCYN Launcher has stored from its settings, under Privacy. Recordings and screenshots stay in their folder until you delete them. For questions about a message you sent us, <Link href="/contact">use the contact page</Link>.</p>
       <h2>Changes</h2>
       <p>When this policy changes, the new version appears here with a new date.</p>
     </LegalPage>

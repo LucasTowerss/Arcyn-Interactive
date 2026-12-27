@@ -6,12 +6,13 @@ import { Purposes } from "@/components/home/Purposes";
 import { ButtonLink } from "@/components/ui/Button";
 import { ProductCard } from "@/components/ui/ProductCard";
 import { STATUS } from "@/content/types";
-import { getProducts } from "@/lib/catalog";
+import { downloadable, getProducts } from "@/lib/catalog";
+import { getArticles } from "@/lib/news";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "ARCYN Interactive: software that makes gaming better",
-  description: "ARCYN Interactive develops applications for PC gamers. Discover ARCYN Launcher, Boost, Connect and Hub, and download what is ready today.",
+  description: "ARCYN Interactive develops applications for PC gamers. Discover ARCYN Launcher, Arcyn Performance and what comes next, and download what is ready today.",
   path: "/",
 });
 
@@ -25,8 +26,8 @@ const PRINCIPLES = [
 const PLACES = ["top-[17%] right-[41%]", "top-[24%] right-[5%]", "bottom-[5%] right-[33%]", "bottom-[11%] right-[5%]"];
 
 export default async function Home() {
-  const products = await getProducts();
-  const [first, ...others] = products;
+  const [products, [news]] = await Promise.all([getProducts(), getArticles()]);
+  const others = products.filter((p) => !downloadable(p));
   return (
     <>
       <section className="relative isolate flex min-h-svh flex-col overflow-hidden pt-18">
@@ -54,6 +55,11 @@ export default async function Home() {
               <ButtonLink href="/products" size="lg" className="tracking-wide">EXPLORE OUR PRODUCTS</ButtonLink>
               <ButtonLink href="#company" tone="secondary" size="lg" className="tracking-wide backdrop-blur-sm">DISCOVER ARCYN</ButtonLink>
             </div>
+            {news && (
+              <Link href={`/news/${news.slug}`} className="mt-6 inline-flex min-h-11 items-center gap-2 font-semibold text-frost hover:text-white">
+                News: {news.title} <ArrowRight aria-hidden="true" className="size-[1.1em] shrink-0" />
+              </Link>
+            )}
           </div>
         </div>
       </section>
@@ -71,7 +77,7 @@ export default async function Home() {
         </div>
         <div className="shell mt-16 md:mt-24">
           <h2 className="sr-only">Our products</h2>
-          {first && <ProductCard product={first} wide />}
+          <div className="grid gap-5 md:gap-6">{products.filter((p) => downloadable(p)).map((p) => <ProductCard key={p.slug} product={p} wide />)}</div>
           <div className="mt-5 grid gap-5 md:mt-6 md:gap-6 lg:grid-cols-3">
             {others.map((p) => (
               <ProductCard key={p.slug} product={p} />

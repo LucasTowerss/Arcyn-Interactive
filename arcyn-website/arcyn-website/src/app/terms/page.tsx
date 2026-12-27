@@ -12,6 +12,8 @@ export default function Terms() {
       <p>You may download and use ARCYN applications for free, for yourself, on your own devices. You may not sell them, publish changed copies under our name, or use them to break the law or the rules of a gaming platform.</p>
       <h2>ARCYN accounts</h2>
       <p>An account belongs to one person. Use an email address that is yours, and keep your password to yourself. We may block an account that is used to harm the service or other people. You can delete your account at any time.</p>
+      <h2>Messages and profiles</h2>
+      <p>What you write in Arcyn Connect stays yours, and you are responsible for it. Don’t threaten, harass or deceive people, don’t pose as someone else, don’t send spam, and don’t share anything illegal or sexual content that involves minors. We may remove content, take back a username or block an account that does.</p>
       <h2>Early versions</h2>
       <p>Applications marked Early Access are unfinished. They can contain errors, and features can change or disappear.</p>
       <h2>No warranty</h2>

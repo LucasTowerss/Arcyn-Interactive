@@ -40,21 +40,35 @@ export const support: { id: string; topic: string; questions: { id: string; ques
     ],
   },
   {
+    id: "connect",
+    topic: "Using Arcyn Connect",
+    questions: [
+      { id: "connect-account", question: "Do I need a new account for Connect?", answer: "No. Sign in with the ARCYN account you use in ARCYN Launcher or Arcyn Performance and choose a username. Without an account you can create one in the app or on this website." },
+      { id: "connect-game", question: "Why isn't my game shown?", answer: "Connect waits about six seconds after a game opens, so a launcher that only flashes by isn't taken for one. If nothing appears, open your profile, choose Say what you play and pick the program from the list. Connect knows it from then on. Also look in Settings, under Games, whether Notice games is on." },
+      { id: "connect-who", question: "Who can see what I play?", answer: "Only the people you chose. In Settings, under Privacy, you can choose everyone, followers, people you follow, friends, only people on your list, or nobody, and add people who always or never see it. While you appear offline, nobody sees a game." },
+      { id: "connect-read", question: "Can ARCYN read my messages?", answer: "Technically yes. Messages travel encrypted and nobody else can open them, but they are not end-to-end encrypted, because they are stored in ARCYN's database to be the same on all your PCs. Don't send passwords or card numbers." },
+      { id: "connect-notifications", question: "Why do I get no notifications?", answer: "Connect must be running. Closing its window is fine, it stays next to the clock, but after Quit nothing arrives until you open it again. In Settings, under Notifications, Show a test tells you whether Windows shows them. Do Not Disturb, in Connect or in Windows, keeps them quiet." },
+      { id: "connect-name", question: "Can I change my username?", answer: "Yes, on your profile, once every 14 days. Your old name stays reserved for you for 30 days, so nobody can pose as you." },
+      { id: "connect-block", question: "What happens when I block someone?", answer: "They can't write to you, follow you, find you or see anything about you, and you stop being friends. They aren't told. You can undo it in Settings, under Privacy. If someone threatens or harasses you, choose Report too." },
+      { id: "connect-warning", question: "Windows warns me about the installer. Is that normal?", answer: "Yes, for now. The installer has no digital signature yet. Download it only from this website and compare the file with the SHA-256 value in the download center if you want to be sure." },
+    ],
+  },
+  {
     id: "account",
     topic: "ARCYN account",
     questions: [
-      { id: "account-need", question: "Do I need an account?", answer: "No. ARCYN Launcher and Arcyn Performance work without one. An account keeps your preferences and looks in both, and your favorites and playtime in the launcher, so they come back on another PC or after installing Windows again." },
+      { id: "account-need", question: "Do I need an account?", answer: "ARCYN Launcher and Arcyn Performance work without one. Arcyn Connect needs one, because messages have to know where to go. An account keeps your preferences and looks in all of them, and your favorites and playtime in the launcher, so they come back on another PC or after installing Windows again." },
       { id: "account-email", question: "The email with the link doesn't arrive. What can I do?", answer: "Look in the spam folder first. If it isn't there, open the account page or one of the apps and send it again. Links work once and only for a short time, so use the newest one." },
-      { id: "account-saved", question: "What is saved in my account?", answer: "From ARCYN Launcher: your preferences and personalization, favorites, hidden games, collections, the names you gave games, and when you played. From Arcyn Performance: its settings, looks and Boost profiles. Readings of your PC, API keys, folders, screenshots, recordings and anything about your Steam or other platform accounts stay on your PC." },
-      { id: "account-delete", question: "How do I delete my account?", answer: "On the account page of this website, or in either app in Settings, under Account. It deletes what both apps saved, needs your password, works at once and can't be undone. Your PCs keep their own copy of your settings." },
+      { id: "account-saved", question: "What is saved in my account?", answer: "From ARCYN Launcher: your preferences and personalization, favorites, hidden games, collections, the names you gave games, and when you played. From Arcyn Performance: its settings, looks and Boost profiles. From Arcyn Connect: your profile, friends, followers, messages, privacy rules and settings. Readings of your PC, API keys, folders, screenshots, recordings and anything about your Steam or other platform accounts stay on your PC." },
+      { id: "account-delete", question: "How do I delete my account?", answer: "On the account page of this website, or in any of the apps in Settings, under Account. It deletes what all of them saved, also your conversations for the people you wrote with, needs your password, works at once and can't be undone. Your PCs keep their own copy of your settings." },
     ],
   },
   {
     id: "products",
     topic: "Other products",
     questions: [
-      { id: "when", question: "When will Connect and Hub be released?", answer: "There are no dates yet. When there is something to share, it will be on the news page and in the download center." },
-      { id: "together", question: "Do the applications work together?", answer: "Not today. Each one is planned to work on its own. Connections between them are part of the long-term vision." },
+      { id: "when", question: "When will Hub be released?", answer: "There is no date yet. When there is something to share, it will be on the news page and in the download center." },
+      { id: "together", question: "Do the applications work together?", answer: "They share one ARCYN account, and each one works on its own. Closer connections between them are part of the long-term vision." },
     ],
   },
 ];

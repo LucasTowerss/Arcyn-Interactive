@@ -20,6 +20,8 @@ export interface Saved {
   name: string | null;
   settingsAt: string | null;
   performanceAt: string | null;
+  /** Chosen in Arcyn Connect. */
+  username: string | null;
   games: number;
   hours: number;
 }
@@ -152,14 +154,14 @@ async function everything(session: Session): Promise<Everything> {
 }
 export async function overview(session: Session): Promise<Saved> {
   const s = await good(session);
-  const [all, row, performance] = await Promise.all([everything(s), ...["accounts", "account_performance"].map((t) => call(`/rest/v1/${t}?select=settings_at`, { method: "GET", token: s.token }) as Promise<{ settings_at: string | null }[]>)]);
-  return { name: all.name, settingsAt: row?.[0]?.settings_at ?? null, performanceAt: performance?.[0]?.settings_at ?? null, games: all.games.filter((g) => g.favorite || g.hidden || g.title).length, hours: all.sessions.reduce((n, [, a, b]) => n + (b - a), 0) / 3600 };
+  const [all, row, performance] = await Promise.all([everything(s), ...["accounts?select=settings_at,username", "account_performance?select=settings_at"].map((t) => call(`/rest/v1/${t}`, { method: "GET", token: s.token }) as Promise<{ settings_at: string | null; username?: string | null }[]>)]);
+  return { name: all.name, settingsAt: row?.[0]?.settings_at ?? null, performanceAt: performance?.[0]?.settings_at ?? null, username: row?.[0]?.username ?? null, games: all.games.filter((g) => g.favorite || g.hidden || g.title).length, hours: all.sessions.reduce((n, [, a, b]) => n + (b - a), 0) / 3600 };
 }
 /** Everything the account holds, for the person it belongs to. */
 export async function download(session: Session) {
   const s = await good(session);
-  const [{ name, settings, games, lists, sessions }, performance] = await Promise.all([everything(s), call("/rest/v1/rpc/sync_performance", { token: s.token, body: { p: { base: 0 } } }) as Promise<{ settings: unknown }>]);
-  const data = { account: session.email, name, exportedAt: new Date().toISOString(), settings, performanceSettings: performance.settings ?? null, collections: (lists ?? []).filter((l) => l.name).map(({ name, games }) => ({ name, games })), games: games.map(({ at, ...g }) => ({ ...g, changedAt: new Date(at).toISOString() })), sessions: sessions.map(([game, a, b]) => ({ game, from: new Date(a * 1000).toISOString(), to: new Date(b * 1000).toISOString() })) };
+  const [{ name, settings, games, lists, sessions }, connect, performance] = await Promise.all([everything(s), call("/rest/v1/rpc/connect_export", { token: s.token, body: {} }), call("/rest/v1/rpc/sync_performance", { token: s.token, body: { p: { base: 0 } } }) as Promise<{ settings: unknown }>]);
+  const data = { account: session.email, name, exportedAt: new Date().toISOString(), settings, performanceSettings: performance.settings ?? null, connect, collections: (lists ?? []).filter((l) => l.name).map(({ name, games }) => ({ name, games })), games: games.map(({ at, ...g }) => ({ ...g, changedAt: new Date(at).toISOString() })), sessions: sessions.map(([game, a, b]) => ({ game, from: new Date(a * 1000).toISOString(), to: new Date(b * 1000).toISOString() })) };
   const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }));
   Object.assign(document.createElement("a"), { href: url, download: "arcyn-account.json" }).click();
   setTimeout(() => URL.revokeObjectURL(url), 10_000);

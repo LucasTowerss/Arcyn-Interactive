@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({ title: "Account", description: "Create an ARCYN account or sign in to manage what the ARCYN applications save for you.", path: "/account" });
 
 const FACTS: [string, string][] = [
-  ["Your apps, on every PC", "Appearance, layouts, shortcuts and preferences of both apps come back where you sign in."],
+  ["Your apps, on every PC", "Appearance, layouts, shortcuts and preferences of the apps come back where you sign in."],
   ["Your library remembers you", "Favorites, hidden games, your own names and playtime, added up over your PCs."],
   ["What never leaves your PC", "API keys, readings of your PC, folders, screenshots, recordings, and names or passwords of other platforms."],
   ["Yours to delete", "Download or delete everything at any time, here or in either app."],
@@ -16,7 +16,7 @@ export default function Account() {
   return (
     <>
       <PageHead title="ACCOUNT">
-        <p>One free account for ARCYN Launcher and Arcyn Performance. It’s optional: both work without one.</p>
+        <p>One free account for ARCYN Launcher, Arcyn Performance and Arcyn Connect. Launcher and Performance also work without one.</p>
       </PageHead>
       <div className="shell grid gap-x-16 gap-y-14 py-16 md:py-24 lg:grid-cols-[1.35fr_1fr]">
         <AccountPanel />

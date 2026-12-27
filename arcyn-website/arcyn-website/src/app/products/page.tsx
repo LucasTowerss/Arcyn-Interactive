@@ -4,7 +4,7 @@ import { STATUS } from "@/content/types";
 import { downloadable, getProducts } from "@/lib/catalog";
 import { pageMetadata } from "@/lib/seo";
 
-export const metadata = pageMetadata({ title: "Products", description: "The ARCYN applications: Launcher, a library for all your games, Performance, which shows what your PC is doing, and the upcoming Connect and Hub.", path: "/products" });
+export const metadata = pageMetadata({ title: "Products", description: "The ARCYN applications: Launcher, a library for all your games, Performance, which shows what your PC is doing, Connect, for messages and friends, and the upcoming Hub.", path: "/products" });
 
 export default async function Products() {
   const products = await getProducts();

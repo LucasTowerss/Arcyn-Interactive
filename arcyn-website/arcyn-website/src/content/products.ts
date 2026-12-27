@@ -10,7 +10,7 @@ export const products: Product[] = [
     slug: "launcher",
     name: "ARCYN Launcher",
     category: "Gaming Platform",
-    status: "early-access",
+    status: "available",
     question: "Where are all my games?",
     description: "Your games, organized in one place. ARCYN Launcher is designed to provide a centralized experience for managing and accessing your gaming library.",
     details: "It finds the games installed by the launchers you already use and puts them in one library. You choose which platforms it may read, and your library stays on your PC.",

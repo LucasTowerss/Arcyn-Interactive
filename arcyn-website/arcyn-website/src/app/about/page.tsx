@@ -50,7 +50,7 @@ export default function About() {
           <p className="text-xl text-ink md:text-2xl md:leading-relaxed">ARCYN starts from a simple idea: playing on a PC is great, and the software around it could be much better.</p>
           <p>Games are spread over many launchers. Friends are on different platforms. Knowing how a PC handles a game takes one more program, and finding a small tool that helps takes an evening. Each of these is a problem software can solve.</p>
           <p>One huge application that does everything would be one more thing to deal with. ARCYN’s answer is several applications, each made for one job and useful by itself.</p>
-          <p>We are at the beginning. ARCYN Launcher, Arcyn Performance and Arcyn Connect can be used today as early versions. Hub is planned.</p>
+          <p>We are at the beginning. ARCYN Launcher is released. Arcyn Performance and Arcyn Connect can be used today as early versions, and Hub is planned.</p>
         </div>
       </section>
 

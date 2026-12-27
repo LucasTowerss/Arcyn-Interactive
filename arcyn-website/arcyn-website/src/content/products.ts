@@ -17,14 +17,14 @@ export const products: Product[] = [
     color: "#477bff",
     icon: "launcher",
     screenshots: [
-      { src: "/images/launcher/home.webp", alt: "The home page of ARCYN Launcher, with game covers standing along a curved horizon", caption: "Home. Your recent games stand on the horizon, ready to play." },
-      { src: "/images/launcher/library.webp", alt: "The library page with a grid of game covers from several platforms", caption: "Library. Games from every platform you connect, with filters and search." },
-      { src: "/images/launcher/game.webp", alt: "The page of one game with its cover, description, playtime and frames per second", caption: "Game page. Playtime, size, version and average frames per second." },
-      { src: "/images/launcher/friends.webp", alt: "The friends page with people in a game, online and offline", caption: "Friends. Who is online on Steam and what they are playing." },
-      { src: "/images/launcher/capture.webp", alt: "The ARCYN Capture page with buttons to record and take a screenshot, and a grid of recordings and screenshots", caption: "ARCYN Capture. Record a game, and find everything you captured." },
-      { src: "/images/launcher/stay.webp", alt: "The ARCYN Stay page, active for a game, with a ring counting down to the next input", caption: "ARCYN Stay. Active for a game, with the time until the next input." },
-      { src: "/images/launcher/statistics.webp", alt: "The statistics page with totals, most played games and games per platform", caption: "Statistics. Where your hours went." },
-      { src: "/images/launcher/controller-test.webp", alt: "The controller test bench showing every button of an Xbox controller as working", caption: "Controller test bench. Checks every button, both sticks and vibration." },
+      { src: "/images/launcher-2/home.webp", alt: "The home page of ARCYN Launcher, with game covers standing along a curved horizon", caption: "Home. Your recent games stand on the horizon, ready to play." },
+      { src: "/images/launcher-2/library.webp", alt: "The library page with a grid of game covers from several platforms", caption: "Library. Games from every platform you connect, with filters and search." },
+      { src: "/images/launcher-2/game.webp", alt: "The page of one game with its cover, description, playtime and frames per second", caption: "Game page. Playtime, size, version and average frames per second." },
+      { src: "/images/launcher-2/friends.webp", alt: "The friends page with people in a game, online and offline", caption: "Friends. Who is online on Steam and what they are playing." },
+      { src: "/images/launcher-2/capture.webp", alt: "The ARCYN Capture page with buttons to record and take a screenshot, and a grid of recordings and screenshots", caption: "ARCYN Capture. Record a game, and find everything you captured." },
+      { src: "/images/launcher-2/stay.webp", alt: "The ARCYN Stay page, active for a game, with a ring counting down to the next input", caption: "ARCYN Stay. Active for a game, with the time until the next input." },
+      { src: "/images/launcher-2/statistics.webp", alt: "The statistics page with totals, most played games and games per platform", caption: "Statistics. Where your hours went." },
+      { src: "/images/launcher-2/controller-test.webp", alt: "The controller test bench showing every button of an Xbox controller as working", caption: "Controller test bench. Checks every button, both sticks and vibration." },
     ],
     features: [
       { title: "One library for ten platforms", text: "Reads games from Steam, Epic Games, GOG Galaxy, Ubisoft Connect, EA app, Xbox, Battle.net, Amazon Games, itch.io and Riot Client.", state: "available" },
@@ -35,7 +35,6 @@ export const products: Product[] = [
       { title: "Steam friends", text: "Shows who is online and what they play. Chat and joining a game open in Steam.", state: "available" },
       { title: "ARCYN Capture", text: "Records games as MP4 or MKV with the encoder on your graphics card: NVIDIA NVENC, AMD AMF or Intel Quick Sync. Without one, the processor does it. New in 0.9.0 and still being tried on different graphics cards.", state: "available" },
       { title: "Instant Replay and screenshots", text: "Saves the last 15 seconds to 10 minutes with one shortcut, and takes screenshots with another. Both are your own shortcuts to choose.", state: "available" },
-      { title: "ARCYN Overlay", text: "Frames per second and how busy your PC is, on top of a borderless or windowed game. Nothing is loaded into the game.", state: "available" },
       { title: "Light while you play", text: "Closes its own window while a game covers it, which gives most of its memory back. The Performance Monitor shows what the launcher itself uses.", state: "available" },
       { title: "ARCYN Stay", text: "Keeps a game from disconnecting you for inactivity while you step away. It stays off in games with an anti-cheat system or a ban on automated input, and some games ignore it.", state: "available" },
       { title: "Controller test", text: "Stick Drift, a small arcade game with a test bench for Xbox and PlayStation controllers.", state: "available" },
@@ -66,6 +65,15 @@ export const products: Product[] = [
       "Installing a new version replaces the old one and keeps your library and settings. From 0.7.0 on, the launcher can do this by itself when you agree.",
     ],
     releases: [
+      {
+        version: "0.11.0",
+        date: "2026-12-27",
+        installer: { url: "/files/ARCYN-Launcher-0.11.0-setup.exe", platform: "Windows" },
+        notes: [
+          { title: "The overlay moved to Arcyn Performance", text: "Live numbers over your game now live in Arcyn Performance, with 1% lows, power and a graph of every stutter. The launcher no longer has an overlay, and Ctrl+Shift+O is free again." },
+          { title: "ARCYN Capture stays as it was", text: "Recording, Instant Replay, screenshots and their short messages over the game work without it." },
+        ],
+      },
       {
         version: "0.10.0",
         date: "2026-12-26",
@@ -166,6 +174,7 @@ export const products: Product[] = [
     icon: "performance",
     screenshots: [
       { src: "/images/performance-2/overview.webp", alt: "The Overview page with charts over time and the state of the PC below them", caption: "Overview, with example readings. The whole PC on one time axis, and what deserves a look." },
+      { src: "/images/performance-2/overlay.webp", alt: "The overlay in the corner of a game, with frame rate, load, temperatures, memory and a graph of frame times", caption: "Overlay, with example values over a drawn scene. The panel is one of three layouts." },
       { src: "/images/performance-2/intelligence.webp", alt: "The Intelligence page with findings, each with how sure it is", caption: "Intelligence, with example findings. What changed on this PC, and how sure that is." },
       { src: "/images/performance-2/latency.webp", alt: "The Latency page with a chart of the slowest frames of a game and the causes of its stutters", caption: "Latency, with an example game. When it stuttered, and what happened at that moment." },
       { src: "/images/performance-2/debloat.webp", alt: "The Debloat page listing apps with what each one is for and whether it is safe to remove", caption: "Debloat, with example apps. What each one is for, and what happens without it." },
@@ -185,6 +194,7 @@ export const products: Product[] = [
       { title: "Intelligence", text: "Learns what is normal for your PC and tells you when something changes, like a game that got slower or a card that runs hotter. Every finding says how sure it is. What it learns stays on your PC.", state: "available" },
       { title: "Latency and stutters", text: "Shows when a recorded game stuttered and what happened at that moment. It names what an app cannot measure, like the way from the mouse to the screen.", state: "available" },
       { title: "Debloat", text: "Finds the apps that came with Windows and removes only what you confirm. It asks Windows what is a part of the system, a driver or protection, and keeps those out of reach. It checks that an app is really gone and offers it back.", state: "available" },
+      { title: "In-game overlay", text: "Frame rate, 1% low, load, temperature, power and memory on top of a borderless or windowed game, with a graph that shows every stutter. In one line, a panel, or every number where you want it. Nothing is loaded into the game.", state: "available" },
       { title: "Boost", text: "Findings from real readings: power plan, background programs, startup. You review every change, and each one can be undone.", state: "available" },
       { title: "Gaming Mode", text: "Applies a profile when a game starts and puts everything back when it ends.", state: "available" },
       { title: "Rules", text: "Does what you set when a game starts, memory runs short or a card stays hot, and puts it back afterwards. A rule never closes programs or tunes hardware.", state: "available" },
@@ -222,6 +232,17 @@ export const products: Product[] = [
       "Installing a new version replaces the old one and keeps your settings. From 1.2.0 on, the app can do this by itself when you agree.",
     ],
     releases: [
+      {
+        version: "2.1.0",
+        date: "2026-12-27",
+        installer: { url: "/files/Arcyn-Performance-2.1.0-setup.exe", platform: "Windows" },
+        picture: "/images/performance-2/overlay.webp",
+        notes: [
+          { title: "An overlay for your games", text: "Frame rate, 1% low, load, temperature, power and memory on top of the game, with a graph that shows every stutter. Press Ctrl+Shift+O in a game, or let it appear by itself on the new Overlay page." },
+          { title: "Your own arrangement", text: "One line, a panel, or every number where you drag it, in your colors and size. Save a layout for each kind of game." },
+          { title: "Moved from ARCYN Launcher", text: "The overlay now lives here and is gone from the launcher's 0.11.0. Nothing is loaded into the game." },
+        ],
+      },
       {
         version: "2.0.1",
         date: "2026-12-27",

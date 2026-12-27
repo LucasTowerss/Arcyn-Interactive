@@ -140,13 +140,13 @@ function wrong(e: unknown): never {
   throw e instanceof AccountError && e.code === "invalid_credentials" ? new AccountError(e.code, "The current password is wrong.") : e;
 }
 
-type Everything = { rev: number; more: boolean; name: string | null; settings: Record<string, unknown> | null; games: { id: string; favorite: boolean; hidden: boolean; title: string | null; at: number }[]; sessions: [string, number, number][] };
+type Everything = { rev: number; more: boolean; name: string | null; settings: Record<string, unknown> | null; games: { id: string; favorite: boolean; hidden: boolean; title: string | null; at: number }[]; lists?: { id: string; name: string | null; games: string[] }[]; sessions: [string, number, number][] };
 async function everything(session: Session): Promise<Everything> {
   const s = await good(session);
   const all: Everything = { rev: 0, more: true, name: null, settings: null, games: [], sessions: [] };
   for (let i = 0; all.more && i < 100; i++) {
     const a = (await call("/rest/v1/rpc/sync", { token: s.token, body: { p: { since: all.rev, base: 0 } } })) as Everything;
-    Object.assign(all, { rev: a.rev, more: a.more, name: a.name, settings: a.settings, games: [...all.games, ...a.games], sessions: [...all.sessions, ...a.sessions] });
+    Object.assign(all, { rev: a.rev, more: a.more, name: a.name, settings: a.settings, games: [...all.games, ...a.games], lists: [...(all.lists ?? []), ...(a.lists ?? [])], sessions: [...all.sessions, ...a.sessions] });
   }
   return all;
 }
@@ -158,8 +158,8 @@ export async function overview(session: Session): Promise<Saved> {
 /** Everything the account holds, for the person it belongs to. */
 export async function download(session: Session) {
   const s = await good(session);
-  const [{ name, settings, games, sessions }, performance] = await Promise.all([everything(s), call("/rest/v1/account_performance?select=settings", { method: "GET", token: s.token }) as Promise<{ settings: unknown }[]>]);
-  const data = { account: session.email, name, exportedAt: new Date().toISOString(), settings, performanceSettings: performance[0]?.settings ?? null, games: games.map(({ at, ...g }) => ({ ...g, changedAt: new Date(at).toISOString() })), sessions: sessions.map(([game, a, b]) => ({ game, from: new Date(a * 1000).toISOString(), to: new Date(b * 1000).toISOString() })) };
+  const [{ name, settings, games, lists, sessions }, performance] = await Promise.all([everything(s), call("/rest/v1/rpc/sync_performance", { token: s.token, body: { p: { base: 0 } } }) as Promise<{ settings: unknown }>]);
+  const data = { account: session.email, name, exportedAt: new Date().toISOString(), settings, performanceSettings: performance.settings ?? null, collections: (lists ?? []).filter((l) => l.name).map(({ name, games }) => ({ name, games })), games: games.map(({ at, ...g }) => ({ ...g, changedAt: new Date(at).toISOString() })), sessions: sessions.map(([game, a, b]) => ({ game, from: new Date(a * 1000).toISOString(), to: new Date(b * 1000).toISOString() })) };
   const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }));
   Object.assign(document.createElement("a"), { href: url, download: "arcyn-account.json" }).click();
   setTimeout(() => URL.revokeObjectURL(url), 10_000);

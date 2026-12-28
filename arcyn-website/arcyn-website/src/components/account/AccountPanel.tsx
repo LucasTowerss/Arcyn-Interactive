@@ -1,6 +1,7 @@
 "use client";
 
 import { CircleCheck, MailCheck } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/Button";
 import { deleteAccount, download, drop, fromLink, kept, overview, sendConfirmation, sendReset, setPassword, signIn, signOut, signUp, type Saved, type Session } from "@/lib/account";
@@ -12,6 +13,7 @@ type View = "loading" | "in" | "up" | "reset" | "sent" | "confirm" | "home";
 const text = (e: unknown) => (e instanceof Error ? e.message : "Something went wrong. Try again.");
 
 export function AccountPanel() {
+  const router = useRouter();
   const [view, setView] = useState<View>("loading");
   const [session, setSession] = useState<Session | null>(null);
   const [note, setNote] = useState("");
@@ -22,14 +24,15 @@ export function AccountPanel() {
   const [problem, setProblem] = useState("");
 
   useEffect(() => {
-    void fromLink().then(({ session: s, failed }) => {
+    void fromLink().then(({ session: s, type, failed }) => {
+      // Apps from before that page existed send their links here.
+      if (s && type === "signup") return router.replace("/account/signed");
       const found = s ?? kept();
-      if (s) setNote("Your email is confirmed. Now sign in inside ARCYN Launcher or ARCYN Performance, in Settings under Account.");
       if (failed) setProblem("That link was already used or is too old. Sign in, or ask for a new one.");
       setSession(found);
       setView(found ? "home" : "in");
     });
-  }, []);
+  }, [router]);
 
   const show = (v: View) => (setView(v), setProblem(""), setWord(""));
   const enter = (s: Session, words = "") => (setSession(s), setNote(words), show("home"));
@@ -118,7 +121,7 @@ function Mail({ kind, email, onBack }: { kind: "sent" | "confirm"; email: string
       <MailCheck aria-hidden="true" className="size-12 text-frost" strokeWidth={1.5} />
       <h2 className="heading mt-6 text-3xl">Look at your email</h2>
       <p className="mt-3 max-w-[48ch] text-lg text-mute">
-        {kind === "confirm" ? `If ${email.trim()} is new here, a message is on its way. Open its link to confirm the address, then sign in.` : `If ${email.trim()} has an account, a message with a link to choose a new password is on its way.`}
+        {kind === "confirm" ? `If ${email.trim()} is new here, a message is on its way. Open its link and you are signed in.` : `If ${email.trim()} has an account, a message with a link to choose a new password is on its way.`}
       </p>
       <p className="mt-3 text-mute">Nothing there after a few minutes? Look in the spam folder.</p>
       <div className="mt-7 flex flex-wrap items-center gap-3">

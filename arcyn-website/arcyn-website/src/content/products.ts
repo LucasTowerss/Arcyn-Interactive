@@ -428,6 +428,13 @@ export const products: Product[] = [
       ],
       releases: [
         {
+          version: "0.1.2",
+          date: "2026-12-28",
+          installer: { url: "/files/Arcyn-Connect-0.1.2.apk", platform: "Android" },
+          picture: "/images/connect-2/android.webp",
+          notes: [{ title: "Signed in without asking twice", text: "After you create an account, open the link in the email and Connect signs in by itself." }],
+        },
+        {
           version: "0.1.1",
           date: "2026-12-27",
           installer: { url: "/files/Arcyn-Connect-0.1.1.apk", platform: "Android" },
@@ -453,6 +460,13 @@ export const products: Product[] = [
       ],
     },
     releases: [
+      {
+        version: "0.1.2",
+        date: "2026-12-28",
+        installer: { url: "/files/Arcyn-Connect-0.1.2-setup.exe", platform: "Windows" },
+        picture: "/images/connect-2/messages.webp",
+        notes: [{ title: "Signed in without asking twice", text: "After you create an account, open the link in the email and Connect signs in by itself." }],
+      },
       {
         version: "0.1.1",
         date: "2026-12-27",

@@ -118,11 +118,11 @@ const tidy = (email: string) => email.trim().toLowerCase();
 export const signIn = async (email: string, password: string) => keep((await call("/auth/v1/token?grant_type=password", { body: { email: tidy(email), password } })) as Answer);
 /** `null` when the email has to be confirmed first. */
 export async function signUp(email: string, password: string, name: string): Promise<Session | null> {
-  const a = (await call(`/auth/v1/signup?${back("/account")}`, { body: { email: tidy(email), password, data: { name: name.trim().slice(0, 40) } } })) as Answer;
+  const a = (await call(`/auth/v1/signup?${back("/account/signed")}`, { body: { email: tidy(email), password, data: { name: name.trim().slice(0, 40) } } })) as Answer;
   return a.access_token ? keep(a) : null;
 }
 export const sendReset = (email: string) => call(`/auth/v1/recover?${back("/account/password")}`, { body: { email: tidy(email) } });
-export const sendConfirmation = (email: string) => call(`/auth/v1/resend?${back("/account")}`, { body: { type: "signup", email: tidy(email) } });
+export const sendConfirmation = (email: string) => call(`/auth/v1/resend?${back("/account/signed")}`, { body: { type: "signup", email: tidy(email) } });
 export async function signOut(s: Session) {
   drop();
   await call("/auth/v1/logout?scope=local", { token: s.token }).catch(() => {});

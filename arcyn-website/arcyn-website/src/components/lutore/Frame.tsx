@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Logo } from "./Emblem";
 
-const LINKS = [["About Us", "/#about"], ["Our Companies", "/#companies"], ["ARCYN Interactive", "/companies/arcyn-interactive"], ["Our Vision", "/#vision"], ["Contact", "/#contact"]] as const;
+const LINKS = [["About Us", "/#about"], ["Our Companies", "/#companies"], ["Our Vision", "/#vision"], ["Contact", "/#contact"]] as const;
 
 export function Top() {
   const [open, setOpen] = useState(false);

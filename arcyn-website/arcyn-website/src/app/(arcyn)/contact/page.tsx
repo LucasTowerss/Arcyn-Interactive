@@ -34,7 +34,7 @@ export default function Contact() {
             The answer may already be there: <Link href="/support" className="text-frost underline decoration-white/25 underline-offset-4 hover:text-white hover:decoration-white">read the support page</Link>.
           </p>
         </section>
-        <ContactForm enabled={mailReady()} />
+        <ContactForm mail={mailReady()} />
       </div>
     </>
   );

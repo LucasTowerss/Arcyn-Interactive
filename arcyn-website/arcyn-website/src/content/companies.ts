@@ -29,11 +29,12 @@ export const companies: Company[] = [
     summary: "Develops applications for people who play on a PC: a launcher, performance tools and a messenger that share one account.",
     about: [
       "ARCYN Interactive is the software company of LuTore Corp. It builds applications for PC gamers, each made for one job and useful by itself.",
+      "Each product answers one question a player really has: Where are all my games? What is holding my PC back? Who wants to play tonight?",
       "Its products form one ecosystem. A single ARCYN account works in all of them, they speak the same design language, and each one updates itself with a signed file.",
     ],
     focus: [
       { title: "Software", text: "Native applications for Windows, and one for Android, written in-house from the engine to the interface." },
-      { title: "Gaming technology", text: "Game libraries, hardware readings, frame rate measurement, recording and controller support." },
+      { title: "Gaming technology", text: "Game libraries of ten platforms, hardware readings, frame rate measurement, recording and controller support." },
       { title: "The ARCYN ecosystem", text: "Separate programs that know each other: one account, one username, settings that follow you to the next PC." },
     ],
     website: { label: "Visit ARCYN Interactive", href: site.address },

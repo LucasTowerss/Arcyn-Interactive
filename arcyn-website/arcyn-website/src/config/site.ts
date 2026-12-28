@@ -21,7 +21,7 @@ export const site = {
   /** Set to false once confirmation emails reach everyone (Supabase, Authentication, SMTP Settings). */
   accountsOpening: true,
   /** When the privacy policy and the terms last changed. */
-  legalUpdated: "2026-12-27",
+  legalUpdated: "2026-12-28",
 } as const;
 
 export const meaning = [

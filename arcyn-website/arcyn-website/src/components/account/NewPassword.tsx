@@ -46,7 +46,8 @@ export function NewPassword() {
       <Panel>
         <CircleCheck aria-hidden="true" className="size-12 text-[#5fd38a]" strokeWidth={1.5} />
         <h2 role="status" className="heading mt-6 text-3xl">Your password is changed</h2>
-        <p className="mt-3 max-w-[48ch] text-lg text-mute">Sign in with the new one inside ARCYN Launcher, in Settings under Account.</p>
+        <p className="mt-3 max-w-[48ch] text-lg text-mute">Sign in with the new one inside your ARCYN applications, in Settings under Account.</p>
+        <p className="mt-3 max-w-[48ch] text-mute">Do you use ARCYN Connect? Your messages are still locked with the password you had before. Connect asks for that one once. If you don’t remember it, a PC or phone where your messages are open can lock them with the new one: sign in there again.</p>
         <ButtonLink href="/account" className="mt-7">Go to my account</ButtonLink>
       </Panel>
     );

@@ -5,6 +5,9 @@ import { site } from "./src/config/site";
 // on a developer's PC it is http://lutore.localhost:3000.
 const LUTORE = [{ type: "host" as const, value: "lutore\\.(?:vercel\\.app|localhost)" }];
 
+/** The pages of LuTore Corp. besides the first one and the profiles of its companies. */
+const GROUP = ["about", "companies", "technology", "principles", "vision", "news", "contact", "privacy"];
+
 const config: NextConfig = {
   poweredByHeader: false,
   images: { formats: ["image/avif", "image/webp"], qualities: [75, 85] },
@@ -18,8 +21,9 @@ const config: NextConfig = {
       { source: "/lutore", has: LUTORE, destination: "/", permanent: false },
       { source: "/lutore/:path+", has: LUTORE, destination: "/:path+", permanent: false },
       { source: "/lutore/:path*", missing: LUTORE, destination: `${site.parent.href}/:path*`, permanent: false },
+      { source: "/news/:slug", has: LUTORE, destination: `${site.address}/news/:slug`, permanent: false },
       // And ARCYN's pages stay on ARCYN's.
-      { source: "/:page(products|downloads|about|vision|news|contact|account|support|privacy|terms|files|updates)/:rest*", has: LUTORE, destination: `${site.address}/:page/:rest*`, permanent: false },
+      { source: "/:page(products|downloads|account|support|terms|files|updates)/:rest*", has: LUTORE, destination: `${site.address}/:page/:rest*`, permanent: false },
     ];
   },
   async rewrites() {
@@ -27,12 +31,13 @@ const config: NextConfig = {
     return {
       beforeFiles: [
         own("/", "/lutore"),
+        own(`/:page(${GROUP.join("|")})`, "/lutore/:page"),
         own("/companies/:slug", "/lutore/companies/:slug"),
         own("/sitemap.xml", "/lutore/sitemap.xml"),
         own("/robots.txt", "/lutore/robots.txt"),
         own("/favicon.ico", "/images/lutore/favicon.ico"),
         // Anything else is not there, and says so in LuTore's own look.
-        own("/:path((?!_next/|images/|og/|lutore|companies/|sitemap\\.xml|robots\\.txt).+)", "/lutore/missing"),
+        own(`/:path((?!_next/|images/|og/|lutore|companies/|(?:${GROUP.join("|")})$|sitemap\\.xml|robots\\.txt).+)`, "/lutore/missing"),
       ],
       afterFiles: [],
       fallback: [],

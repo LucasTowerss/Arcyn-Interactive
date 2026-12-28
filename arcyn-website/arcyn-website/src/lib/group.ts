@@ -1,0 +1,48 @@
+import { companies } from "@/content/companies";
+import type { Article, Product, Release } from "@/content/types";
+import { getProducts } from "./catalog";
+import { getArticles } from "./news";
+
+export interface Milestone {
+  date: string;
+  title: string;
+  text: string;
+  href: string;
+}
+const published = (l: Release[]) => l.filter((r) => r.date && r.installer);
+
+/** What can be counted about the group, counted from what its companies have published. */
+export async function groupFacts() {
+  const products = await getProducts();
+  const released = products.filter((p) => published(p.releases).length > 0);
+  const phones = released.filter((p) => p.android && published(p.android.releases).length > 0);
+  return {
+    companies: companies.length,
+    products,
+    released,
+    planned: products.filter((p) => !released.includes(p)),
+    /** Every version anyone could download, on each system. */
+    versions: released.reduce((n, p) => n + published(p.releases).length + published(p.android?.releases ?? []).length, 0),
+    platforms: phones.length ? ["Windows", "Android"] : ["Windows"],
+    languages: [...new Set(released.flatMap((p) => p.technical.find(([k]) => k === "Languages")?.[1].split(", ") ?? []))],
+  };
+}
+
+/** First versions and full releases, taken from the release history so that no date is typed twice. */
+export async function milestones(): Promise<Milestone[]> {
+  const out: (Milestone & { rank: number })[] = [];
+  const article = (p: Product, version: string, android = false) => `${p.name}${android ? " for Android" : ""} ${version}`.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+  for (const p of await getProducts()) {
+    const l = published(p.releases).reverse();
+    const first = l[0];
+    if (!first) continue;
+    out.push({ rank: 0, date: first.date!, title: `${p.name} opens to the public`, text: `Version ${first.version} is the first one anyone can download.`, href: `/news/${article(p, first.version)}` });
+    const full = l.find((r) => /^[1-9]\d*\.0\.0$/.test(r.version) && r !== first);
+    if (full && p.status === "available") out.push({ rank: 1, date: full.date!, title: `${p.name} ${full.version}`, text: full.notes[0] ? `${full.notes.length} additions, among them: ${full.notes.slice(0, 3).map((n) => n.title).join(", ")}.` : "", href: `/news/${article(p, full.version)}` });
+    const phone = p.android && published(p.android.releases).reverse()[0];
+    if (phone) out.push({ rank: 2, date: phone.date!, title: `${p.name} comes to Android`, text: "The first application of the group for phones, with the same account and conversations.", href: `/news/${article(p, phone.version, true)}` });
+  }
+  return out.sort((a, b) => a.date.localeCompare(b.date) || a.rank - b.rank);
+}
+
+export const groupNews = async (most?: number): Promise<Article[]> => (await getArticles()).slice(0, most);

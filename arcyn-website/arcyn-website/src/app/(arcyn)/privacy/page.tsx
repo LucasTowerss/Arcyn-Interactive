@@ -13,11 +13,7 @@ export default function Privacy() {
       <p>The website doesn’t use cookies, advertising or visitor tracking, and you don’t need an account to use it. Fonts and pictures come from the website itself.</p>
       <p>Like every website, it runs on servers that receive your IP address and browser type with each request. The hosting provider may keep this for a limited time to operate and protect the service.</p>
       <h2>Contact form</h2>
-      {mailReady() ? (
-        <p>When you send a message, we receive your name, your email address and what you wrote. We use it only to answer you. An email service delivers the message for us. The website also counts messages per IP address for one hour to stop abuse.</p>
-      ) : (
-        <p>The contact form isn’t enabled yet, so it doesn’t send or save anything.</p>
-      )}
+      <p>When you send a message, we receive your name, your email address, the subject and what you wrote. It is stored in our database at Supabase, in the United States, where only we can read it, and we use it only to answer you. To limit how many messages arrive from one place, a short code made from your IP address, different every day, is kept with it. Messages are deleted after 180 days at the latest, once newer ones arrive.{mailReady() && " An email service also delivers a copy to us."}</p>
       <h2>ARCYN account</h2>
       <p>An account is optional. If you create one, we store:</p>
       <ul>
@@ -26,10 +22,11 @@ export default function Privacy() {
         <li>What you let ARCYN Performance save: its settings, your looks and layout, and your Boost profiles, which can contain names of programs. You can turn this off in the app.</li>
         <li>If you use ARCYN Connect: your username, picture and status text, your friends, followers and blocked people, your messages, your privacy rules and the app’s settings.</li>
       </ul>
+      <p>An account whose email was never confirmed is deleted after seven days.</p>
       <p>We use this only to provide the account: to sign you in, to give your applications their settings back, to deliver your messages, and to send emails about the account itself. We don’t sell it or use it for advertising.</p>
       <p>The accounts run on Supabase, a database service, on servers in the United States. Supabase also keeps technical records such as IP addresses and sign-in times for a limited time to protect the service.</p>
       <p>On this website, being signed in lasts until you close the tab. It is remembered in your browser’s storage, not in a cookie.</p>
-      <p>You can download or delete everything at any time on <Link href="/account">the account page</Link>. Deleting works at once. Backups of the database can keep a copy for a limited time.</p>
+      <p>You can download or delete everything at any time on <Link href="/account">the account page</Link>. Encrypted messages are opened in your browser for the download, with your password. Deleting works at once. Backups of the database can keep a copy for a limited time.</p>
       <h2>ARCYN Launcher</h2>
       <ul>
         <li>Your library, settings and playtime are stored on your PC. The launcher sends them to us only if you sign in to an ARCYN account, as described above.</li>
@@ -51,14 +48,17 @@ export default function Privacy() {
       </ul>
       <h2>ARCYN Connect</h2>
       <ul>
-        <li>Your messages are stored in our database, so they are the same on every device. They travel encrypted, and nobody but the two people in a conversation can open them through our service. They aren’t end-to-end encrypted, so we could technically read them.</li>
+        <li>From version 0.2.0 on, messages are encrypted from device to device: they are locked on yours and opened on the other person’s, and what our database holds can’t be read by us or anyone who gets a copy of it. This works as soon as both people have version 0.2.0 and have signed in or typed their password once. Messages from before, or to someone with an older version, are stored readable.</li>
+        <li>The key that opens your messages is stored with your account, locked with your password, so your other devices can open them too. We don’t have your password. If you forget it and no device of yours has your messages open, nobody can bring the old ones back.</li>
+        <li>What we still know: who writes to whom, when, and about how long a message is. Without that they couldn’t be delivered.</li>
+        <li>The service keeps messages for 90 days, and always the newest 200 of each conversation. Older ones that both people have received are deleted there and stay on the devices.</li>
         <li>Your name, username and picture are visible to people with an ARCYN account. Everything else, such as whether you are online, is visible to the people you choose in the settings, under Privacy.</li>
         <li>To recognize a game, Connect looks at where the program in front is on your disk. Only the name of a recognized game, its number on Steam and the time it started are sent, and only while you share them with someone. Other programs are never sent or remembered. It makes no screenshots and reads no keys. You can turn this off.</li>
         <li>While Connect is running, our database keeps that this PC or phone is online, for at most a few minutes after it goes quiet. Of games you played, it keeps the last six. You can clear them, and with “Nobody” none are kept.</li>
         <li>A copy of your conversations stays on your PC, in your Windows account, or on your phone, where only Connect can read it, until you sign out.</li>
         <li>On Android, Connect can’t see which games or apps you use, and doesn’t try. It shares only what you type. While it is closed it stays connected to our service, or looks for messages every 15 minutes or so, or not at all, as you choose in its settings. It doesn’t use Google’s notification service, and it asks for no access to your contacts, location, microphone, camera or files. A picture you choose for your profile is made smaller on the phone before it is sent.</li>
         <li>Covers of games come from Steam’s picture server. You can turn this off.</li>
-        <li>If you give up a username or delete your account, the name stays reserved for 30 days, so nobody can pose as you.</li>
+        <li>If you choose another username, the old one stays reserved for you for 30 days, so nobody can pose as you. If you delete your account, its name is free at once.</li>
         <li>If you use “Report a problem” or report a person, we receive what you wrote, your email address if you give one, and the lines the form shows you. Messages aren’t attached. Reports are kept as described for ARCYN Launcher.</li>
         <li>It asks this website whether there is a newer version when it opens and every few hours. You can turn this off in its settings, under About.</li>
         <li>If you delete your account, your conversations are deleted for the other people too.</li>

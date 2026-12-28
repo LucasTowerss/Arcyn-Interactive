@@ -1,5 +1,7 @@
-/** Rules of the contact form, shared by the page and the server. */
+/** Rules of the contact forms, shared by the pages and the server. */
 export const INQUIRY_TYPES = ["General inquiry", "Technical support", "Business inquiry", "Partnership", "Feedback"] as const;
+/** What people write to LuTore Corp. about. */
+export const GROUP_TYPES = ["Business inquiry", "Partnership", "Press", "General inquiry"] as const;
 
 export interface ContactMessage {
   name: string;
@@ -20,7 +22,7 @@ export function cleanMessage(input: unknown): ContactMessage {
   return { name: line("name"), email: line("email"), subject: line("subject"), type: line("type"), message: text("message") };
 }
 
-export function validateMessage(m: ContactMessage): ContactErrors {
+export function validateMessage(m: ContactMessage, types: readonly string[] = INQUIRY_TYPES): ContactErrors {
   const e: ContactErrors = {};
   if (!m.name) e.name = "Enter your name.";
   else if (m.name.length > LIMITS.name) e.name = `Use ${LIMITS.name} characters or fewer.`;
@@ -28,7 +30,7 @@ export function validateMessage(m: ContactMessage): ContactErrors {
   else if (m.email.length > LIMITS.email || !/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]{2,}$/.test(m.email)) e.email = "Enter a complete email address, such as name@example.com.";
   if (!m.subject) e.subject = "Enter a subject.";
   else if (m.subject.length > LIMITS.subject) e.subject = `Use ${LIMITS.subject} characters or fewer.`;
-  if (!(INQUIRY_TYPES as readonly string[]).includes(m.type)) e.type = "Choose what this is about.";
+  if (!types.includes(m.type)) e.type = "Choose what this is about.";
   if (m.message.length < 10) e.message = "Write at least 10 characters.";
   else if (m.message.length > LIMITS.message) e.message = `Use ${LIMITS.message.toLocaleString("en-US")} characters or fewer.`;
   return e;

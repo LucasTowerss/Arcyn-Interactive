@@ -136,7 +136,7 @@ function Mail({ kind, email, onBack }: { kind: "sent" | "confirm"; email: string
 function Home({ session, note, onSession, onLeave }: { session: Session; note: string; onSession: (s: Session) => void; onLeave: (note?: string) => void }) {
   const [saved, setSaved] = useState<Saved | null>(null);
   const [problem, setProblem] = useState("");
-  const [box, setBox] = useState<"" | "password" | "delete">("");
+  const [box, setBox] = useState<"" | "password" | "delete" | "data">("");
   const [one, setOne] = useState("");
   const [two, setTwo] = useState("");
   const [busy, setBusy] = useState(false);
@@ -169,7 +169,8 @@ function Home({ session, note, onSession, onLeave }: { session: Session; note: s
     setBusy(true);
     setWrong("");
     try {
-      if (box === "password") {
+      if (box === "data") await save(one);
+      else if (box === "password") {
         onSession(await setPassword(session, two, one));
         open("");
         setDone("Your password is changed.");
@@ -183,6 +184,14 @@ function Home({ session, note, onSession, onLeave }: { session: Session; note: s
       setBusy(false);
     }
   };
+  /** The first try goes without the password, which is only needed for encrypted messages. */
+  const save = async (word?: string | false) => {
+    const locked = await download(session, word);
+    open("");
+    setProblem("");
+    setDone(!locked ? "Your data is saved as a file." : `Your data is saved as a file. ${locked === 1 ? "1 message" : `${locked} messages`} in it stayed locked.`);
+  };
+  const ask = (e: unknown) => ((e as { code?: string }).code === "locked" ? open("data") : setProblem(text(e)));
   const facts: [string, string][] = saved
     ? [
         ["Username", saved.username ? `@${saved.username}` : "Choose one in ARCYN Connect"],
@@ -213,18 +222,20 @@ function Home({ session, note, onSession, onLeave }: { session: Session; note: s
       </dl>
       <p className="mt-5 max-w-[60ch] text-mute">ARCYN Launcher, ARCYN Performance and ARCYN Connect save here by themselves while you are signed in. Change what is saved in their settings, under Account.</p>
       <div className="mt-8 flex flex-wrap gap-3">
-        <Button tone="secondary" onClick={() => download(session).catch((e) => setProblem(text(e)))}>Download my data</Button>
+        <Button tone="secondary" onClick={() => save().catch(ask)}>Download my data</Button>
         <Button tone="secondary" onClick={() => open(box === "password" ? "" : "password")}>Change password</Button>
         <Button tone="secondary" onClick={() => open(box === "delete" ? "" : "delete")} className="border-[#ff8a8a]/50 text-[#ff9d9d]">Delete account</Button>
       </div>
       {box && (
         <form onSubmit={submit} noValidate className="mt-8 grid gap-6 border-t border-line pt-8">
           {box === "delete" && <p className="max-w-[56ch]">This deletes {session.email} and everything saved in it for good. Nobody can bring it back. Conversations in ARCYN Connect disappear for the other people too. Your PCs keep their own copy.</p>}
-          <Input key={box} label={box === "delete" ? "Type your password to confirm" : "Current password"} type="password" autoFocus autoComplete="current-password" value={one} onChange={(e) => setOne(e.target.value)} />
+          {box === "data" && <p className="max-w-[56ch]">Your messages in ARCYN Connect are encrypted, and only your password opens them. Type it, and the file holds them in a form you can read. They are opened in your browser, not by us.</p>}
+          <Input key={box} label={box === "delete" ? "Type your password to confirm" : box === "data" ? "Password" : "Current password"} type="password" autoFocus autoComplete="current-password" value={one} onChange={(e) => setOne(e.target.value)} />
           {box === "password" && <Input label="New password" note={PASSWORD_NOTE} type="password" autoComplete="new-password" value={two} onChange={(e) => setTwo(e.target.value)} />}
           <Problem>{wrong}</Problem>
           <div className="flex flex-wrap gap-3">
-            <Send busy={busy} disabled={!one || (box === "password" && !two)}>{box === "delete" ? "Delete account" : "Change password"}</Send>
+            <Send busy={busy} disabled={!one || (box === "password" && !two)}>{box === "delete" ? "Delete account" : box === "data" ? "Save the file" : "Change password"}</Send>
+            {box === "data" && <Button tone="quiet" onClick={() => save(false).catch(ask)}>Save without reading them</Button>}
             <Button tone="quiet" onClick={() => open("")}>Cancel</Button>
           </div>
         </form>

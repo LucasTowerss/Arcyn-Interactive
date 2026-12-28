@@ -19,6 +19,8 @@ export const products: Product[] = [
     screenshots: [
       { src: "/images/launcher-3/controller-mode.webp", alt: "Controller mode: one game fills the screen, its name on the left, and the other covers stand along a glowing horizon", caption: "Controller mode. Everything on a big screen, without a mouse." },
       { src: "/images/launcher-3/home.webp", alt: "The home page of ARCYN Launcher, with game covers standing along a curved horizon", caption: "Home. Your recent games stand on the horizon, ready to play." },
+      { src: "/images/launcher-5/tonight.webp", alt: "The page What should I play, with choices for time and mood and three suggested games with reasons", caption: "What should I play? Time and mood in, three of your own games out." },
+      { src: "/images/launcher-5/recap.webp", alt: "The recap of a month with hours, days, most played games and a picture to share", caption: "Your month in games, with example data and the picture to share." },
       { src: "/images/launcher-3/library.webp", alt: "The library page with a grid of game covers from several platforms", caption: "Library. Games from every platform you connect, with filters and search." },
       { src: "/images/launcher-3/collection.webp", alt: "A collection called With friends, with the covers of the games in it", caption: "Collections. Your own lists, in the sidebar and everywhere else." },
       { src: "/images/launcher-3/saves.webp", alt: "The page of a game with its save folder, automatic backups switched on and a list of backups to restore", caption: "Save backups. Go back to any of them." },
@@ -31,6 +33,8 @@ export const products: Product[] = [
     ],
     features: [
       { title: "One library for ten platforms", text: "Reads games from Steam, Epic Games, GOG Galaxy, Ubisoft Connect, EA app, Xbox, Battle.net, Amazon Games, itch.io and Riot Client.", state: "available" },
+      { title: "What should I play?", text: "Say how much time there is and what you are in the mood for, and the launcher picks three of your own games and tells you why. It works from your own sessions, on your PC. With an AI provider connected, you can say it in your own words. New in 1.2.0.", state: "available" },
+      { title: "Your month in games", text: "Hours, favorite games, longest session and average frame rate of each month, with a picture to share. Made on your PC, from what the launcher has seen. New in 1.2.0.", state: "available" },
       { title: "Controller mode", text: "Press a button on an Xbox or PlayStation controller and the launcher offers a full-screen mode where every page, setting and text field works without a mouse. Only the controller can turn it on. New in 1.0.0.", state: "available" },
       { title: "Collections", text: "Your own lists of games. With an account they are the same on every PC.", state: "available" },
       { title: "Save backups", text: "Finds where a game keeps its saves, copies them when you ask or after you play, and brings any copy back. What you have at that moment is kept first.", state: "available" },
@@ -70,6 +74,18 @@ export const products: Product[] = [
       "Installing a new version replaces the old one and keeps your library and settings. From 0.7.0 on, the launcher can do this by itself when you agree.",
     ],
     releases: [
+      {
+        version: "1.2.0",
+        date: "2026-12-28",
+        installer: { url: "/files/ARCYN-Launcher-1.2.0-setup.exe", platform: "Windows" },
+        picture: "/images/launcher-5/recap.webp",
+        notes: [
+          { title: "What should I play?", text: "Say how much time there is and what you are in the mood for, and ARCYN picks three of your own games and tells you why. It works from your sessions, on this PC. With Intelligence connected you can also say it in your own words." },
+          { title: "Your month in games", text: "Hours, favorite games, longest session and average frame rate of every month, under Statistics, with a picture to share. It is made on this PC and only from what ARCYN has seen." },
+          { title: "Signs in by itself", text: "After you create an account, open the link in the email on any device, and ARCYN is signed in a moment later." },
+          { title: "Ready for encrypted messages", text: "ARCYN Connect now encrypts messages. If you change your password here, their key is locked with the new one too." },
+        ],
+      },
       {
         version: "1.1.0",
         date: "2026-12-27",
@@ -209,6 +225,7 @@ export const products: Product[] = [
       { src: "/images/performance-3/overview.webp", alt: "The Overview page with charts over time and the state of the PC below them", caption: "Overview, with example readings. The whole PC on one time axis, and what deserves a look." },
       { src: "/images/performance-3/hardware.webp", alt: "The Hardware page showing a motherboard with processor, memory, graphics card, drives and chipset, each with its live readings", caption: "Hardware, with an example PC. Your parts on a motherboard. Choose one to see what it reports." },
       { src: "/images/performance-3/setup.webp", alt: "AI Quick Setup at the step Analysis, with what ARCYN AI says about the PC and the parts it found", caption: "AI Quick Setup, with an example PC and an example answer. The AI analyzes and chooses, you confirm." },
+      { src: "/images/performance-4/proof.webp", alt: "Before and after: one game compared across two sessions, with frame rate, 1% low, stutters and temperature", caption: "Before and after, with example values. What AI Quick Setup really changed." },
       { src: "/images/performance-2/overlay.webp", alt: "The overlay in the corner of a game, with frame rate, load, temperatures, memory and a graph of frame times", caption: "Overlay, with example values over a drawn scene. The panel is one of three layouts." },
       { src: "/images/performance-3/intelligence.webp", alt: "The Intelligence page with findings, each with how sure it is", caption: "Intelligence, with example findings. What changed on this PC, and how sure that is." },
       { src: "/images/performance-3/latency.webp", alt: "The Latency page with a chart of the slowest frames of a game and the causes of its stutters", caption: "Latency, with an example game. When it stuttered, and what happened at that moment." },
@@ -223,6 +240,7 @@ export const products: Product[] = [
     ],
     features: [
       { title: "AI Quick Setup", text: "ARCYN AI gets to know your PC, says what holds it back and chooses what fits this hardware, with a reason for each choice. You review and confirm before anything changes, and one button takes it all back. It uses your own AI provider or a free model on your PC, and works without AI too. New in 2.3.0.", state: "available" },
+      { title: "Before and after", text: "Play a game, run AI Quick Setup, and play it again. The app shows frame rate, 1% lows, stutters, temperatures and power of both side by side, as they were measured. If nothing got better, it says so. New in 2.4.0.", state: "available" },
       { title: "Your hardware on a motherboard", text: "Processor, memory, graphics card, drives, chipset and cooling on a drawn board, with live readings. Laptops get their own. What your PC doesn't report is called just that. New in 2.2.0.", state: "available" },
       { title: "Live readings", text: "Processor, graphics card, memory, disks and temperatures, with a history of one day.", state: "available" },
       { title: "Memory and video memory", text: "Kept apart, with the programs that use them. There is no fake “clean memory” button.", state: "available" },
@@ -268,6 +286,17 @@ export const products: Product[] = [
       "Installing a new version replaces the old one and keeps your settings. From 1.2.0 on, the app can do this by itself when you agree.",
     ],
     releases: [
+      {
+        version: "2.4.0",
+        date: "2026-12-28",
+        installer: { url: "/files/Arcyn-Performance-2.4.0-setup.exe", platform: "Windows" },
+        picture: "/images/performance-4/proof.webp",
+        notes: [
+          { title: "Before and after", text: "Play a game, run AI Quick Setup, and play it again. Under Benchmark, ARCYN shows both next to each other: frame rate, 1% lows, stutters, temperatures and power, as they were really measured. If nothing got better, it says so, and one button takes the changes back." },
+          { title: "Signs in by itself", text: "After you create an account, open the link in the email on any device, and ARCYN is signed in a moment later." },
+          { title: "Ready for encrypted messages", text: "ARCYN Connect now encrypts messages. If you change your password here, their key is locked with the new one too." },
+        ],
+      },
       {
         version: "2.3.0",
         date: "2026-12-27",
@@ -366,6 +395,7 @@ export const products: Product[] = [
     icon: "connect",
     screenshots: [
       { src: "/images/connect-2/messages.webp", alt: "The Messages page with a list of conversations and an open one, with speech bubbles and marks for read messages", caption: "Messages, with example people and games. Sending, sent, delivered, read." },
+      { src: "/images/connect-3/numbers.webp", alt: "The dialog behind the lock of a conversation, with twelve groups of numbers to compare", caption: "Encrypted, with example people. The numbers behind the lock are the same on both sides." },
       { src: "/images/connect-2/home.webp", alt: "The Home page with cards of games and the people who play them, a friend request and unread messages", caption: "Home. Who plays what, and what waits for you." },
       { src: "/images/connect-2/friends.webp", alt: "The Friends page with a field to add someone by username, a request and a list of friends with their state", caption: "Friends. Added by username, and only when both agree." },
       { src: "/images/connect-2/profile.webp", alt: "A profile with picture, status text, followers, the current game and games played lately", caption: "Profile. What the person decided to show you." },
@@ -382,6 +412,7 @@ export const products: Product[] = [
       { title: "Friends and followers", text: "Two separate things. Becoming friends takes both of you. Following doesn't, unless the account is private.", state: "available" },
       { title: "Shows what you play", text: "Recognizes games from Steam, Epic Games, GOG Galaxy, Ubisoft, EA, Riot Games, Amazon Games and Xbox, and well-known ones without a store. Add any other game once, or type what you play.", state: "available" },
       { title: "You choose who sees it", text: "Everyone, followers, people you follow, friends, only people you pick, or nobody. Single people can always or never see it.", state: "available" },
+      { title: "Encrypted from device to device", text: "Messages are locked on your device and opened on the other person's. What the service stores can't be read by ARCYN. Twelve groups of numbers let you both check that nobody sits in between. New in 0.2.0.", state: "available" },
       { title: "Rules that hold", text: "The service itself checks every rule. Someone who isn't allowed to see your game doesn't receive it, whatever program they use.", state: "available" },
       { title: "Blocking and reporting", text: "Someone you block can't write to you, follow you, find you or see anything about you. They aren't told.", state: "available" },
       { title: "Discover and search", text: "Find people by username or name, and see who plays right now among those who share it with everyone.", state: "available" },
@@ -394,7 +425,7 @@ export const products: Product[] = [
     technical: [
       ["Type", "Windows application, and an app for Android"],
       ["Built with", "Tauri, Rust, React and TypeScript. The Android version uses Java and React"],
-      ["Your messages", "Stored in ARCYN's database so they are the same on every device, with a copy on your PC or phone until you sign out. Not end-to-end encrypted"],
+      ["Your messages", "Encrypted from device to device from 0.2.0 on. ARCYN's database keeps what it can't read for 90 days, so your messages reach all your devices, and a copy stays on your PC or phone until you sign out"],
       ["What it reads", "Where the program in front is on your disk, to recognize a game. No screenshots, keys or browsing"],
       ["Languages", "English, Spanish"],
       ["Installer", "Per user, no administrator rights needed"],
@@ -408,7 +439,8 @@ export const products: Product[] = [
     ],
     notes: [
       "This is an early version. It was tested with many simulated people on a copy of the service, and has not run on many real PCs yet.",
-      "Messages travel encrypted and are kept closed to everyone else, but they are not end-to-end encrypted: ARCYN could technically read them. Don't send passwords or card numbers.",
+      "Messages are encrypted once both people have version 0.2.0. Older messages, and messages to someone with an older version, are stored readable. The lock above a conversation shows which it is. No outside expert has reviewed the encryption yet.",
+      "The key of your messages is locked with your password. If you forget it and no device of yours has them open, nobody can bring them back.",
       "Notifications arrive while Connect is running. If you quit it completely, messages wait until you open it again.",
       "There are no voice or video calls and no public servers.",
       "The installer isn't digitally signed yet, so Windows may show a warning before it runs. You can compare the file with the SHA-256 value on this page.",
@@ -427,6 +459,16 @@ export const products: Product[] = [
         "There is no version for iPhone.",
       ],
       releases: [
+        {
+          version: "0.2.0",
+          date: "2026-12-28",
+          installer: { url: "/files/Arcyn-Connect-0.2.0.apk", platform: "Android" },
+          picture: "/images/connect-3/numbers-phone.webp",
+          notes: [
+            { title: "Encrypted from device to device", text: "Only you and the person you write to can read your messages now, not even ARCYN. Connect asks for your password once to make your key. Compare the numbers behind the lock to be sure." },
+            { title: "Names are free again", text: "When an account is deleted, its username can be taken again at once." },
+          ],
+        },
         {
           version: "0.1.2",
           date: "2026-12-28",
@@ -460,6 +502,16 @@ export const products: Product[] = [
       ],
     },
     releases: [
+      {
+        version: "0.2.0",
+        date: "2026-12-28",
+        installer: { url: "/files/Arcyn-Connect-0.2.0-setup.exe", platform: "Windows" },
+        picture: "/images/connect-3/numbers.webp",
+        notes: [
+          { title: "Encrypted from device to device", text: "Only you and the person you write to can read your messages now, not even ARCYN. Connect asks for your password once to make your key. Compare the numbers behind the lock to be sure." },
+          { title: "Names are free again", text: "When an account is deleted, its username can be taken again at once." },
+        ],
+      },
       {
         version: "0.1.2",
         date: "2026-12-28",

@@ -48,6 +48,6 @@ export const navigation = [
 export function siteUrl(): string {
   const own = process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/+$/, "");
   if (own) return own;
-  const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL ?? process.env.VERCEL_URL;
-  return vercel ? `https://${vercel}` : "http://localhost:3000";
+  // Not VERCEL_PROJECT_PRODUCTION_URL: with several sites in one project, that is the shortest address, not ours.
+  return process.env.VERCEL ? site.address : "http://localhost:3000";
 }

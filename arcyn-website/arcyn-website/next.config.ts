@@ -12,6 +12,8 @@ const config: NextConfig = {
   async redirects() {
     return [
       { source: "/products/boost", destination: "/products/performance", permanent: true },
+      // Vercel's second name for this project. Browsers keep what stands behind the #.
+      { source: "/:path*", has: [{ type: "host" as const, value: "arcyn-interactive-arcyn-interactive\\.vercel\\.app" }], destination: `${site.address}/:path*`, permanent: false },
       // LuTore's pages have one address each, on its own site.
       { source: "/lutore", has: LUTORE, destination: "/", permanent: false },
       { source: "/lutore/:path+", has: LUTORE, destination: "/:path+", permanent: false },

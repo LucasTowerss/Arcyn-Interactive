@@ -1,3 +1,5 @@
+import { site } from "@/config/site";
+
 /** The companies of LuTore Corp. Each one gets a place in the list, a page of its own, and a line
  * in the site's map. To add one, copy the block and change its values; nothing else is needed. */
 export interface Company {
@@ -34,7 +36,7 @@ export const companies: Company[] = [
       { title: "Gaming technology", text: "Game libraries, hardware readings, frame rate measurement, recording and controller support." },
       { title: "The ARCYN ecosystem", text: "Separate programs that know each other: one account, one username, settings that follow you to the next PC." },
     ],
-    website: { label: "Visit ARCYN Interactive", href: "/" },
+    website: { label: "Visit ARCYN Interactive", href: site.address },
     products: "arcyn",
     logo: "arcyn",
   },

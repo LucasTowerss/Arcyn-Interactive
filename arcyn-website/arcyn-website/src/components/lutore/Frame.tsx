@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Logo } from "./Emblem";
 
-const LINKS = [["About Us", "/lutore#about"], ["Our Companies", "/lutore#companies"], ["ARCYN Interactive", "/lutore/companies/arcyn-interactive"], ["Our Vision", "/lutore#vision"], ["Contact", "/lutore#contact"]] as const;
+const LINKS = [["About Us", "/#about"], ["Our Companies", "/#companies"], ["ARCYN Interactive", "/companies/arcyn-interactive"], ["Our Vision", "/#vision"], ["Contact", "/#contact"]] as const;
 
 export function Top() {
   const [open, setOpen] = useState(false);
@@ -19,7 +19,7 @@ export function Top() {
   return (
     <header className="sticky top-0 z-40 border-b border-(--rule) bg-(--paper)">
       <div className="shell flex h-18 items-center justify-between gap-6">
-        <Link href="/lutore" aria-label="LuTore Corp., home" onClick={() => setOpen(false)}><Logo /></Link>
+        <Link href="/" aria-label="LuTore Corp., home" onClick={() => setOpen(false)}><Logo /></Link>
         <nav aria-label="Main" className="hidden gap-8 lg:flex">
           {LINKS.map(([name, href]) => <Link key={href} href={href} className="py-2 text-base text-(--soft) underline-offset-[0.45em] hover:text-(--deep) hover:underline">{name}</Link>)}
         </nav>

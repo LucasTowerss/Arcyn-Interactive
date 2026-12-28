@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CompanyEntry } from "@/components/lutore/Company";
 import { Torus } from "@/components/lutore/Emblem";
+import { site } from "@/config/site";
 import { companies } from "@/content/companies";
 import { mailReady } from "@/lib/mail";
 
 const description = "LuTore Corp. is the parent company of ARCYN Interactive. It develops and owns companies in software and gaming technology.";
-export const metadata: Metadata = { title: { absolute: "LuTore Corp." }, description, alternates: { canonical: "/lutore" }, openGraph: { title: "LuTore Corp.", description, url: "/lutore", siteName: "LuTore Corp.", type: "website", images: [{ url: "/og/lutore.png", width: 1200, height: 630, alt: "LuTore Corp." }] }, twitter: { card: "summary_large_image", title: "LuTore Corp.", description, images: ["/og/lutore.png"] } };
+export const metadata: Metadata = { title: { absolute: "LuTore Corp." }, description, alternates: { canonical: "/" }, openGraph: { title: "LuTore Corp.", description, url: "/", siteName: "LuTore Corp.", type: "website", images: [{ url: "/og/lutore.png", width: 1200, height: 630, alt: "LuTore Corp." }] }, twitter: { card: "summary_large_image", title: "LuTore Corp.", description, images: ["/og/lutore.png"] } };
 
 const ROLE: [string, string][] = [
   ["It owns", "LuTore Corp. holds its companies for the long run. They are built to stay, not to be passed on."],
@@ -67,16 +68,16 @@ export default function Home() {
         <div className="shell grid gap-x-16 gap-y-10 py-24 md:py-32 lg:grid-cols-[1fr_1.35fr]">
           <h2 className="text-[clamp(2.2rem,4.6vw,4.25rem)] leading-[1.02] font-semibold tracking-[-0.035em]">Contact</h2>
           <div className="max-w-[54ch] text-lg">
-            <p>LuTore Corp. doesn’t have an address or telephone number of its own to publish yet, so none is shown here.</p>
             {mailReady() ? (
               <>
-                <p className="mt-4 text-(--soft)">Questions about the group, business inquiries and partnerships go through the contact page of ARCYN Interactive. Choose “Business inquiries” or “Partnerships” there.</p>
-                <Link href="/contact" className="mt-8 inline-flex h-13 items-center bg-(--deep) px-7 font-semibold text-white hover:bg-(--sign)">Go to the contact page</Link>
+                <p>Questions about the group, business inquiries and partnerships go through the contact page of ARCYN Interactive. Choose “Business inquiries” or “Partnerships” there.</p>
+                <Link href={`${site.address}/contact`} className="mt-8 inline-flex h-13 items-center bg-(--deep) px-7 font-semibold text-white hover:bg-(--sign)">Go to the contact page</Link>
               </>
             ) : (
               <>
-                <p className="mt-4 text-(--soft)">Business inquiries and partnerships will go through the contact page of ARCYN Interactive. Sending messages there isn’t open yet. As soon as it is, this section will say so.</p>
-                <Link href="/contact" className="mt-8 inline-flex h-13 items-center bg-(--deep) px-7 font-semibold text-white hover:bg-(--sign)">See the contact page</Link>
+                <p>Business inquiries and partnerships go through ARCYN Interactive, the first company of the group.</p>
+                <p className="mt-4 text-(--soft)">Its contact form isn’t open yet. The page shows when it is.</p>
+                <Link href={`${site.address}/contact`} className="mt-8 inline-flex h-13 items-center bg-(--deep) px-7 font-semibold text-white hover:bg-(--sign)">See the contact page</Link>
               </>
             )}
           </div>

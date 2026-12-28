@@ -15,7 +15,7 @@ export function CompanyLogo({ company, className }: { company: Company; classNam
 export function CompanyEntry({ company }: { company: Company }) {
   return (
     <li className="border-t border-(--deep)">
-      <Link href={`/lutore/companies/${company.slug}`} className="group grid gap-x-10 gap-y-6 py-9 md:grid-cols-[9rem_1fr] md:py-12 lg:grid-cols-[13rem_1fr_16rem]">
+      <Link href={`/companies/${company.slug}`} className="group grid gap-x-10 gap-y-6 py-9 md:grid-cols-[9rem_1fr] md:py-12 lg:grid-cols-[13rem_1fr_16rem]">
         <CompanyLogo company={company} className="size-24 md:size-36 lg:size-52" />
         <span className="block">
           <span className="block text-[clamp(1.9rem,4vw,3.5rem)] leading-[1.05] font-semibold tracking-[-0.03em] decoration-2 underline-offset-[0.16em] group-hover:underline">{company.name}</span>

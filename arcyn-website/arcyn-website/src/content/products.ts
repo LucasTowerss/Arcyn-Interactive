@@ -199,7 +199,7 @@ export const products: Product[] = [
     slug: "performance",
     name: "ARCYN Performance",
     category: "PC Performance",
-    status: "early-access",
+    status: "available",
     question: "What is holding my PC back?",
     description: "See what your PC is really doing, understand what limits it, and change only what you choose. Changed settings can be put back.",
     details: "It reads your processor, graphics card, memory and video memory from Windows and the driver of your card, and explains the numbers. A value your PC doesn't report stays empty instead of being guessed, and nothing promises a frame rate.",
@@ -208,7 +208,7 @@ export const products: Product[] = [
     screenshots: [
       { src: "/images/performance-3/overview.webp", alt: "The Overview page with charts over time and the state of the PC below them", caption: "Overview, with example readings. The whole PC on one time axis, and what deserves a look." },
       { src: "/images/performance-3/hardware.webp", alt: "The Hardware page showing a motherboard with processor, memory, graphics card, drives and chipset, each with its live readings", caption: "Hardware, with an example PC. Your parts on a motherboard. Choose one to see what it reports." },
-      { src: "/images/performance-3/setup.webp", alt: "Quick Setup at the step Recommendations, with the benefit and disadvantage of each suggestion", caption: "Quick Setup, with example findings. Every suggestion says what speaks for it and against it." },
+      { src: "/images/performance-3/setup.webp", alt: "AI Quick Setup at the step Analysis, with what ARCYN AI says about the PC and the parts it found", caption: "AI Quick Setup, with an example PC and an example answer. The AI analyzes and chooses, you confirm." },
       { src: "/images/performance-2/overlay.webp", alt: "The overlay in the corner of a game, with frame rate, load, temperatures, memory and a graph of frame times", caption: "Overlay, with example values over a drawn scene. The panel is one of three layouts." },
       { src: "/images/performance-3/intelligence.webp", alt: "The Intelligence page with findings, each with how sure it is", caption: "Intelligence, with example findings. What changed on this PC, and how sure that is." },
       { src: "/images/performance-3/latency.webp", alt: "The Latency page with a chart of the slowest frames of a game and the causes of its stutters", caption: "Latency, with an example game. When it stuttered, and what happened at that moment." },
@@ -222,7 +222,7 @@ export const products: Product[] = [
       { src: "/images/performance-3/light.webp", alt: "The Overview page in a light blue look", caption: "The Frost look, with example readings." },
     ],
     features: [
-      { title: "Quick Setup", text: "Finds out what is in your PC, checks how Windows is set up and suggests what fits. You choose, review and confirm, and one button takes it all back. ARCYN AI can weigh the list with your own provider, but changes nothing. New in 2.2.0.", state: "available" },
+      { title: "AI Quick Setup", text: "ARCYN AI gets to know your PC, says what holds it back and chooses what fits this hardware, with a reason for each choice. You review and confirm before anything changes, and one button takes it all back. It uses your own AI provider or a free model on your PC, and works without AI too. New in 2.3.0.", state: "available" },
       { title: "Your hardware on a motherboard", text: "Processor, memory, graphics card, drives, chipset and cooling on a drawn board, with live readings. Laptops get their own. What your PC doesn't report is called just that. New in 2.2.0.", state: "available" },
       { title: "Live readings", text: "Processor, graphics card, memory, disks and temperatures, with a history of one day.", state: "available" },
       { title: "Memory and video memory", text: "Kept apart, with the programs that use them. There is no fake “clean memory” button.", state: "available" },
@@ -262,12 +262,22 @@ export const products: Product[] = [
       ["Internet", "Optional. Needed for ARCYN AI, updates, the search for drivers and an ARCYN account."],
     ],
     notes: [
-      "This is an early version. It was tested with stand-ins for graphics drivers and for the apps Debloat removes, and has not run on many real PCs yet. Take small steps when you tune, and read the list before you remove apps.",
+      "Graphics cards and drivers differ, and not every combination has been tried. Take small steps when you tune, and read the list before you remove apps.",
       "Running a graphics card outside its normal values makes it hotter, can make games crash and may affect its warranty.",
       "The installer isn't digitally signed yet, so Windows may show a warning before it runs. You can compare the file with the SHA-256 value on this page.",
       "Installing a new version replaces the old one and keeps your settings. From 1.2.0 on, the app can do this by itself when you agree.",
     ],
     releases: [
+      {
+        version: "2.3.0",
+        date: "2026-12-27",
+        installer: { url: "/files/Arcyn-Performance-2.3.0-setup.exe", platform: "Windows" },
+        picture: "/images/performance-3/setup.webp",
+        notes: [
+          { title: "AI Quick Setup", text: "ARCYN AI now does the analysis: it gets to know your PC, says what holds it back, and chooses what fits this hardware, with a reason for each choice. You review and confirm before anything changes. You can connect your AI right there, or go on without it." },
+          { title: "Out of early access", text: "ARCYN Performance is now a full release. Your settings and history stay as they are." },
+        ],
+      },
       {
         version: "2.2.0",
         date: "2026-12-27",

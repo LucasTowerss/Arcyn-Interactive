@@ -1,12 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Mark } from "@/components/brand/Mark";
+import { Emblem } from "@/components/lutore/Emblem";
 import { ButtonLink } from "@/components/ui/Button";
 import { PageHead } from "@/components/ui/PageHead";
 import { meaning, site } from "@/config/site";
 import { pageMetadata } from "@/lib/seo";
 
-export const metadata = pageMetadata({ title: "About Us", description: "ARCYN Interactive is a software company founded by LT Corp. and part of LuTore Corp. Our mission, our story and what we value.", path: "/about" });
+export const metadata = pageMetadata({ title: "About Us", description: "ARCYN Interactive is a software company founded and owned by LuTore Corp. Our mission, our story and what we value.", path: "/about" });
 
 const VALUES = [
   ["Innovation", "We look for a better answer before we settle for the usual one."],
@@ -20,7 +21,7 @@ export default function About() {
   return (
     <>
       <PageHead title="BUILT WITH A VISION. DRIVEN BY INNOVATION.">
-        <p>ARCYN Interactive is a software and technology company founded by LT Corp. It is a subsidiary of <Link href={site.parent.href} className="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">{site.parent.name}</Link></p>
+        <p>ARCYN Interactive is a software and technology company founded and owned by <Link href={site.parent.href} className="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">{site.parent.name}</Link></p>
       </PageHead>
 
       <section className="section shell grid gap-x-16 gap-y-10 lg:grid-cols-[1fr_1.1fr]">
@@ -51,7 +52,7 @@ export default function About() {
           <p className="text-xl text-ink md:text-2xl md:leading-relaxed">ARCYN starts from a simple idea: playing on a PC is great, and the software around it could be much better.</p>
           <p>Games are spread over many launchers. Friends are on different platforms. Knowing how a PC handles a game takes one more program, and finding a small tool that helps takes an evening. Each of these is a problem software can solve.</p>
           <p>One huge application that does everything would be one more thing to deal with. ARCYN’s answer is several applications, each made for one job and useful by itself.</p>
-          <p>We are at the beginning. ARCYN Launcher is released. ARCYN Performance and ARCYN Connect can be used today as early versions, and Hub is planned.</p>
+          <p>We are at the beginning. ARCYN Launcher and ARCYN Performance are released. ARCYN Connect can be used today as an early version, and Hub is planned.</p>
         </div>
       </section>
 
@@ -63,17 +64,16 @@ export default function About() {
             ) : (
               <>
                 <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(90%_60%_at_50%_108%,rgb(71_123_255/0.5),transparent)]" />
-                <p aria-hidden="true" className="absolute inset-0 grid place-items-center pb-[12%] text-[clamp(7rem,30vw,11.5rem)] leading-none font-extrabold tracking-[-0.06em] [font-stretch:125%]">
-                  {site.founder.initials}
-                </p>
+                <div className="absolute inset-0 grid place-items-center pb-[12%]"><Emblem className="w-[46%]" /></div>
                 <svg aria-hidden="true" viewBox="0 0 100 24" className="absolute inset-x-0 bottom-0 w-full"><path d="M-4 24Q50 -2 104 24" fill="#080a0f" stroke="#fff" strokeWidth="0.7" /></svg>
               </>
             )}
           </div>
           <div>
             <h2 id="founder" className="display text-[clamp(2.6rem,6.4vw,6rem)]">{site.founder.name}</h2>
-            <p className="mt-4 text-xl text-frost">{site.founder.position}, {site.name}</p>
+            <p className="mt-4 text-xl text-frost">{site.founder.position}</p>
             <p className="mt-7 max-w-[54ch] text-lg text-mute md:text-xl md:leading-relaxed">{site.founder.description}</p>
+            <div className="mt-9"><ButtonLink href={site.parent.href} tone="secondary" size="lg">Visit LuTore Corp.</ButtonLink></div>
           </div>
         </div>
       </section>

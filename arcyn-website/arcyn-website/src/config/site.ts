@@ -3,18 +3,19 @@ export const site = {
   name: "ARCYN Interactive",
   shortName: "ARCYN",
   slogan: "Everything Gaming. Better.",
-  description: "ARCYN Interactive develops applications for PC gamers. Founded by LT Corp., a company of LuTore Corp.",
+  description: "ARCYN Interactive develops applications for PC gamers. A company of LuTore Corp.",
+  /** Where this site is. The site of LuTore Corp. links here with the complete address. */
+  address: "https://arcyn-interactive.vercel.app",
   founder: {
-    name: "LT Corp.",
-    /** Shown large on the About page. */
-    initials: "LT",
-    position: "Founder",
-    description: "LT Corp. founded ARCYN Interactive with the vision of building an ecosystem of innovative software products designed to improve the gaming experience.",
-    /** A picture in /public. Without one, the page shows the initials. */
+    name: "LuTore Corp.",
+    position: "Founder and parent company of ARCYN Interactive",
+    description: "LuTore Corp. founded ARCYN Interactive with the vision of building an ecosystem of innovative software products designed to improve the gaming experience.",
+    /** A picture in /public. Without one, the page shows the emblem of LuTore Corp. */
     photo: null as string | null,
   },
-  /** The company ARCYN Interactive belongs to, with a site of its own under this address. */
-  parent: { name: "LuTore Corp.", href: "/lutore" },
+  /** The company ARCYN Interactive belongs to. Its site is part of this project, in `src/app/lutore`,
+   * and `next.config.ts` serves it under its own address. */
+  parent: { name: "LuTore Corp.", href: "https://lutore.vercel.app" },
   /** Only real profiles belong here. While the list is empty, the footer leaves the section out. */
   social: [] as { name: string; url: string }[],
   /** Set to false once confirmation emails reach everyone (Supabase, Authentication, SMTP Settings). */

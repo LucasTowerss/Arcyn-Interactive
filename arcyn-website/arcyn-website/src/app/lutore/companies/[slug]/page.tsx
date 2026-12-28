@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ProductIcon } from "@/components/brand/ProductIcon";
 import { CompanyLogo } from "@/components/lutore/Company";
+import { site } from "@/config/site";
 import { companies, getCompany } from "@/content/companies";
 import { STATUS } from "@/content/types";
 import { getProducts } from "@/lib/catalog";
@@ -14,7 +15,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const c = getCompany((await params).slug);
   if (!c) return {};
   const title = `${c.name} | LuTore Corp.`;
-  return { title: { absolute: title }, description: c.summary, alternates: { canonical: `/lutore/companies/${c.slug}` }, openGraph: { title, description: c.summary, siteName: "LuTore Corp.", images: ["/og/lutore.png"] } };
+  return { title: { absolute: title }, description: c.summary, alternates: { canonical: `/companies/${c.slug}` }, openGraph: { title, description: c.summary, siteName: "LuTore Corp.", images: ["/og/lutore.png"] } };
 }
 
 /** The profile of any company of the group. */
@@ -25,7 +26,7 @@ export default async function Profile({ params }: Props) {
   return (
     <>
       <div className="shell pt-10 pb-20 md:pt-14 md:pb-28">
-        <Link href="/lutore#companies" className="text-(--soft) underline-offset-4 hover:text-(--deep) hover:underline">Our Companies</Link>
+        <Link href="/#companies" className="text-(--soft) underline-offset-4 hover:text-(--deep) hover:underline">Our Companies</Link>
         <div className="mt-10 grid items-end gap-x-14 gap-y-8 md:grid-cols-[1fr_auto]">
           <h1 className="text-[clamp(2.8rem,8vw,7.5rem)] leading-[0.96] font-semibold tracking-[-0.045em]">{c.name}</h1>
           <CompanyLogo company={c} className="size-28 md:size-44" />
@@ -53,7 +54,7 @@ export default async function Profile({ params }: Props) {
             <ul className="mt-10 border-b border-(--rule)">
               {products.map((p) => (
                 <li key={p.slug} className="border-t border-(--rule)">
-                  <Link href={`/products/${p.slug}`} className="group grid items-center gap-x-6 gap-y-3 py-6 sm:grid-cols-[4rem_minmax(0,16rem)_1fr_9rem]">
+                  <Link href={`${site.address}/products/${p.slug}`} className="group grid items-center gap-x-6 gap-y-3 py-6 sm:grid-cols-[4rem_minmax(0,16rem)_1fr_9rem]">
                     <ProductIcon product={p} className="size-14 sm:size-16" />
                     <span className="text-xl font-semibold underline-offset-4 group-hover:underline">{p.name}</span>
                     <span className="max-w-[60ch] text-(--soft)">{p.description}</span>

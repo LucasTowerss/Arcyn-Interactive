@@ -6,13 +6,14 @@ import { MarkDefs } from "@/components/brand/Mark";
 import { Year } from "@/components/layout/Year";
 import { Logo } from "@/components/lutore/Emblem";
 import { Top } from "@/components/lutore/Frame";
+import { site } from "@/config/site";
 import { companies } from "@/content/companies";
 
 const grotesk = localFont({ src: "../../fonts/SchibstedGrotesk-latin.woff2", variable: "--font-lutore", weight: "400 900", display: "swap", adjustFontFallback: "Arial" });
 
-const HERE = [["About Us", "/lutore#about"], ["Our Vision", "/lutore#vision"], ["Contact", "/lutore#contact"]] as const;
+const HERE = [["About Us", "/#about"], ["Our Vision", "/#vision"], ["Contact", "/#contact"]] as const;
 
-export const metadata: Metadata = { applicationName: "LuTore Corp.", creator: "LuTore Corp.", publisher: "LuTore Corp.", icons: { icon: [{ url: "/lutore/icon.svg", type: "image/svg+xml" }] } };
+export const metadata: Metadata = { metadataBase: new URL(site.parent.href), applicationName: "LuTore Corp.", creator: "LuTore Corp.", publisher: "LuTore Corp.", icons: { icon: [{ url: "/images/lutore/icon.svg", type: "image/svg+xml" }], apple: [{ url: "/images/lutore/apple-icon.png", sizes: "180x180" }] } };
 export const viewport: Viewport = { themeColor: "#ffffff", colorScheme: "light" };
 
 export default function Layout({ children }: { children: ReactNode }) {
@@ -26,7 +27,7 @@ export default function Layout({ children }: { children: ReactNode }) {
           <Logo className="text-white" />
           <nav aria-label="Footer" className="flex flex-wrap gap-x-16 gap-y-8">
             <div><h2 className="font-semibold text-white">LuTore Corp.</h2><ul className="mt-2">{HERE.map(([n, h]) => <li key={h}><Link href={h} className="inline-block py-1.5 hover:text-white hover:underline">{n}</Link></li>)}</ul></div>
-            <div><h2 className="font-semibold text-white">Our Companies</h2><ul className="mt-2">{companies.map((c) => <li key={c.slug}><Link href={`/lutore/companies/${c.slug}`} className="inline-block py-1.5 hover:text-white hover:underline">{c.name}</Link></li>)}</ul></div>
+            <div><h2 className="font-semibold text-white">Our Companies</h2><ul className="mt-2">{companies.map((c) => <li key={c.slug}><Link href={`/companies/${c.slug}`} className="inline-block py-1.5 hover:text-white hover:underline">{c.name}</Link></li>)}</ul></div>
           </nav>
         </div>
         <div className="shell pb-10 text-base">© <Year /> LuTore Corp. All rights reserved.</div>

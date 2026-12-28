@@ -22,7 +22,7 @@ export function Signed() {
     return (
       <Panel>
         <CircleCheck aria-hidden="true" className="size-14 text-[#5fd38a]" strokeWidth={1.5} />
-        <h2 role="status" className="heading mt-6 text-3xl md:text-4xl">You are signed in</h2>
+        <h2 role="status" className="heading mt-6 text-3xl md:text-4xl">You are now signed in</h2>
         <p className="mt-3 max-w-[48ch] text-lg break-words text-mute">Your email is confirmed{email && <>: <span className="text-white">{email}</span></>}</p>
         <dl className="mt-8 border-t border-line">
           <div className="border-b border-line py-5"><dt className="font-semibold">Coming from ARCYN Connect?</dt><dd className="mt-1 text-mute">Go back to it. It signs in by itself within a few seconds, and you can close this page.</dd></div>

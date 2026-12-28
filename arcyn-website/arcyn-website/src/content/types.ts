@@ -54,7 +54,7 @@ export interface Product {
   details: string;
   /** The product's own color, for its icon and highlights. */
   color: string;
-  icon: "launcher" | "performance" | "connect" | "hub" | "generic";
+  icon: "max" | "launcher" | "performance" | "connect" | "hub" | "generic";
   /** Real pictures of the app. Without any, the page shows a preview marked as a concept. */
   screenshots: Screenshot[];
   features: Feature[];

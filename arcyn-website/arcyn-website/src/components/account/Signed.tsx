@@ -26,7 +26,7 @@ export function Signed() {
         <p className="mt-3 max-w-[48ch] text-lg break-words text-mute">Your email is confirmed{email && <>: <span className="text-white">{email}</span></>}</p>
         <dl className="mt-8 border-t border-line">
           <div className="border-b border-line py-5"><dt className="font-semibold">Coming from ARCYN Connect?</dt><dd className="mt-1 text-mute">Go back to it. It signs in by itself within a few seconds, and you can close this page.</dd></div>
-          <div className="border-b border-line py-5"><dt className="font-semibold">Using ARCYN Launcher or ARCYN Performance?</dt><dd className="mt-1 text-mute">Sign in with the same email and password, in Settings under Account.</dd></div>
+          <div className="border-b border-line py-5"><dt className="font-semibold">Using ARCYN MAX, ARCYN Launcher or ARCYN Performance?</dt><dd className="mt-1 text-mute">Sign in with the same email and password, in Settings under Account.</dd></div>
         </dl>
         <ButtonLink href="/account" className="mt-8">Go to my account</ButtonLink>
       </Panel>

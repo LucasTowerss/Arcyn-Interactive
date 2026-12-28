@@ -1,6 +1,18 @@
 /** Answers on the support page. The site's search covers them too. */
 export const support: { id: string; topic: string; questions: { id: string; question: string; answer: string }[] }[] = [
   {
+    id: "max",
+    topic: "Using ARCYN MAX",
+    questions: [
+      { id: "max-or", question: "Should I use ARCYN MAX or the separate apps?", answer: "Use MAX if you want games, PC and friends together. Use a separate app if you need only that part. They share one ARCYN account, so you can change your mind later." },
+      { id: "max-bring", question: "Do my games and settings come along?", answer: "On the first start, MAX finds ARCYN Launcher, Performance and Connect on your PC and asks what to copy: library, playtime, profiles, results, conversations and settings. The other apps and their data stay as they are." },
+      { id: "max-remove", question: "Can I remove the other apps afterwards?", answer: "Yes, once you see your things in MAX. Uninstalling them doesn't touch what MAX has copied. You can also keep them. In that case, let only one app start with Windows and show an overlay." },
+      { id: "max-ai", question: "What does ARCYN AI in MAX get to know?", answer: "Your question, and what is allowed in Settings, under ARCYN AI: your library and readings of your PC, which you can switch off, and your friends, if you switch them on. It never gets your messages. It goes to the AI provider you connected, or stays on your PC with a free model. It can only suggest. You press the button." },
+      { id: "max-look", question: "Is my look saved in my account?", answer: "Not yet. Looks and the arrangement of Home stay on the PC where you made them." },
+      { id: "max-warning", question: "Windows warns me about the installer. Is that normal?", answer: "Yes, for now. The installer has no digital signature yet. Download it only from this website and compare the file with the SHA-256 value in the download center if you want to be sure." },
+    ],
+  },
+  {
     id: "installing",
     topic: "Installing ARCYN Launcher",
     questions: [
@@ -60,7 +72,7 @@ export const support: { id: string; topic: string; questions: { id: string; ques
     id: "account",
     topic: "ARCYN account",
     questions: [
-      { id: "account-need", question: "Do I need an account?", answer: "ARCYN Launcher and ARCYN Performance work without one. ARCYN Connect needs one, because messages have to know where to go. An account keeps your preferences and looks in all of them, and your favorites and playtime in the launcher, so they come back on another PC or after installing Windows again." },
+      { id: "account-need", question: "Do I need an account?", answer: "ARCYN MAX, ARCYN Launcher and ARCYN Performance work without one. ARCYN Connect, and the friends and messages in MAX, need one, because messages have to know where to go. An account keeps your preferences and looks in all of them, and your favorites and playtime in the launcher, so they come back on another PC or after installing Windows again." },
       { id: "account-email", question: "The email with the link doesn't arrive. What can I do?", answer: "Look in the spam folder first. If it isn't there, open the account page or one of the apps and send it again. Links work once and only for a short time, so use the newest one." },
       { id: "account-saved", question: "What is saved in my account?", answer: "From ARCYN Launcher: your preferences and personalization, favorites, hidden games, collections, the names you gave games, and when you played. From ARCYN Performance: its settings, looks and Boost profiles. From ARCYN Connect: your profile, friends, followers, messages, privacy rules and settings. Readings of your PC, API keys, folders, screenshots, recordings and anything about your Steam or other platform accounts stay on your PC." },
       { id: "account-delete", question: "How do I delete my account?", answer: "On the account page of this website, or in any of the apps in Settings, under Account. It deletes what all of them saved, also your conversations for the people you wrote with, needs your password, works at once and can't be undone. Your PCs keep their own copy of your settings." },
@@ -71,7 +83,7 @@ export const support: { id: string; topic: string; questions: { id: string; ques
     topic: "Other products",
     questions: [
       { id: "when", question: "When will Hub be released?", answer: "There is no date yet. When there is something to share, it will be on the news page and in the download center." },
-      { id: "together", question: "Do the applications work together?", answer: "They share one ARCYN account, and each one works on its own. Closer connections between them are part of the long-term vision." },
+      { id: "together", question: "Do the applications work together?", answer: "Yes, in two ways. ARCYN MAX is one app with everything in it. The separate apps share one ARCYN account, and each one works on its own." },
     ],
   },
 ];

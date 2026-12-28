@@ -16,7 +16,7 @@ export default function Account() {
   return (
     <>
       <PageHead title="ACCOUNT">
-        <p>One free account for ARCYN Launcher, ARCYN Performance and ARCYN Connect. Launcher and Performance also work without one.</p>
+        <p>One free account for ARCYN MAX, ARCYN Launcher, ARCYN Performance and ARCYN Connect. MAX, Launcher and Performance also work without one.</p>
       </PageHead>
       <div className="shell grid gap-x-16 gap-y-14 py-16 md:py-24 lg:grid-cols-[1.35fr_1fr]">
         <AccountPanel />

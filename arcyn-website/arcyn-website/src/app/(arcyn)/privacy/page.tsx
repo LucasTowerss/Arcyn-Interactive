@@ -8,7 +8,7 @@ export const metadata = pageMetadata({ title: "Privacy Policy", description: "Wh
 export default function Privacy() {
   return (
     <LegalPage title="PRIVACY POLICY">
-      <p>This page explains what ARCYN Interactive does with your data when you visit this website and when you use ARCYN Launcher, ARCYN Performance or ARCYN Connect.</p>
+      <p>This page explains what ARCYN Interactive does with your data when you visit this website and when you use ARCYN MAX, ARCYN Launcher, ARCYN Performance or ARCYN Connect.</p>
       <h2>This website</h2>
       <p>The website doesn’t use cookies, advertising or visitor tracking, and you don’t need an account to use it. Fonts and pictures come from the website itself.</p>
       <p>Like every website, it runs on servers that receive your IP address and browser type with each request. The hosting provider may keep this for a limited time to operate and protect the service.</p>
@@ -63,8 +63,15 @@ export default function Privacy() {
         <li>It asks this website whether there is a newer version when it opens and every few hours. You can turn this off in its settings, under About.</li>
         <li>If you delete your account, your conversations are deleted for the other people too.</li>
       </ul>
+      <h2>ARCYN MAX</h2>
+      <p>ARCYN MAX does what the three apps above do, in one app. What is written about each of them also applies to that part of MAX. This is different:</p>
+      <ul>
+        <li>When you agree on its first start, MAX copies what the other ARCYN apps stored on your PC, and, if you leave that on, the keys they keep in Windows Credential Manager. This happens on your PC, and the other apps keep theirs.</li>
+        <li>ARCYN AI in MAX can be given your library, readings of your PC, and your friends: their names, whether they are online and what they play, as far as they show it to you. You choose each of these in Settings. Once you connect a provider, library and readings are on and friends are off until you change it. Your messages are never given to it.</li>
+        <li>Reports of a problem carry the name MAX and its version.</li>
+      </ul>
       <h2>Your choices</h2>
-      <p>The uninstallers of ARCYN Performance and ARCYN Connect remove everything the app stored on your PC if you select “Delete the application data”. On Android, uninstalling Connect removes everything it stored there. You can delete everything ARCYN Launcher has stored from its settings, under Privacy. Recordings, screenshots and backups of saves stay in their folder until you delete them. For questions about a message you sent us, <Link href="/contact">use the contact page</Link>.</p>
+      <p>The uninstallers of ARCYN MAX, ARCYN Performance and ARCYN Connect remove everything the app stored on your PC if you select “Delete the application data”. On Android, uninstalling Connect removes everything it stored there. You can delete everything ARCYN Launcher has stored from its settings, under Privacy. Recordings, screenshots and backups of saves stay in their folder until you delete them. For questions about a message you sent us, <Link href="/contact">use the contact page</Link>.</p>
       <h2>Changes</h2>
       <p>When this policy changes, the new version appears here with a new date.</p>
     </LegalPage>

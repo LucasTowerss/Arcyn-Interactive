@@ -6,6 +6,7 @@ import { MARK } from "./Mark";
 const SHAPES: Record<Product["icon"], React.ReactNode> = {
   launcher: <path d={MARK.peak} stroke="url(#mark-fill)" strokeWidth="7.5" strokeLinejoin="round" mask="url(#mark-cut)" />,
   performance: null,
+  max: null,
   // Two people, side by side and joined
   connect: (
     <>
@@ -38,7 +39,20 @@ function Performance({ className }: { className?: string }) {
   );
 }
 
+/** The logo of ARCYN MAX: a peak on a peak, as in the icon of the program. */
+function Max({ className }: { className?: string }) {
+  return (
+    <span className={cx("relative grid shrink-0 place-items-center overflow-hidden rounded-[22%] bg-[#0b0e18] ring-1 ring-inset ring-white/12", className)} aria-hidden="true">
+      <svg viewBox="-12.4 -11.9 88.8 88.8" className="size-full" fill="none" strokeLinejoin="round" strokeLinecap="round" strokeWidth="7">
+        <path d="M10 39 32 10 54 39" stroke="#f2f4fa" />
+        <path d="M17 55 32 35.5 47 55" stroke="#5b8cff" />
+      </svg>
+    </span>
+  );
+}
+
 export function ProductIcon({ product, className }: { product: Pick<Product, "icon" | "color">; className?: string }) {
+  if (product.icon === "max") return <Max className={className} />;
   if (product.icon === "performance") return <Performance className={className} />;
   return (
     <span className={cx("relative grid shrink-0 place-items-center overflow-hidden rounded-[22%] bg-card ring-1 ring-inset ring-white/12", className)} style={{ "--c": product.color, backgroundImage: "radial-gradient(120% 90% at 50% 108%, color-mix(in srgb, var(--c) 42%, transparent), transparent 70%)" } as React.CSSProperties} aria-hidden="true">

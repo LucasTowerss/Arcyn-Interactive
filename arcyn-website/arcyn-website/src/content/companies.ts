@@ -26,9 +26,9 @@ export const companies: Company[] = [
     name: "ARCYN Interactive",
     relation: "Subsidiary of LuTore Corp.",
     field: "Software and gaming technology",
-    summary: "Develops applications for people who play on a PC: a launcher, performance tools and a messenger that share one account.",
+    summary: "Develops applications for people who play on a PC: a launcher, performance tools, a messenger, and one app that joins all three.",
     about: [
-      "ARCYN Interactive is the software company of LuTore Corp. It builds applications for PC gamers, each made for one job and useful by itself.",
+      "ARCYN Interactive is the software company of LuTore Corp. It builds applications for PC gamers, each made for one job and useful by itself, and ARCYN MAX, which joins them in one app.",
       "Each product answers one question a player really has: Where are all my games? What is holding my PC back? Who wants to play tonight?",
       "Its products form one ecosystem. A single ARCYN account works in all of them, they speak the same design language, and each one updates itself with a signed file.",
     ],

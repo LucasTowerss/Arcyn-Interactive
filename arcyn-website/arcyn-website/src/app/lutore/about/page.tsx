@@ -13,7 +13,7 @@ export default async function About() {
   const [facts, dates] = await Promise.all([groupFacts(), milestones()]);
   const questions: [string, React.ReactNode][] = [
     ["Does LuTore Corp. sell anything?", "No. Products belong to the companies, carry their names and are offered on their websites."],
-    ["What is the difference between LuTore Corp. and ARCYN Interactive?", <>LuTore Corp. is the parent company. ARCYN Interactive is the company that makes the software: ARCYN Launcher, ARCYN Performance and ARCYN Connect. <Text href="/companies/arcyn-interactive">Its profile</Text> says more.</>],
+    ["What is the difference between LuTore Corp. and ARCYN Interactive?", <>LuTore Corp. is the parent company. ARCYN Interactive is the company that makes the software: ARCYN MAX, ARCYN Launcher, ARCYN Performance and ARCYN Connect. <Text href="/companies/arcyn-interactive">Its profile</Text> says more.</>],
     ["Why a group, when there is one company?", "Because the second one should be able to begin on its own. A company that makes tools for players and one that does something else in technology need different names, products and plans. What they can share is ownership, experience and standards."],
     ["Is the group looking for partners?", <>It is open to them. <Text href="/contact?type=Partnership">Write to us</Text> with what you do and what you have in mind.</>],
     ["Where do I get help with an ARCYN application?", <>On <Text href={`${site.address}/support`}>the support page of ARCYN Interactive</Text>, or inside the application, in Settings under Report a problem.</>],

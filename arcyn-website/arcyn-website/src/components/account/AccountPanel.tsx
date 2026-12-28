@@ -49,7 +49,7 @@ export function AccountPanel() {
       if (view === "in") enter(await signIn(email, password));
       else if (view === "up") {
         const s = await signUp(email, password, name);
-        if (s) enter(s, "Your account is ready. Sign in with it inside ARCYN Launcher or ARCYN Performance, in Settings under Account.");
+        if (s) enter(s, "Your account is ready. Sign in with it inside ARCYN MAX, ARCYN Launcher or ARCYN Performance, in Settings under Account.");
         else show("confirm");
       } else {
         await sendReset(email);
@@ -194,7 +194,7 @@ function Home({ session, note, onSession, onLeave }: { session: Session; note: s
   const ask = (e: unknown) => ((e as { code?: string }).code === "locked" ? open("data") : setProblem(text(e)));
   const facts: [string, string][] = saved
     ? [
-        ["Username", saved.username ? `@${saved.username}` : "Choose one in ARCYN Connect"],
+        ["Username", saved.username ? `@${saved.username}` : "Choose one in ARCYN Connect or ARCYN MAX"],
         ["ARCYN Launcher settings", saved.settingsAt ? `Saved on ${formatDate(saved.settingsAt.slice(0, 10))}` : "Nothing yet"],
         ["ARCYN Performance settings", saved.performanceAt ? `Saved on ${formatDate(saved.performanceAt.slice(0, 10))}` : "Nothing yet"],
         ["Marked games", saved.games ? String(saved.games) : "None yet"],
@@ -220,7 +220,7 @@ function Home({ session, note, onSession, onLeave }: { session: Session; note: s
           </div>
         ))}
       </dl>
-      <p className="mt-5 max-w-[60ch] text-mute">ARCYN Launcher, ARCYN Performance and ARCYN Connect save here by themselves while you are signed in. Change what is saved in their settings, under Account.</p>
+      <p className="mt-5 max-w-[60ch] text-mute">ARCYN MAX, ARCYN Launcher, ARCYN Performance and ARCYN Connect save here by themselves while you are signed in. Change what is saved in their settings, under Account.</p>
       <div className="mt-8 flex flex-wrap gap-3">
         <Button tone="secondary" onClick={() => save().catch(ask)}>Download my data</Button>
         <Button tone="secondary" onClick={() => open(box === "password" ? "" : "password")}>Change password</Button>

@@ -4,7 +4,7 @@ import { STATUS } from "@/content/types";
 import { downloadable, getProducts } from "@/lib/catalog";
 import { pageMetadata } from "@/lib/seo";
 
-export const metadata = pageMetadata({ title: "Products", description: "The ARCYN applications: Launcher, a library for all your games, Performance, which shows what your PC is doing, Connect, for messages and friends, and the upcoming Hub.", path: "/products" });
+export const metadata = pageMetadata({ title: "Products", description: "The ARCYN applications: MAX, which joins everything in one app, Launcher, a library for all your games, Performance, which shows what your PC is doing, Connect, for messages and friends, and the upcoming Hub.", path: "/products" });
 
 export default async function Products() {
   const products = await getProducts();
@@ -13,7 +13,7 @@ export default async function Products() {
   return (
     <>
       <PageHead title="ONE COMPANY. INDEPENDENT APPLICATIONS.">
-        <p>Every ARCYN product solves one problem and works on its own. Use the one you need.</p>
+        <p>ARCYN MAX brings everything together in one app. The others each solve one problem and work on their own. Use what you need.</p>
       </PageHead>
       <section className="shell py-16 md:py-24">
         <h2 className="sr-only">All products</h2>

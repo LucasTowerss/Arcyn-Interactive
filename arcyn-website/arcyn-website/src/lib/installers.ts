@@ -17,7 +17,7 @@ export async function installerFacts(release: Release): Promise<InstallerFacts |
   const installer = release.installer;
   if (!installer) return null;
   // The address keeps its old spelling, and what is saved gets the name as it is written now.
-  const fileName = (installer.url.split("/").pop() ?? installer.url).replace(/^Arcyn-/, "ARCYN-");
+  const fileName = (installer.url.split("/").pop() ?? installer.url).replace(/^Arcyn-/, "ARCYN-").replace(/^ARCYN-Max-/, "ARCYN-MAX-");
   if (!installer.url.startsWith("/")) return { fileName, size: installer.size ?? null, sha256: installer.sha256 ?? null };
   const root = path.join(process.cwd(), "public", "files");
   const file = path.join(root, path.basename(installer.url));

@@ -12,7 +12,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "ARCYN Interactive: software that makes gaming better",
-  description: "ARCYN Interactive develops applications for PC gamers. Discover ARCYN Launcher, ARCYN Performance and what comes next, and download what is ready today.",
+  description: "ARCYN Interactive develops applications for PC gamers. Discover ARCYN MAX, ARCYN Launcher, ARCYN Performance and what comes next, and download what is ready today.",
   path: "/",
 });
 
@@ -89,7 +89,7 @@ export default async function Home() {
       <section className="section border-y border-line bg-ground-2">
         <div className="shell">
           <h2 className="display max-w-[15ch] text-[clamp(2.2rem,5vw,4.75rem)]">ONE PURPOSE. DIFFERENT POSSIBILITIES.</h2>
-          <p className="mt-6 mb-14 max-w-[58ch] text-lg text-mute md:mb-20">Playing on a PC raises more than one question. Each ARCYN application is made to answer one of them well, and to be useful on its own.</p>
+          <p className="mt-6 mb-14 max-w-[58ch] text-lg text-mute md:mb-20">Playing on a PC raises more than one question. Each ARCYN application is made to answer one of them well, and to be useful on its own. ARCYN MAX answers them together.</p>
           <Purposes products={products} />
         </div>
       </section>

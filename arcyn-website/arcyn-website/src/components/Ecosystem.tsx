@@ -77,7 +77,7 @@ export function Ecosystem({ products }: { products: Item[] }) {
                     tabIndex={on ? 0 : -1}
                     onClick={() => setAt(i)}
                     style={{ "--x": `${p.x}%`, "--y": `${(p.y / 46) * 100}%` } as React.CSSProperties}
-                    className="group relative flex w-full items-center gap-4 py-2.5 pl-7 text-left before:absolute before:top-1/2 before:left-0 before:w-5 before:border-t before:border-line-strong md:absolute md:top-[var(--y)] md:left-[var(--x)] md:w-40 md:-mt-14 md:-translate-x-1/2 md:flex-col md:gap-5 lg:-mt-18 md:p-0 md:text-center md:before:hidden"
+                    className="group relative flex w-full items-center gap-4 py-2.5 pl-7 text-left before:absolute before:top-1/2 before:left-0 before:w-5 before:border-t before:border-line-strong md:absolute md:top-[var(--y)] md:left-[var(--x)] md:w-28 lg:w-40 md:-mt-14 md:-translate-x-1/2 md:flex-col md:gap-5 lg:-mt-18 md:p-0 md:text-center md:before:hidden"
                   >
                     <span className={cx("rounded-[22%] transition-[scale,box-shadow] duration-500 ease-settle md:origin-bottom", on ? "scale-110" : "group-hover:scale-105")} style={{ boxShadow: on ? `0 0 3.5rem -0.25rem ${color(i)}` : "none" }}>
                       {product ? (

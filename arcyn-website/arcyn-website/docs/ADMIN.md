@@ -18,7 +18,7 @@ Pages never read the content files directly. They call these functions, which ca
 
 ## Steps
 
-1. Create a Supabase project. Add its address and keys as environment variables. The service key is only for the server and must never start with `NEXT_PUBLIC_`.
+1. Use the ARCYN service at Cloudflare (`arcyn-service`), or a project of your own. Add its address and keys as environment variables. The service key is only for the server and must never start with `NEXT_PUBLIC_`.
 2. Create the tables with row level security on: everyone may read published rows, only administrators may write.
 3. Change the functions above to read from the tables. Replace `dynamicParams = false` with revalidation, so new products and articles appear without a deployment.
 4. Add `/admin` with Supabase Auth. Check the administrator's role on the server in every page and in every action, not only in the menu.

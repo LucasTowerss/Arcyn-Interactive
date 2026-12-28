@@ -51,11 +51,12 @@ export default function Privacy() {
       </ul>
       <h2>Arcyn Connect</h2>
       <ul>
-        <li>Your messages are stored in our database, so they are the same on every PC. They travel encrypted, and nobody but the two people in a conversation can open them through our service. They aren’t end-to-end encrypted, so we could technically read them.</li>
+        <li>Your messages are stored in our database, so they are the same on every device. They travel encrypted, and nobody but the two people in a conversation can open them through our service. They aren’t end-to-end encrypted, so we could technically read them.</li>
         <li>Your name, username and picture are visible to people with an ARCYN account. Everything else, such as whether you are online, is visible to the people you choose in the settings, under Privacy.</li>
         <li>To recognize a game, Connect looks at where the program in front is on your disk. Only the name of a recognized game, its number on Steam and the time it started are sent, and only while you share them with someone. Other programs are never sent or remembered. It makes no screenshots and reads no keys. You can turn this off.</li>
-        <li>While Connect is running, our database keeps that this PC is online, for at most a few minutes after it goes quiet. Of games you played, it keeps the last six. You can clear them, and with “Nobody” none are kept.</li>
-        <li>A copy of your conversations stays on your PC, in your Windows account, until you sign out.</li>
+        <li>While Connect is running, our database keeps that this PC or phone is online, for at most a few minutes after it goes quiet. Of games you played, it keeps the last six. You can clear them, and with “Nobody” none are kept.</li>
+        <li>A copy of your conversations stays on your PC, in your Windows account, or on your phone, where only Connect can read it, until you sign out.</li>
+        <li>On Android, Connect can’t see which games or apps you use, and doesn’t try. It shares only what you type. While it is closed it stays connected to our service, or looks for messages every 15 minutes or so, or not at all, as you choose in its settings. It doesn’t use Google’s notification service, and it asks for no access to your contacts, location, microphone, camera or files. A picture you choose for your profile is made smaller on the phone before it is sent.</li>
         <li>Covers of games come from Steam’s picture server. You can turn this off.</li>
         <li>If you give up a username or delete your account, the name stays reserved for 30 days, so nobody can pose as you.</li>
         <li>If you use “Report a problem” or report a person, we receive what you wrote, your email address if you give one, and the lines the form shows you. Messages aren’t attached. Reports are kept as described for ARCYN Launcher.</li>
@@ -63,7 +64,7 @@ export default function Privacy() {
         <li>If you delete your account, your conversations are deleted for the other people too.</li>
       </ul>
       <h2>Your choices</h2>
-      <p>The uninstallers of Arcyn Performance and Arcyn Connect remove everything the app stored on your PC if you select “Delete the application data”. You can delete everything ARCYN Launcher has stored from its settings, under Privacy. Recordings, screenshots and backups of saves stay in their folder until you delete them. For questions about a message you sent us, <Link href="/contact">use the contact page</Link>.</p>
+      <p>The uninstallers of Arcyn Performance and Arcyn Connect remove everything the app stored on your PC if you select “Delete the application data”. On Android, uninstalling Connect removes everything it stored there. You can delete everything ARCYN Launcher has stored from its settings, under Privacy. Recordings, screenshots and backups of saves stay in their folder until you delete them. For questions about a message you sent us, <Link href="/contact">use the contact page</Link>.</p>
       <h2>Changes</h2>
       <p>When this policy changes, the new version appears here with a new date.</p>
     </LegalPage>

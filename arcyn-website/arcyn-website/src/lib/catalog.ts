@@ -20,4 +20,11 @@ export function downloadable(product: Product): (Release & { installer: NonNulla
   return release?.installer ? { ...release, installer: release.installer } : null;
 }
 
+/** The same for the version for phones. */
+export function downloadableAndroid(product: Product): (Release & { installer: NonNullable<Release["installer"]> }) | null {
+  const release = downloadable(product) && product.android?.releases.find((r) => r.installer);
+  return release?.installer ? { ...release, installer: release.installer } : null;
+}
+export const androidHref = (product: Product, version?: string) => `/api/download/${product.slug}?platform=android${version ? `&version=${version}` : ""}`;
+
 export const downloadHref = (product: Product, version?: string) => `/api/download/${product.slug}${version ? `?version=${version}` : ""}`;

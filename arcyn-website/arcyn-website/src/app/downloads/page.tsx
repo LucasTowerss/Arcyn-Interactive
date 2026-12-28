@@ -1,16 +1,17 @@
 import Link from "next/link";
 import { ProductIcon } from "@/components/brand/ProductIcon";
-import { DownloadButton } from "@/components/ui/DownloadButton";
+import { AndroidFacts } from "@/components/ui/AndroidFacts";
+import { AndroidButton, DownloadButton } from "@/components/ui/DownloadButton";
 import { Facts } from "@/components/ui/Facts";
 import { PageHead } from "@/components/ui/PageHead";
 import { StatusLabel } from "@/components/ui/Status";
 import type { Product } from "@/content/types";
-import { downloadable, getProducts } from "@/lib/catalog";
+import { downloadable, downloadableAndroid, getProducts } from "@/lib/catalog";
 import { cx, formatDate, formatSize } from "@/lib/format";
 import { installerFacts } from "@/lib/installers";
 import { pageMetadata } from "@/lib/seo";
 
-export const metadata = pageMetadata({ title: "Downloads", description: "Download ARCYN applications for Windows. Versions, file sizes, system requirements and changelogs in one place.", path: "/downloads" });
+export const metadata = pageMetadata({ title: "Downloads", description: "Download ARCYN applications for Windows, and Arcyn Connect for Android. Versions, file sizes, system requirements and changelogs in one place.", path: "/downloads" });
 
 async function Item({ product }: { product: Product }) {
   const release = downloadable(product);
@@ -23,7 +24,10 @@ async function Item({ product }: { product: Product }) {
           <h2 className="heading text-2xl">{product.name}</h2>
           {release ? <StatusLabel status={product.status} className="mt-1" /> : <p className="mt-0.5 text-[0.9375rem] text-mute">{product.category}</p>}
         </div>
-        <DownloadButton product={product} size={release ? "lg" : "md"} className="max-sm:w-full" />
+        <div className="flex flex-wrap gap-3 max-sm:w-full">
+          <DownloadButton product={product} size={release ? "lg" : "md"} className="max-sm:w-full" />
+          <AndroidButton product={product} size="lg" className="max-sm:w-full" />
+        </div>
       </div>
       {release && facts && (
         <>
@@ -50,6 +54,11 @@ async function Item({ product }: { product: Product }) {
           ))}
         </>
       )}
+      {downloadableAndroid(product) && (
+        <div id={`${product.slug}-android`} className="mt-10 border-t border-line pt-9">
+          <AndroidFacts product={product} />
+        </div>
+      )}
       <p className={cx("flex flex-wrap gap-x-7", release ? "mt-5" : "mt-6")}>
         {product.releases.length > 0 && <Link href={`/products/${product.slug}#changelog`} className="inline-flex min-h-11 items-center font-semibold text-frost hover:text-white">Changelog<span className="sr-only"> of {product.name}</span></Link>}
         <Link href={`/products/${product.slug}`} className="inline-flex min-h-11 items-center font-semibold text-frost hover:text-white">About {product.name}</Link>
@@ -65,7 +74,7 @@ export default async function Downloads() {
   return (
     <>
       <PageHead title="DOWNLOADS">
-        <p>Installers come straight from this website. Each one lists its version, size and what your PC needs.</p>
+        <p>Installers come straight from this website. Each one lists its version, size and what your device needs.</p>
       </PageHead>
       <div className="shell space-y-5 py-16 md:space-y-6 md:py-24">
         {ready.length === 0 && <p className="text-lg text-mute">Nothing is ready to download right now. Released applications will appear here.</p>}

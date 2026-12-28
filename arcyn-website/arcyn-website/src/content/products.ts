@@ -321,7 +321,7 @@ export const products: Product[] = [
     category: "Social Gaming",
     status: "early-access",
     question: "Who wants to play tonight?",
-    description: "Private messages, friends, and what everyone is playing, in one quick app for Windows. You decide who sees what.",
+    description: "Private messages, friends, and what everyone is playing, in one quick app for Windows and Android. You decide who sees what.",
     details: "Choose one username for all of Arcyn, find your friends by it and write to them. Connect notices which game you are in and shows it only to the people you chose: everyone, your followers, your friends, single people, or nobody.",
     color: "#9a7bff",
     icon: "connect",
@@ -333,6 +333,7 @@ export const products: Product[] = [
       { src: "/images/connect/privacy.webp", alt: "The privacy settings with a choice for the current game and a list of people who may always or never see it", caption: "Privacy. One rule for each thing, and exceptions for single people." },
       { src: "/images/connect/discover.webp", alt: "The Discover page with a search field, people who are playing and people who are new", caption: "Discover. People who chose to be seen by everyone." },
       { src: "/images/connect/appearance.webp", alt: "The Appearance settings with eight ready-made looks and a choice of colors", caption: "Looks. Eight to start from, and your own." },
+      { src: "/images/connect/android.webp", alt: "Four screens of the Android version: who is playing, a conversation, the list of friends and a profile", caption: "Connect for Android, with the same account and conversations." },
       { src: "/images/connect/light.webp", alt: "A conversation in a light look with every message on its own line", caption: "The same conversation in a light look, as lines instead of bubbles." },
     ],
     features: [
@@ -346,14 +347,15 @@ export const products: Product[] = [
       { title: "Blocking and reporting", text: "Someone you block can't write to you, follow you, find you or see anything about you. They aren't told.", state: "available" },
       { title: "Discover and search", text: "Find people by username or name, and see who plays right now among those who share it with everyone.", state: "available" },
       { title: "Windows notifications", text: "For messages, requests and followers, each with its own switch. A click opens the conversation. They work while Connect runs, also with its window closed.", state: "available" },
+      { title: "Also on your phone", text: "Connect for Android has the same account, friends and conversations. Messages arrive while it is closed and can be answered in the notification. It can't see which games run on the phone, so there you type what you play.", state: "available" },
       { title: "Light on your PC", text: "With the window closed, only a small part stays next to the clock, without the browser engine that draws the window.", state: "available" },
       { title: "Make it yours", text: "Eight looks, your own colors, bubbles or lines, corners, text size and density. English and Spanish.", state: "available" },
       { title: "Updates inside the app", text: "Tells you when there is a newer version and installs it when you say so. Every update carries ARCYN's signature.", state: "available" },
     ],
     technical: [
-      ["Type", "Native Windows application"],
-      ["Built with", "Tauri, Rust, React and TypeScript"],
-      ["Your messages", "Stored in ARCYN's database so they are the same on every PC, with a copy on your PC until you sign out. Not end-to-end encrypted"],
+      ["Type", "Windows application, and an app for Android"],
+      ["Built with", "Tauri, Rust, React and TypeScript. The Android version uses Java and React"],
+      ["Your messages", "Stored in ARCYN's database so they are the same on every device, with a copy on your PC or phone until you sign out. Not end-to-end encrypted"],
       ["What it reads", "Where the program in front is on your disk, to recognize a game. No screenshots, keys or browsing"],
       ["Languages", "English, Spanish"],
       ["Installer", "Per user, no administrator rights needed"],
@@ -372,6 +374,35 @@ export const products: Product[] = [
       "There are no voice or video calls and no public servers.",
       "The installer isn't digitally signed yet, so Windows may show a warning before it runs. You can compare the file with the SHA-256 value on this page.",
     ],
+    android: {
+      requirements: [
+        ["Operating system", "Android 8 or newer"],
+        ["Space", "About 1 MB, and your messages"],
+        ["ARCYN account", "The same as on the PC"],
+        ["Other software", "Android System WebView 111 or newer, which phones with Google Play update by themselves"],
+      ],
+      notes: [
+        "It comes as an APK file from this website, not from Google Play. Android asks you once whether your browser may install apps, and Play Protect may say that it doesn't know the developer yet.",
+        "This is the first version for phones. It was tested on a computer that stood in for a phone, not on real phones yet. If something looks wrong, Settings, About, Report a problem reaches us.",
+        "To receive messages right away while it is closed, Connect stays connected, shows a small permanent notification and uses some battery. In Settings, under Notifications, you can let it look every 15 minutes or so instead, or not at all.",
+        "There is no version for iPhone.",
+      ],
+      releases: [
+        {
+          version: "0.1.0",
+          date: "2026-12-27",
+          installer: { url: "/files/Arcyn-Connect-0.1.0.apk", platform: "Android" },
+          picture: "/images/connect/android.webp",
+          notes: [
+            { title: "Connect on your phone", text: "Arcyn Connect is out for Android, with the same account, friends and conversations as on your PC. What you read or write on one is there on the other." },
+            { title: "Messages while Connect is closed", text: "They arrive right away and can be answered in the notification. If you would rather save battery, Connect looks every 15 minutes or so, or not at all." },
+            { title: "Friends, followers and profiles", text: "Requests, following, status, privacy rules, blocking and your picture work as on the PC." },
+            { title: "Say what you play", text: "Android doesn't let an app see which game runs, so you type it, and the people you chose see it." },
+            { title: "Looks and Spanish", text: "Every look, accent color and text size of the PC version, in English and Spanish." },
+          ],
+        },
+      ],
+    },
     releases: [
       {
         version: "0.1.0",

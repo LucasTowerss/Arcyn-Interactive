@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { siteUrl } from "@/config/site";
-import { downloadable, downloadHref, getProducts } from "@/lib/catalog";
+import { androidHref, downloadable, downloadableAndroid, downloadHref, getProducts } from "@/lib/catalog";
 import { checkUpdateFile, installerFacts } from "@/lib/installers";
 
 export const dynamic = "force-static";
@@ -16,5 +16,13 @@ export async function GET() {
       return release && facts ? { product: p.slug, name: p.name, version: release.version, date: release.date ?? null, platform: release.installer.platform, size: facts.size, sha256: facts.sha256, url: `${siteUrl()}${downloadHref(p, release.version)}`, changelog: `${siteUrl()}/products/${p.slug}#changelog` } : null;
     }),
   );
-  return NextResponse.json({ releases: releases.filter(Boolean) });
+  const phones = await Promise.all(
+    products.map(async (p) => {
+      const release = downloadableAndroid(p);
+      const facts = release && (await installerFacts(release));
+      if (release && facts) await checkUpdateFile(`${p.slug}-android`, release, facts);
+      return release && facts ? { product: p.slug, name: `${p.name} for Android`, version: release.version, date: release.date ?? null, platform: release.installer.platform, size: facts.size, sha256: facts.sha256, url: `${siteUrl()}${androidHref(p, release.version)}`, changelog: `${siteUrl()}/products/${p.slug}#android` } : null;
+    }),
+  );
+  return NextResponse.json({ releases: [...releases, ...phones].filter(Boolean) });
 }

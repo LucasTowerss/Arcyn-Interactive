@@ -28,12 +28,13 @@ const address = (p: Product, r: Release) => `${p.name} ${r.version}`.toLowerCase
  * an installer becomes an article, made of its notes. An article in `content/news` with the same
  * name, such as `arcyn-launcher-0-10-0.md`, takes its place.
  */
-export function announcement(product: Product, release: Release): Article | null {
+export function announcement(product: Product, release: Release, android = false): Article | null {
   if (!release.date || !release.installer || !release.notes.length) return null;
   const picture = product.screenshots.find((s) => s.src === release.picture) ?? (release.picture ? { src: release.picture, alt: `${product.name} ${release.version}` } : product.screenshots[0]);
   return {
-    slug: address(product, release),
-    title: `${product.name} ${release.version} is ready to download`,
+    slug: address(android ? { ...product, name: `${product.name} for Android` } : product, release),
+    title: android ? `${product.name} ${release.version} for Android is ready to download` : `${product.name} ${release.version} is ready to download`,
+    android,
     date: release.date,
     category: "Release",
     summary: release.notes[0]?.text ?? "",
@@ -49,7 +50,7 @@ const rank = (v: string) => v.split(".").reduce((n, x) => n * 10_000 + Number(x)
 /** The later date first; on one day, the higher version of the same product. */
 function newer(a: Article, b: Article): number {
   if (a.date !== b.date) return b.date.localeCompare(a.date);
-  if (a.product === b.product && a.version && b.version) return rank(b.version) - rank(a.version);
+  if (a.product === b.product && a.android === b.android && a.version && b.version) return rank(b.version) - rank(a.version);
   return 0;
 }
 
@@ -57,7 +58,7 @@ function newer(a: Article, b: Article): number {
 export async function getArticles(): Promise<Article[]> {
   const names = await readdir(FOLDER).catch(() => []);
   const written = await Promise.all(names.filter((n) => n.endsWith(".md")).map(async (n) => parseArticle(n.slice(0, -3), await readFile(path.join(FOLDER, n), "utf8"))));
-  const releases = (await getProducts()).flatMap((p) => p.releases.flatMap((r) => announcement(p, r) ?? []));
+  const releases = (await getProducts()).flatMap((p) => [...(p.android?.releases ?? []).flatMap((r) => announcement(p, r, true) ?? []), ...p.releases.flatMap((r) => announcement(p, r) ?? [])]);
   const own = new Set(written.map((a) => a.slug));
   return [...releases.filter((a) => !own.has(a.slug)), ...written].sort(newer);
 }

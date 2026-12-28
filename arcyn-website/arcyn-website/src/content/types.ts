@@ -20,7 +20,7 @@ export interface Feature {
 export interface Installer {
   /** A file in /public, such as "/files/App-1.0.0-setup.exe", or a complete https address. */
   url: string;
-  platform: "Windows";
+  platform: "Windows" | "Android";
   /** Read from the file by itself when it is in /public. Needed for files hosted elsewhere. */
   size?: number;
   sha256?: string;
@@ -64,6 +64,15 @@ export interface Product {
   notes: string[];
   /** Newest first. */
   releases: Release[];
+  /** The version for phones, with versions of its own. */
+  android?: Android;
+}
+
+export interface Android {
+  requirements: [label: string, value: string][];
+  notes: string[];
+  /** Newest first. */
+  releases: Release[];
 }
 
 export const NEWS_CATEGORIES = ["Product announcement", "Release", "Development update", "Changelog", "Company", "Future project"] as const;
@@ -81,6 +90,8 @@ export interface Article {
   product?: string;
   /** The version it announces, if any. */
   version?: string;
+  /** It announces the version for phones. */
+  android?: boolean;
   /** Markdown */
   body: string;
 }

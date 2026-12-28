@@ -5,8 +5,8 @@ import { notFound } from "next/navigation";
 import Markdown from "react-markdown";
 import { ProductIcon } from "@/components/brand/ProductIcon";
 import { ButtonLink } from "@/components/ui/Button";
-import { DownloadButton } from "@/components/ui/DownloadButton";
-import { downloadable, getProduct } from "@/lib/catalog";
+import { AndroidButton, DownloadButton } from "@/components/ui/DownloadButton";
+import { downloadable, downloadableAndroid, getProduct } from "@/lib/catalog";
 import { formatDate } from "@/lib/format";
 import { getArticle, getArticles } from "@/lib/news";
 import { pageMetadata } from "@/lib/seo";
@@ -25,7 +25,7 @@ export default async function ArticlePage({ params }: Props) {
   const article = await getArticle((await params).slug);
   if (!article) notFound();
   const product = article.product ? await getProduct(article.product) : null;
-  const newest = product && downloadable(product)?.version;
+  const newest = product && (article.android ? downloadableAndroid(product) : downloadable(product))?.version;
   return (
     <article className="shell pt-28 pb-24 md:pt-36">
       <Link href="/news" className="inline-flex min-h-11 items-center gap-2 text-[0.9375rem] font-medium text-mute hover:text-white">
@@ -45,7 +45,7 @@ export default async function ArticlePage({ params }: Props) {
           <Markdown>{article.body}</Markdown>
           {newest && article.version && newest !== article.version && (
             <p>
-              This article is about version {article.version}. The newest one is {newest}, and <Link href={`/products/${product?.slug}#changelog`}>its changes are listed here</Link>.
+              This article is about version {article.version}. The newest one is {newest}, and <Link href={`/products/${product?.slug}#${article.android ? "android" : "changelog"}`}>its changes are listed here</Link>.
             </p>
           )}
         </div>
@@ -56,6 +56,7 @@ export default async function ArticlePage({ params }: Props) {
             <p className="mt-2 text-[0.9375rem] text-mute">{product.description}</p>
             <div className="mt-5 flex flex-col gap-2.5">
               {downloadable(product) && <DownloadButton product={product} />}
+              <AndroidButton product={product} />
               <ButtonLink href={`/products/${product.slug}`} tone="secondary">About {product.name}</ButtonLink>
             </div>
           </aside>

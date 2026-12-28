@@ -4,13 +4,14 @@ import { notFound } from "next/navigation";
 import { ProductIcon } from "@/components/brand/ProductIcon";
 import { ButtonLink } from "@/components/ui/Button";
 import { Changelog } from "@/components/ui/Changelog";
-import { DownloadButton } from "@/components/ui/DownloadButton";
+import { AndroidFacts } from "@/components/ui/AndroidFacts";
+import { AndroidButton, DownloadButton } from "@/components/ui/DownloadButton";
 import { Facts } from "@/components/ui/Facts";
 import { Gallery } from "@/components/ui/Gallery";
 import { ProductPicture } from "@/components/ui/ProductPicture";
 import { StatusLabel } from "@/components/ui/Status";
 import { STATUS } from "@/content/types";
-import { downloadable, getProduct, getProducts } from "@/lib/catalog";
+import { downloadable, downloadableAndroid, getProduct, getProducts } from "@/lib/catalog";
 import { formatDate, formatSize } from "@/lib/format";
 import { installerFacts } from "@/lib/installers";
 import { pageMetadata } from "@/lib/seo";
@@ -30,6 +31,7 @@ export default async function ProductPage({ params }: Props) {
   if (!product) notFound();
   const release = downloadable(product);
   const facts = release && (await installerFacts(release));
+  const phone = downloadableAndroid(product);
   const ready = product.features.filter((f) => f.state === "available");
   const planned = product.features.filter((f) => f.state === "planned");
   // The first picture already stands at the top of the page.
@@ -50,11 +52,12 @@ export default async function ProductPage({ params }: Props) {
             <p className="mt-6 max-w-[56ch] text-lg text-[#c4cada] md:text-xl md:leading-relaxed">{product.description}</p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-4">
               <DownloadButton product={product} size="lg" />
+              <AndroidButton product={product} size="lg" />
               {release && <StatusLabel status={product.status} className="min-h-11 text-base" />}
             </div>
             {release && facts && (
               <p className="mt-4 text-sm text-mute">
-                Version {release.version}, {facts.size ? `${formatSize(facts.size)}, ` : ""}Windows 10 and 11
+                Version {release.version}, {facts.size ? `${formatSize(facts.size)}, ` : ""}Windows 10 and 11{phone && `. For Android ${phone.version}, Android 8 or newer`}
               </p>
             )}
           </div>
@@ -138,13 +141,21 @@ export default async function ProductPage({ params }: Props) {
         {product.releases.length ? <Changelog releases={product.releases} /> : <p className="max-w-[60ch] border-y border-line py-8 text-mute">No versions yet. The first one will be listed here with everything it includes.</p>}
       </section>
 
+      {phone && product.android && (
+        <section id="android" className="shell pb-[clamp(5rem,10vw,10rem)]">
+          <AndroidFacts product={product} />
+          <h3 className="heading mt-14 mb-7 text-xl">Changelog for Android</h3>
+          <Changelog releases={product.android.releases} prefix="android-" />
+        </section>
+      )}
+
       <section id="download" className="section border-t border-line bg-ground-2">
         <div className="shell grid items-center gap-x-16 gap-y-10 lg:grid-cols-[1fr_1.1fr]">
           <div>
             <h2 className="display text-[clamp(2.1rem,4.4vw,4rem)]">{release ? `Get ${product.name}` : `${product.name} isn’t out yet`}</h2>
             {release ? (
               <>
-                <DownloadButton product={product} size="lg" className="mt-8" />
+                <div className="mt-8 flex flex-wrap gap-3"><DownloadButton product={product} size="lg" /><AndroidButton product={product} size="lg" /></div>
                 <p className="mt-5"><Link href="/downloads" className="text-frost underline decoration-white/25 underline-offset-4 hover:text-white hover:decoration-white">All downloads</Link></p>
               </>
             ) : (

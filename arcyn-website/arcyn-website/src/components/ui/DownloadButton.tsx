@@ -1,6 +1,6 @@
-import { Download } from "lucide-react";
+import { Download, Smartphone } from "lucide-react";
 import type { Product } from "@/content/types";
-import { downloadable, downloadHref } from "@/lib/catalog";
+import { androidHref, downloadable, downloadableAndroid, downloadHref } from "@/lib/catalog";
 import { STATUS } from "@/content/types";
 import { Button, buttonClass } from "./Button";
 
@@ -17,6 +17,18 @@ export function DownloadButton({ product, size = "md", className }: { product: P
   return (
     <a href={downloadHref(product)} className={buttonClass("primary", size, className)}>
       <Download aria-hidden="true" /> Download for {release.installer.platform}
+      <span className="sr-only">: {product.name} {release.version}</span>
+    </a>
+  );
+}
+
+/** The version for phones, where there is one. */
+export function AndroidButton({ product, size = "md", className }: { product: Product; size?: "md" | "lg"; className?: string }) {
+  const release = downloadableAndroid(product);
+  if (!release) return null;
+  return (
+    <a href={androidHref(product)} className={buttonClass("secondary", size, className)}>
+      <Smartphone aria-hidden="true" /> Download for Android
       <span className="sr-only">: {product.name} {release.version}</span>
     </a>
   );

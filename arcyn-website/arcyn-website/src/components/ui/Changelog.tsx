@@ -1,11 +1,11 @@
 import type { Release } from "@/content/types";
 import { formatDate } from "@/lib/format";
 
-export function Changelog({ releases }: { releases: Release[] }) {
+export function Changelog({ releases, prefix = "" }: { releases: Release[]; prefix?: string }) {
   return (
     <ol className="border-t border-line">
       {releases.map((r, i) => (
-        <li key={r.version} id={`v${r.version}`}>
+        <li key={r.version} id={`${prefix}v${r.version}`}>
           <details open={i === 0} className="group border-b border-line">
             <summary className="flex min-h-16 list-none flex-wrap items-center gap-x-5 gap-y-1 py-4">
               <span className="heading text-xl">{r.version}</span>

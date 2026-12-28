@@ -1,4 +1,4 @@
-import { Clapperboard, Crosshair, Files, Gamepad2, Keyboard, MessageCircle, Monitor, Search, Timer } from "lucide-react";
+import { MessageCircle } from "lucide-react";
 import type { Product } from "@/content/types";
 import { ProductIcon } from "@/components/brand/ProductIcon";
 import { cx } from "@/lib/format";
@@ -43,27 +43,7 @@ function Connect() {
   );
 }
 
-function Hub() {
-  const tools = [[Gamepad2, "Controllers"], [Monitor, "Displays"], [Keyboard, "Shortcuts"], [Clapperboard, "Recordings"], [Files, "Game files"], [Timer, "Timers"], [Crosshair, "Aim practice"], [Search, "Find more"]] as const;
-  return (
-    <div className="flex h-full flex-col p-[2em]">
-      <div className="flex items-center justify-between">
-        <p className="display text-[2.4em]">Tools</p>
-        <span className="flex w-[17em] items-center gap-[0.7em] rounded-[0.6em] border border-line-strong px-[1em] py-[0.7em] text-mute"><Search className="size-[1.2em]" />Search tools</span>
-      </div>
-      <div className="mt-[1.6em] grid flex-1 grid-cols-4 gap-px overflow-hidden rounded-[0.8em] bg-line">
-        {tools.map(([Icon, name], i) => (
-          <div key={name} className={cx("flex flex-col justify-between p-[1.3em]", i === 0 ? "bg-raised" : "bg-card")}>
-            <Icon className={cx("size-[2.2em]", i === 0 ? "text-[var(--c)]" : "text-mute")} strokeWidth={1.6} />
-            <span className="text-[1.1em] font-semibold">{name}</span>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-const SCREENS: Partial<Record<Product["icon"], () => React.ReactNode>> = { connect: Connect, hub: Hub };
+const SCREENS: Partial<Record<Product["icon"], () => React.ReactNode>> = { connect: Connect };
 
 export function ConceptPreview({ product, className }: { product: Product; className?: string }) {
   const Screen = SCREENS[product.icon];

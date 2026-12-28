@@ -14,14 +14,6 @@ const SHAPES: Record<Product["icon"], React.ReactNode> = {
       <circle cx="39.4" cy="27.5" r="10.2" strokeWidth="5.4" />
     </>
   ),
-  // A shelf of tools
-  hub: (
-    <g strokeWidth="4.8" strokeLinejoin="round">
-      <rect x="16.5" y="25" width="11.5" height="11.5" rx="1.5" />
-      <rect x="36" y="25" width="11.5" height="11.5" rx="1.5" />
-      <path d="M32 9.5 39 16.5 32 23.5 25 16.5Z" fill="var(--c)" stroke="none" />
-    </g>
-  ),
   generic: <circle cx="32" cy="27" r="10.5" strokeWidth="5.4" />,
 };
 

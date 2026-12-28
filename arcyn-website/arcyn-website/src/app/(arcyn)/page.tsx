@@ -78,11 +78,13 @@ export default async function Home() {
         <div className="shell mt-16 md:mt-24">
           <h2 className="sr-only">Our products</h2>
           <div className="grid gap-5 md:gap-6">{products.filter((p) => downloadable(p)).map((p) => <ProductCard key={p.slug} product={p} wide />)}</div>
-          <div className="mt-5 grid gap-5 md:mt-6 md:gap-6 lg:grid-cols-2">
-            {others.map((p) => (
-              <ProductCard key={p.slug} product={p} />
-            ))}
-          </div>
+          {others.length > 0 && (
+            <div className="mt-5 grid gap-5 md:mt-6 md:gap-6 lg:grid-cols-2">
+              {others.map((p) => (
+                <ProductCard key={p.slug} product={p} />
+              ))}
+            </div>
+          )}
         </div>
       </section>
 

@@ -17,7 +17,7 @@ export default async function Vision() {
       <section className="shell pt-20 pb-24 md:pt-28 md:pb-32" aria-labelledby="map">
         <h2 id="map" className="heading mb-10 text-[clamp(1.75rem,3vw,2.75rem)] md:mb-4 md:text-center">The ARCYN ecosystem</h2>
         <Ecosystem products={products} />
-        <p className="mx-auto mt-6 max-w-[62ch] text-[0.9375rem] text-mute md:text-center">The lines show who makes each product. The applications don’t exchange data today.</p>
+        <p className="mx-auto mt-6 max-w-[62ch] text-[0.9375rem] text-mute md:text-center">The lines show who makes each product. ARCYN MAX joins what Launcher, Performance and Connect do in one app.</p>
       </section>
 
       <section className="border-y border-line bg-ground-2">
@@ -27,8 +27,8 @@ export default async function Vision() {
             <p className="mt-6 max-w-[52ch] text-lg text-mute">Every product has to stand on its own. You will never need one ARCYN application to use another, and you can take the one that helps you and leave the rest.</p>
           </div>
           <div>
-            <h2 className="display text-[clamp(2rem,4vw,3.75rem)]">Better together, later</h2>
-            <p className="mt-6 max-w-[52ch] text-lg text-mute">In the long term, the applications can share what is useful to share, such as a profile or a library. That is a goal, not a feature you can use today.</p>
+            <h2 className="display text-[clamp(2rem,4vw,3.75rem)]">Better together</h2>
+            <p className="mt-6 max-w-[52ch] text-lg text-mute">Some people want everything in one place. ARCYN MAX is one app for games, PC and friends, and all applications share one ARCYN account.</p>
           </div>
         </div>
       </section>

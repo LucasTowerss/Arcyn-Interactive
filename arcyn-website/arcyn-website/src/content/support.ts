@@ -80,9 +80,8 @@ export const support: { id: string; topic: string; questions: { id: string; ques
   },
   {
     id: "products",
-    topic: "Other products",
+    topic: "All products",
     questions: [
-      { id: "when", question: "When will Hub be released?", answer: "There is no date yet. When there is something to share, it will be on the news page and in the download center." },
       { id: "together", question: "Do the applications work together?", answer: "Yes, in two ways. ARCYN MAX is one app with everything in it. The separate apps share one ARCYN account, and each one works on its own." },
     ],
   },

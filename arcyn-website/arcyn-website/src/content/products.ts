@@ -75,6 +75,13 @@ export const products: Product[] = [
     ],
     releases: [
       {
+        version: "1.2.1",
+        date: "2026-12-28",
+        installer: { url: "/files/ARCYN-Launcher-1.2.1-setup.exe", platform: "Windows" },
+        picture: "/images/launcher-5/recap.webp",
+        notes: [{ title: "A new home for accounts", text: "Your account now runs on a new service at Cloudflare. You stay signed in, and everything you saved comes along. Older versions can't save to the account any more, so please update." }],
+      },
+      {
         version: "1.2.0",
         date: "2026-12-28",
         installer: { url: "/files/ARCYN-Launcher-1.2.0-setup.exe", platform: "Windows" },
@@ -287,6 +294,13 @@ export const products: Product[] = [
     ],
     releases: [
       {
+        version: "2.4.1",
+        date: "2026-12-28",
+        installer: { url: "/files/Arcyn-Performance-2.4.1-setup.exe", platform: "Windows" },
+        picture: "/images/performance-4/proof.webp",
+        notes: [{ title: "A new home for accounts", text: "Your account now runs on a new service at Cloudflare. You stay signed in, and everything you saved comes along. Older versions can't save to the account any more, so please update." }],
+      },
+      {
         version: "2.4.0",
         date: "2026-12-28",
         installer: { url: "/files/Arcyn-Performance-2.4.0-setup.exe", platform: "Windows" },
@@ -460,6 +474,13 @@ export const products: Product[] = [
       ],
       releases: [
         {
+          version: "0.2.1",
+          date: "2026-12-28",
+          installer: { url: "/files/Arcyn-Connect-0.2.1.apk", platform: "Android" },
+          picture: "/images/connect-3/numbers-phone.webp",
+          notes: [{ title: "A new home for accounts", text: "Your account, friends and messages now run on a new service at Cloudflare. You stay signed in, and everything comes along. Older versions can't save to the account any more, so please update." }],
+        },
+        {
           version: "0.2.0",
           date: "2026-12-28",
           installer: { url: "/files/Arcyn-Connect-0.2.0.apk", platform: "Android" },
@@ -502,6 +523,13 @@ export const products: Product[] = [
       ],
     },
     releases: [
+      {
+        version: "0.2.1",
+        date: "2026-12-28",
+        installer: { url: "/files/Arcyn-Connect-0.2.1-setup.exe", platform: "Windows" },
+        picture: "/images/connect-3/numbers.webp",
+        notes: [{ title: "A new home for accounts", text: "Your account, friends and messages now run on a new service at Cloudflare. You stay signed in, and everything comes along. Older versions can't save to the account any more, so please update." }],
+      },
       {
         version: "0.2.0",
         date: "2026-12-28",

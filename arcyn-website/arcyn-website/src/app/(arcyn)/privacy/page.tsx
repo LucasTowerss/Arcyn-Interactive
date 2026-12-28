@@ -13,7 +13,7 @@ export default function Privacy() {
       <p>The website doesn’t use cookies, advertising or visitor tracking, and you don’t need an account to use it. Fonts and pictures come from the website itself.</p>
       <p>Like every website, it runs on servers that receive your IP address and browser type with each request. The hosting provider may keep this for a limited time to operate and protect the service.</p>
       <h2>Contact form</h2>
-      <p>When you send a message, we receive your name, your email address, the subject and what you wrote. It is stored in our database at Supabase, in the United States, where only we can read it, and we use it only to answer you. To limit how many messages arrive from one place, a short code made from your IP address, different every day, is kept with it. Messages are deleted after 180 days at the latest, once newer ones arrive.{mailReady() && " An email service also delivers a copy to us."}</p>
+      <p>When you send a message, we receive your name, your email address, the subject and what you wrote. It is stored in our database at Cloudflare, in North America, where only we can read it, and we use it only to answer you. To limit how many messages arrive from one place, a short code made from your IP address, different every day, is kept with it. Messages are deleted after 180 days at the latest, once newer ones arrive.{mailReady() && " An email service also delivers a copy to us."}</p>
       <h2>ARCYN account</h2>
       <p>An account is optional. If you create one, we store:</p>
       <ul>
@@ -24,7 +24,7 @@ export default function Privacy() {
       </ul>
       <p>An account whose email was never confirmed is deleted after seven days.</p>
       <p>We use this only to provide the account: to sign you in, to give your applications their settings back, to deliver your messages, and to send emails about the account itself. We don’t sell it or use it for advertising.</p>
-      <p>The accounts run on Supabase, a database service, on servers in the United States. Supabase also keeps technical records such as IP addresses and sign-in times for a limited time to protect the service.</p>
+      <p>The accounts run on Cloudflare, on servers in North America. We don’t store IP addresses with an account. Cloudflare processes them with each request, and may keep technical records for a limited time to protect the service. The emails that confirm an account or set a new password are still sent by Supabase, where the accounts were until December 28, 2026. For that it keeps your email address, the name you signed up with and a fingerprint of your password. A copy of what was saved until that day also stays there until the move is finished, and is deleted then.</p>
       <p>On this website, being signed in lasts until you close the tab. It is remembered in your browser’s storage, not in a cookie.</p>
       <p>You can download or delete everything at any time on <Link href="/account">the account page</Link>. Encrypted messages are opened in your browser for the download, with your password. Deleting works at once. Backups of the database can keep a copy for a limited time.</p>
       <h2>ARCYN Launcher</h2>

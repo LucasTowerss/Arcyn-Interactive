@@ -1,14 +1,12 @@
 /**
- * ARCYN accounts in the browser. Talks to the same service as the applications (Supabase).
+ * ARCYN accounts in the browser. Talks to the same service as the applications.
  *
- * The key below is public by design: it only says which project is meant. Every rule about who
- * may read or change something is enforced by the database for the signed-in person. Secret keys
- * of the project must never appear in this website.
+ * Every rule about who may read or change something is enforced by the service for the signed-in
+ * person. Its secret keys must never appear in this website.
  */
 import { reader, relock, type OwnKey } from "./keys";
 
-const SERVICE = process.env.NEXT_PUBLIC_ACCOUNT_SERVICE ?? "https://qaxnrvreiwtnodfflgyp.supabase.co";
-const PROJECT_KEY = process.env.NEXT_PUBLIC_ACCOUNT_KEY ?? "sb_publishable_xs16SVZEutTGx3HD0-iFaw_KZKUH_VA";
+const SERVICE = process.env.NEXT_PUBLIC_ACCOUNT_SERVICE ?? "https://arcyn.arcyn.workers.dev";
 const KEPT = "arcyn-account";
 
 export interface Session {
@@ -55,7 +53,7 @@ export class AccountError extends Error {
 async function call(path: string, { method = "POST", token, body }: { method?: string; token?: string; body?: unknown } = {}): Promise<unknown> {
   let response: Response;
   try {
-    response = await fetch(`${SERVICE}${path}`, { method, headers: { apikey: PROJECT_KEY, ...(token && { Authorization: `Bearer ${token}` }), ...(body !== undefined && { "Content-Type": "application/json" }) }, body: body === undefined ? undefined : JSON.stringify(body), cache: "no-store", referrerPolicy: "no-referrer" });
+    response = await fetch(`${SERVICE}${path}`, { method, headers: { ...(token && { Authorization: `Bearer ${token}` }), ...(body !== undefined && { "Content-Type": "application/json" }) }, body: body === undefined ? undefined : JSON.stringify(body), cache: "no-store", referrerPolicy: "no-referrer" });
   } catch {
     throw new AccountError("offline", "The account service can’t be reached. Check your connection and try again.");
   }
@@ -104,6 +102,10 @@ export async function fromLink(): Promise<{ session?: Session; type?: string; fa
   const token = p.get("access_token");
   if (!token) return { failed: true };
   try {
+    // While the service before this one still sends the emails, their links bring a session of that one.
+    // Ours are [number].[secret]. Exchanging it also tells the service that the email is confirmed.
+    const refresh = p.get("refresh_token") ?? "";
+    if (refresh && !refresh.includes(".")) return { session: keep((await call("/auth/v1/token?grant_type=refresh_token", { body: { refresh_token: refresh } })) as Answer), type: p.get("type") ?? undefined };
     // The service says whose token it is; the address could claim anything.
     const user = (await call("/auth/v1/user", { method: "GET", token })) as { email?: string };
     return { session: keep({ access_token: token, refresh_token: p.get("refresh_token") ?? "", expires_in: Number(p.get("expires_in")) || 3600, user }), type: p.get("type") ?? undefined };

@@ -1,9 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import type { ReactNode } from "react";
-import { MarkDefs } from "@/components/brand/Mark";
-import { Footer } from "@/components/layout/Footer";
-import { Header } from "@/components/layout/Header";
 import { site, siteUrl } from "@/config/site";
 import "./globals.css";
 
@@ -22,16 +19,11 @@ export const viewport: Viewport = { themeColor: "#080a0f", colorScheme: "dark" }
 export default function Layout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={mona.variable} data-scroll-behavior="smooth">
-      <body className="flex min-h-svh flex-col">
-        <MarkDefs />
+      <body>
         <a href="#content" className="fixed top-3 left-3 z-[60] -translate-y-24 rounded-control bg-white px-4 py-2.5 font-semibold text-ground focus:translate-y-0">
           Skip to content
         </a>
-        <Header />
-        <main id="content" tabIndex={-1} className="flex-1 outline-none">
-          {children}
-        </main>
-        <Footer />
+        {children}
       </body>
     </html>
   );

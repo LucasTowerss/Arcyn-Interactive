@@ -15,6 +15,7 @@ export async function GET() {
     { title: "Downloads", text: "Installers, versions, sizes and requirements", href: "/downloads", group: "Resources", words: "install exe windows sha-256" },
     { title: "News", text: "Announcements, releases and updates", href: "/news", group: "Resources" },
     { title: "About Us", text: "Who we are and who founded ARCYN", href: "/about", group: "Resources", words: "company story founder lucas torres values mission meaning" },
+    { title: "LuTore Corp.", text: "The parent company of ARCYN Interactive", href: "/lutore", group: "Resources", words: "corporate company group owner holding" },
     { title: "Our Vision", text: "One ecosystem of independent applications", href: "/vision", group: "Resources", words: "future diagram roadmap" },
     { title: "Contact", text: "General, technical and business inquiries, partnerships and feedback", href: "/contact", group: "Resources", words: "email message help" },
     { title: "Account", text: "Create an ARCYN account, sign in or change your password", href: "/account", group: "Resources", words: "login register sign up email password delete" },

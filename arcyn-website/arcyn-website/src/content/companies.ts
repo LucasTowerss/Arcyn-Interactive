@@ -1,0 +1,42 @@
+/** The companies of LuTore Corp. Each one gets a place in the list, a page of its own, and a line
+ * in the site's map. To add one, copy the block and change its values; nothing else is needed. */
+export interface Company {
+  slug: string;
+  name: string;
+  /** What it is to LuTore Corp. */
+  relation: string;
+  field: string;
+  /** One sentence for the list. */
+  summary: string;
+  /** The profile, in paragraphs. */
+  about: string[];
+  focus: { title: string; text: string }[];
+  /** Where its own website is. */
+  website: { label: string; href: string };
+  /** Shows the products of the ARCYN catalog on its profile, always with their real state. */
+  products?: "arcyn";
+  logo: "arcyn" | null;
+}
+
+export const companies: Company[] = [
+  {
+    slug: "arcyn-interactive",
+    name: "ARCYN Interactive",
+    relation: "Subsidiary of LuTore Corp.",
+    field: "Software and gaming technology",
+    summary: "Develops applications for people who play on a PC: a launcher, performance tools and a messenger that share one account.",
+    about: [
+      "ARCYN Interactive is the software company of LuTore Corp. It builds applications for PC gamers, each made for one job and useful by itself.",
+      "Its products form one ecosystem. A single ARCYN account works in all of them, they speak the same design language, and each one updates itself with a signed file.",
+    ],
+    focus: [
+      { title: "Software", text: "Native applications for Windows, and one for Android, written in-house from the engine to the interface." },
+      { title: "Gaming technology", text: "Game libraries, hardware readings, frame rate measurement, recording and controller support." },
+      { title: "The ARCYN ecosystem", text: "Separate programs that know each other: one account, one username, settings that follow you to the next PC." },
+    ],
+    website: { label: "Visit ARCYN Interactive", href: "/" },
+    products: "arcyn",
+    logo: "arcyn",
+  },
+];
+export const getCompany = (slug: string) => companies.find((c) => c.slug === slug);

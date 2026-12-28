@@ -3,14 +3,18 @@ export const site = {
   name: "ARCYN Interactive",
   shortName: "ARCYN",
   slogan: "Everything Gaming. Better.",
-  description: "ARCYN Interactive is an independent software company that develops applications for PC gamers. Founded by Lucas Torres.",
+  description: "ARCYN Interactive develops applications for PC gamers. Founded by LT Corp., a company of LuTore Corp.",
   founder: {
-    name: "Lucas Torres",
+    name: "LT Corp.",
+    /** Shown large on the About page. */
+    initials: "LT",
     position: "Founder",
-    description: "Lucas Torres founded ARCYN Interactive with the vision of building an ecosystem of innovative software products designed to improve the gaming experience.",
-    /** A picture in /public, such as "/images/founder.jpg". Without one, the page shows his initials. */
+    description: "LT Corp. founded ARCYN Interactive with the vision of building an ecosystem of innovative software products designed to improve the gaming experience.",
+    /** A picture in /public. Without one, the page shows the initials. */
     photo: null as string | null,
   },
+  /** The company ARCYN Interactive belongs to, with a site of its own under this address. */
+  parent: { name: "LuTore Corp.", href: "/lutore" },
   /** Only real profiles belong here. While the list is empty, the footer leaves the section out. */
   social: [] as { name: string; url: string }[],
   /** Set to false once confirmation emails reach everyone (Supabase, Authentication, SMTP Settings). */

@@ -40,7 +40,7 @@ export async function Footer() {
       <div className="border-t border-line">
         <div className="shell flex flex-wrap justify-between gap-x-8 gap-y-1 py-6 text-sm text-mute">
           <p>© <Year /> ARCYN Interactive. All rights reserved.</p>
-          <p>Founded by {site.founder.name}.</p>
+          <p>Founded by {site.founder.name} A company of <Link href={site.parent.href} className="underline decoration-white/25 underline-offset-4 hover:text-white">{site.parent.name}</Link></p>
         </div>
       </div>
     </footer>

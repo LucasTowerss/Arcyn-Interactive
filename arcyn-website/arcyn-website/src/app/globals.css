@@ -135,3 +135,22 @@
   html { scroll-behavior: auto; }
   *, ::before, ::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
+
+/* LuTore Corp., the parent company, speaks in its own voice: paper, deep petrol and one typeface. */
+[data-lutore] {
+  --paper: #ffffff;
+  --mist: #dfe9ea;
+  --deep: #0c2a31;
+  --soft: #4a626a;
+  --rule: #c5d3d6;
+  --sign: #0a6b66;
+  background: var(--paper);
+  color: var(--deep);
+  color-scheme: light;
+  font-family: var(--font-lutore), system-ui, "Segoe UI", sans-serif;
+  font-size: 1.0625rem;
+}
+[data-lutore] :focus-visible { outline-color: var(--sign); }
+[data-lutore] :is(.bg-\(--deep\), footer) :focus-visible { outline-color: #fff; }
+[data-lutore] ::selection { background: #a9d5d0; color: var(--deep); }
+html:has([data-lutore]) { background: #ffffff; }

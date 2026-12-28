@@ -20,7 +20,7 @@ export interface Saved {
   name: string | null;
   settingsAt: string | null;
   performanceAt: string | null;
-  /** Chosen in Arcyn Connect. */
+  /** Chosen in ARCYN Connect. */
   username: string | null;
   games: number;
   hours: number;

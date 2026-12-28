@@ -24,7 +24,7 @@ export function AccountPanel() {
   useEffect(() => {
     void fromLink().then(({ session: s, failed }) => {
       const found = s ?? kept();
-      if (s) setNote("Your email is confirmed. Now sign in inside ARCYN Launcher or Arcyn Performance, in Settings under Account.");
+      if (s) setNote("Your email is confirmed. Now sign in inside ARCYN Launcher or ARCYN Performance, in Settings under Account.");
       if (failed) setProblem("That link was already used or is too old. Sign in, or ask for a new one.");
       setSession(found);
       setView(found ? "home" : "in");
@@ -46,7 +46,7 @@ export function AccountPanel() {
       if (view === "in") enter(await signIn(email, password));
       else if (view === "up") {
         const s = await signUp(email, password, name);
-        if (s) enter(s, "Your account is ready. Sign in with it inside ARCYN Launcher or Arcyn Performance, in Settings under Account.");
+        if (s) enter(s, "Your account is ready. Sign in with it inside ARCYN Launcher or ARCYN Performance, in Settings under Account.");
         else show("confirm");
       } else {
         await sendReset(email);
@@ -182,9 +182,9 @@ function Home({ session, note, onSession, onLeave }: { session: Session; note: s
   };
   const facts: [string, string][] = saved
     ? [
-        ["Username", saved.username ? `@${saved.username}` : "Choose one in Arcyn Connect"],
+        ["Username", saved.username ? `@${saved.username}` : "Choose one in ARCYN Connect"],
         ["ARCYN Launcher settings", saved.settingsAt ? `Saved on ${formatDate(saved.settingsAt.slice(0, 10))}` : "Nothing yet"],
-        ["Arcyn Performance settings", saved.performanceAt ? `Saved on ${formatDate(saved.performanceAt.slice(0, 10))}` : "Nothing yet"],
+        ["ARCYN Performance settings", saved.performanceAt ? `Saved on ${formatDate(saved.performanceAt.slice(0, 10))}` : "Nothing yet"],
         ["Marked games", saved.games ? String(saved.games) : "None yet"],
         ["Time played", saved.hours ? `${saved.hours.toLocaleString("en", { maximumFractionDigits: 1 })} hours` : "Nothing yet"],
       ]
@@ -208,7 +208,7 @@ function Home({ session, note, onSession, onLeave }: { session: Session; note: s
           </div>
         ))}
       </dl>
-      <p className="mt-5 max-w-[60ch] text-mute">ARCYN Launcher, Arcyn Performance and Arcyn Connect save here by themselves while you are signed in. Change what is saved in their settings, under Account.</p>
+      <p className="mt-5 max-w-[60ch] text-mute">ARCYN Launcher, ARCYN Performance and ARCYN Connect save here by themselves while you are signed in. Change what is saved in their settings, under Account.</p>
       <div className="mt-8 flex flex-wrap gap-3">
         <Button tone="secondary" onClick={() => download(session).catch((e) => setProblem(text(e)))}>Download my data</Button>
         <Button tone="secondary" onClick={() => open(box === "password" ? "" : "password")}>Change password</Button>
@@ -216,7 +216,7 @@ function Home({ session, note, onSession, onLeave }: { session: Session; note: s
       </div>
       {box && (
         <form onSubmit={submit} noValidate className="mt-8 grid gap-6 border-t border-line pt-8">
-          {box === "delete" && <p className="max-w-[56ch]">This deletes {session.email} and everything saved in it for good. Nobody can bring it back. Conversations in Arcyn Connect disappear for the other people too. Your PCs keep their own copy.</p>}
+          {box === "delete" && <p className="max-w-[56ch]">This deletes {session.email} and everything saved in it for good. Nobody can bring it back. Conversations in ARCYN Connect disappear for the other people too. Your PCs keep their own copy.</p>}
           <Input key={box} label={box === "delete" ? "Type your password to confirm" : "Current password"} type="password" autoFocus autoComplete="current-password" value={one} onChange={(e) => setOne(e.target.value)} />
           {box === "password" && <Input label="New password" note={PASSWORD_NOTE} type="password" autoComplete="new-password" value={two} onChange={(e) => setTwo(e.target.value)} />}
           <Problem>{wrong}</Problem>

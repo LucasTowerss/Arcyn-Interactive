@@ -5,8 +5,7 @@ import { MARK } from "./Mark";
 /** What stands on the horizon. Every product shares the ground and brings its own shape. */
 const SHAPES: Record<Product["icon"], React.ReactNode> = {
   launcher: <path d={MARK.peak} stroke="url(#mark-fill)" strokeWidth="7.5" strokeLinejoin="round" mask="url(#mark-cut)" />,
-  // A pulse, as in the readings
-  performance: <path d="M13 29h9l4.5-12L34 38l5-15 3 6h9" strokeWidth="5.2" strokeLinecap="round" strokeLinejoin="round" />,
+  performance: null,
   // Two people, side by side and joined
   connect: (
     <>
@@ -25,7 +24,22 @@ const SHAPES: Record<Product["icon"], React.ReactNode> = {
   generic: <circle cx="32" cy="27" r="10.5" strokeWidth="5.4" />,
 };
 
+const PULSE = "M4 50h15l5-11 8 20 7-14 3 5h18";
+/** The official logo of ARCYN Performance, line for line the icon of the program itself. */
+function Performance({ className }: { className?: string }) {
+  return (
+    <span className={cx("relative grid shrink-0 place-items-center overflow-hidden rounded-[22%] bg-[#101218] ring-1 ring-inset ring-white/12", className)} aria-hidden="true">
+      <svg viewBox="-8 -5.5 80 80" className="size-full" fill="none" strokeLinejoin="round" strokeLinecap="round">
+        <mask id="pulse-gap" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="70"><path d="M0 0h64v70H0z" fill="#fff" /><path d={PULSE} stroke="#000" strokeWidth="10" /></mask>
+        <path d="M13 50 32 12 51 50" stroke="#f2f4fa" strokeWidth="7" mask="url(#pulse-gap)" />
+        <path d={PULSE} stroke="#4d8bff" strokeWidth="5" />
+      </svg>
+    </span>
+  );
+}
+
 export function ProductIcon({ product, className }: { product: Pick<Product, "icon" | "color">; className?: string }) {
+  if (product.icon === "performance") return <Performance className={className} />;
   return (
     <span className={cx("relative grid shrink-0 place-items-center overflow-hidden rounded-[22%] bg-card ring-1 ring-inset ring-white/12", className)} style={{ "--c": product.color, backgroundImage: "radial-gradient(120% 90% at 50% 108%, color-mix(in srgb, var(--c) 42%, transparent), transparent 70%)" } as React.CSSProperties} aria-hidden="true">
       <svg viewBox="8 6 48 48" className="size-[68%]" fill="none" stroke="var(--c)">

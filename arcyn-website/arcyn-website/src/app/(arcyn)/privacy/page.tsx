@@ -69,6 +69,7 @@ export default function Privacy() {
         <li>When you agree on its first start, MAX copies what the other ARCYN apps stored on your PC, and, if you leave that on, the keys they keep in Windows Credential Manager. This happens on your PC, and the other apps keep theirs.</li>
         <li>ARCYN AI in MAX can be given your library, readings of your PC, and your friends: their names, whether they are online and what they play, as far as they show it to you. You choose each of these in Settings. Once you connect a provider, library and readings are on and friends are off until you change it. Your messages are never given to it.</li>
         <li>Reports of a problem carry the name MAX and its version.</li>
+        <li>From version 1.1.0 on, MAX downloads new versions from this website by itself, unless you switch that off in its settings, under About.</li>
       </ul>
       <h2>Your choices</h2>
       <p>The uninstallers of ARCYN MAX, ARCYN Performance and ARCYN Connect remove everything the app stored on your PC if you select “Delete the application data”. On Android, uninstalling Connect removes everything it stored there. You can delete everything ARCYN Launcher has stored from its settings, under Privacy. Recordings, screenshots and backups of saves stay in their folder until you delete them. For questions about a message you sent us, <Link href="/contact">use the contact page</Link>.</p>

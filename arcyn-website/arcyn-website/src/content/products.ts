@@ -17,17 +17,21 @@ export const products: Product[] = [
     color: "#5b8cff",
     icon: "max",
     screenshots: [
-      { src: "/images/max/home.webp", alt: "The Home page of ARCYN MAX: the last game with a Play button and the friends in it, a list of friends online and live readings of the PC", caption: "Home, with example games and people. Games, friends and PC on one page." },
+      { src: "/images/max-2/home.webp", alt: "Home of ARCYN MAX: the picture of a game fills the whole window, with its name in large letters, a Play button, friends in it and a row of other games", caption: "Home, with example games and people. The window becomes the world of your game." },
+      { src: "/images/max-2/tide.webp", alt: "The same page after choosing another game: picture, light and button color have changed", caption: "Another game in the row, another world. Picture, light and color change together." },
+      { src: "/images/max-2/rest.webp", alt: "Only the picture of a game, a large clock and its name", caption: "Only the scene. When nobody touches the PC, the menus step aside." },
       { src: "/images/max/game.webp", alt: "The page of one game with settings for this PC on the left and friends to play with on the right", caption: "A game's page, with example data. How your PC runs it, and who is playing." },
       { src: "/images/max/ai.webp", alt: "ARCYN AI in a panel beside a conversation, with suggestions for a collection, a profile, a message and a look, each with a button", caption: "One assistant, with an example answer. It suggests, you press the button." },
       { src: "/images/max/games.webp", alt: "The library with a grid of game covers and friends along the right side", caption: "Games. Every platform you connect, with your friends beside it." },
       { src: "/images/max/pc.webp", alt: "The page This PC with charts for processor, graphics card, memory, video memory and temperature", caption: "This PC, with example readings. All tools for it start here." },
       { src: "/images/max/friends.webp", alt: "The Friends page with conversations on the left and cards of games that friends are playing", caption: "Friends. Who plays what, your conversations and friends from Steam." },
       { src: "/images/max/looks.webp", alt: "The settings for the look with nine ready-made looks and colors", caption: "Looks. Nine to start from, and your own." },
-      { src: "/images/max/light.webp", alt: "The Home page in a light look with the menu along the bottom", caption: "The look Paper, with the menu at the bottom." },
+      { src: "/images/max-2/below.webp", alt: "Further down on Home: friends online, readings of the PC, what to play, the last session and the week", caption: "Further down. Friends, PC and your week, with example data." },
+      { src: "/images/max-2/light.webp", alt: "Home in light colors with the menu along the bottom", caption: "In light colors, with snow in the air and the menu at the bottom." },
     ],
     features: [
       { title: "One app, not three", text: "One home, one library, one list of friends, one search and one set of settings. The parts share what they know.", state: "available" },
+      { title: "A Home you step into", text: "The picture of your game fills the window, follows your pointer and gives the light its color. Dust, embers, snow or rain float through it, if you like. Choose another game and everything around you changes. While a game runs, it all stands still. New in 1.1.0, and the tiles of before are one choice away.", state: "available" },
       { title: "A game's page that knows more", text: "Playtime, frame rates, Gaming Mode and boost profile, screen settings, save backups, captures, and the friends who play it or could join.", state: "available" },
       { title: "All your games", text: "Finds games from ten platforms, with collections, playtime, What should I play?, a monthly recap, recording and controller mode, as in ARCYN Launcher.", state: "available" },
       { title: "All of your PC", text: "Live readings, Boost, Quick setup, overlay, Debloat, graphics, overclocking within the ranges of your driver, tests and undo, as in ARCYN Performance.", state: "available" },
@@ -36,7 +40,7 @@ export const products: Product[] = [
       { title: "Make it yours", text: "Move, resize, add and remove the parts of Home. Put the menu on any side. Nine looks, your own colors, backdrops, corners, type and spacing, saved as looks of your own. English and Spanish.", state: "available" },
       { title: "Bring your things along", text: "On the first start it offers to copy your library, playtime, profiles, results, conversations and settings from the three apps. They stay as they are.", state: "available" },
       { title: "One engine instead of three", text: "The PC is read once and a game is noticed once. On our Linux test system, with its window open, it used 295 MB of memory, and the three apps together 466 MB.", state: "available" },
-      { title: "Updates inside the app", text: "Tells you when there is a newer version and installs it when you say so. Every update carries ARCYN's signature.", state: "available" },
+      { title: "Updates by itself", text: "Downloads a new version and installs it when you close ARCYN or it has been out of sight for a while, never while a game runs. You can switch this off and decide each time. Every update carries ARCYN's signature. New in 1.1.0.", state: "available" },
       { title: "Your look on every PC", text: "Look and layout stay on the PC where you made them for now. Keeping them in your account is planned.", state: "planned" },
     ],
     technical: [
@@ -62,6 +66,19 @@ export const products: Product[] = [
       "The installer isn't digitally signed yet, so Windows may show a warning before it runs. You can compare the file with the SHA-256 value on this page.",
     ],
     releases: [
+      {
+        version: "1.1.0",
+        date: "2026-12-28",
+        installer: { url: "/files/Arcyn-Max-1.1.0-setup.exe", platform: "Windows" },
+        picture: "/images/max-2/home.webp",
+        notes: [
+          { title: "Home is a world now", text: "The window becomes the world of your game, from edge to edge. Choose another in the row and everything around you changes: picture, light and color. The arrow keys work too." },
+          { title: "Depth, light and air", text: "The scene follows your pointer, the light has the color of the game, and dust, embers, snow or rain float through it. While a game runs, it all stands still." },
+          { title: "Only the scene", text: "Leave the PC for two minutes and the menus step aside. A clock stays, and your games pass by. Any key brings everything back." },
+          { title: "Updates by themselves", text: "ARCYN now downloads new versions and installs them when you close it or don't use it. Never while a game runs. You can switch this off under About. Coming from 1.0.0, press Update now once more." },
+          { title: "Your old Home is still there", text: "In Settings, under Layout, choose Board to see all parts at once again." },
+        ],
+      },
       {
         version: "1.0.0",
         date: "2026-12-28",

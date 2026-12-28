@@ -1,3 +1,5 @@
+import { site } from "@/config/site";
+import { blackstoneNews, engine } from "@/content/blackstone";
 import { companies } from "@/content/companies";
 import type { Article, Product, Release } from "@/content/types";
 import { getProducts } from "./catalog";
@@ -42,7 +44,18 @@ export async function milestones(): Promise<Milestone[]> {
     const phone = p.android && published(p.android.releases).reverse()[0];
     if (phone) out.push({ rank: 2, date: phone.date!, title: `${p.name} comes to Android`, text: "The first application of the group for phones, with the same account and conversations.", href: `/news/${article(p, phone.version, true)}` });
   }
+  const first = blackstoneNews.at(-1);
+  if (first) out.push({ rank: 3, date: first.date, title: "BlackStone Mechanics joins the group", text: `The second company of the group develops game engines. Its first one, ${engine.name} ${engine.version}, is in development.`, href: `${site.blackstone.href}/news` });
   return out.sort((a, b) => a.date.localeCompare(b.date) || a.rank - b.rank);
 }
 
-export const groupNews = async (most?: number): Promise<Article[]> => (await getArticles()).slice(0, most);
+/** An article of one of the companies, and where it is read. */
+export type GroupArticle = Article & { company: string; href: string };
+/** The news of all companies, or of one. Newest first. */
+export async function groupNews(most?: number, company?: string): Promise<GroupArticle[]> {
+  const all: (GroupArticle & { from: string })[] = [
+    ...blackstoneNews.map((a) => ({ ...a, from: "blackstone-mechanics", company: site.blackstone.name, href: `${site.blackstone.href}/news#${a.slug}` })),
+    ...(await getArticles()).map((a) => ({ ...a, from: "arcyn-interactive", company: site.name, href: `${site.address}/news/${a.slug}` })),
+  ];
+  return all.filter((a) => !company || a.from === company).sort((a, b) => b.date.localeCompare(a.date)).slice(0, most);
+}

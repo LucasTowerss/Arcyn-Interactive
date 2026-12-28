@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function Profile({ params }: Props) {
   const c = getCompany((await params).slug);
   if (!c) notFound();
-  const [facts, news] = c.products === "arcyn" ? await Promise.all([groupFacts(), groupNews(4)]) : [null, []];
+  const [facts, news] = c.products === "arcyn" ? await Promise.all([groupFacts(), groupNews(4, "arcyn-interactive")]) : [null, await groupNews(4, c.slug)];
   const products = facts?.products ?? [];
   // One picture of each released product.
   const pictures = (facts?.released ?? []).flatMap((x) => (x.screenshots[x.slug === "launcher" ? 1 : 0] ? [{ name: x.name, ...x.screenshots[x.slug === "launcher" ? 1 : 0]! }] : []));
@@ -52,6 +52,7 @@ export default async function Profile({ params }: Props) {
           <div className="max-w-[58ch] space-y-5 text-xl leading-relaxed">{c.about.map((p) => <p key={p}>{p}</p>)}</div>
         </div>
       </section>
+      {c.picture && <figure className="bg-(--deep) text-(--mist)"><Image src={c.picture.src} alt={c.picture.alt} width={2000} height={1125} sizes="100vw" className="aspect-[21/9] h-auto w-full object-cover object-bottom" /><figcaption className="shell py-5">{c.picture.caption}</figcaption></figure>}
       <section className="shell py-20 md:py-28">
         <h2 className="text-[clamp(2rem,4vw,3.5rem)] leading-[1.04] font-semibold tracking-[-0.035em]">Focus</h2>
         <div className="mt-12 grid gap-x-12 gap-y-10 md:grid-cols-3">{c.focus.map((f) => <div key={f.title} className="border-t-2 border-(--deep) pt-4"><h3 className="text-xl font-semibold">{f.title}</h3><p className="mt-2 max-w-[44ch] text-(--soft)">{f.text}</p></div>)}</div>
@@ -79,6 +80,14 @@ export default async function Profile({ params }: Props) {
                 </li>
               ))}
             </ul>
+          </div>
+        </section>
+      )}
+      {c.works && (
+        <section className="border-t border-(--rule)">
+          <div className="shell py-20 md:py-28">
+            <h2 className="text-[clamp(2rem,4vw,3.5rem)] leading-[1.04] font-semibold tracking-[-0.035em]">In the works</h2>
+            <ul className="mt-10 border-b border-(--rule)">{c.works.map((w) => <li key={w.name} className="border-t border-(--rule)"><Link href={w.href} className="group grid items-baseline gap-x-8 gap-y-2 py-7 sm:grid-cols-[minmax(0,18rem)_1fr_10rem]"><span className="text-xl font-semibold underline-offset-4 group-hover:underline">{w.name}</span><span className="max-w-[60ch] text-(--soft)">{w.text}</span><span className="font-medium sm:text-right">{w.state}</span></Link></li>)}</ul>
           </div>
         </section>
       )}

@@ -16,6 +16,8 @@ export const site = {
   /** The company ARCYN Interactive belongs to. Its site is part of this project, in `src/app/lutore`,
    * and `next.config.ts` serves it under its own address. */
   parent: { name: "LuTore Corp.", href: "https://lutore.vercel.app" },
+  /** BlackStone Mechanics, the other company of the group. Its site is in `src/app/blackstone`. */
+  blackstone: { name: "BlackStone Mechanics", href: "https://blackstone-mechanics.vercel.app" },
   /** Only real profiles belong here. While the list is empty, the footer leaves the section out. */
   social: [] as { name: string; url: string }[],
   /** Set to false once confirmation emails reach everyone (ARCYN's service at Cloudflare with EMAIL and MAIL_FROM). */

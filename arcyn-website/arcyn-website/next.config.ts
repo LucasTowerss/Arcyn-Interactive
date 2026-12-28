@@ -1,11 +1,14 @@
 import type { NextConfig } from "next";
 import { site } from "./src/config/site";
 
-// This project serves two sites. Everything asked of LuTore's address comes from src/app/lutore;
-// on a developer's PC it is http://lutore.localhost:3000.
+// This project serves three sites. Everything asked of LuTore's address comes from src/app/lutore, and
+// of BlackStone's from src/app/blackstone. On a developer's PC they are http://lutore.localhost:3000
+// and http://blackstone.localhost:3000.
 const LUTORE = [{ type: "host" as const, value: "lutore\\.(?:vercel\\.app|localhost)" }];
+const BLACKSTONE = [{ type: "host" as const, value: "blackstone(?:-mechanics)?\\.(?:vercel\\.app|localhost)" }];
 
 /** The pages of LuTore Corp. besides the first one and the profiles of its companies. */
+const STONE = ["innerrock", "mechanics", "company", "news", "contact", "privacy"];
 const GROUP = ["about", "companies", "technology", "principles", "vision", "news", "contact", "privacy"];
 
 const config: NextConfig = {
@@ -23,14 +26,25 @@ const config: NextConfig = {
       { source: "/lutore/:path+", has: LUTORE, destination: "/:path+", permanent: false },
       { source: "/lutore/:path*", missing: LUTORE, destination: `${site.parent.href}/:path*`, permanent: false },
       { source: "/news/:slug", has: LUTORE, destination: `${site.address}/news/:slug`, permanent: false },
+      // The same for BlackStone Mechanics.
+      { source: "/blackstone", has: BLACKSTONE, destination: "/", permanent: false },
+      { source: "/blackstone/:path+", has: BLACKSTONE, destination: "/:path+", permanent: false },
+      { source: "/blackstone/:path*", missing: BLACKSTONE, destination: `${site.blackstone.href}/:path*`, permanent: false },
       // And ARCYN's pages stay on ARCYN's.
       { source: "/:page(products|downloads|account|support|terms|files|updates)/:rest*", has: LUTORE, destination: `${site.address}/:page/:rest*`, permanent: false },
     ];
   },
   async rewrites() {
+    const stone = (source: string, destination: string) => ({ source, has: BLACKSTONE, destination });
     const own = (source: string, destination: string) => ({ source, has: LUTORE, destination });
     return {
       beforeFiles: [
+        stone("/", "/blackstone"),
+        stone(`/:page(${STONE.join("|")})`, "/blackstone/:page"),
+        stone("/sitemap.xml", "/blackstone/sitemap.xml"),
+        stone("/robots.txt", "/blackstone/robots.txt"),
+        stone("/favicon.ico", "/images/blackstone/favicon.ico"),
+        stone(`/:path((?!_next/|images/|og/|blackstone|(?:${STONE.join("|")})$|sitemap\\.xml|robots\\.txt).+)`, "/blackstone/missing"),
         own("/", "/lutore"),
         own(`/:page(${GROUP.join("|")})`, "/lutore/:page"),
         own("/companies/:slug", "/lutore/companies/:slug"),

@@ -13,8 +13,8 @@ export default async function About() {
   const [facts, dates] = await Promise.all([groupFacts(), milestones()]);
   const questions: [string, React.ReactNode][] = [
     ["Does LuTore Corp. sell anything?", "No. Products belong to the companies, carry their names and are offered on their websites."],
-    ["What is the difference between LuTore Corp. and ARCYN Interactive?", <>LuTore Corp. is the parent company. ARCYN Interactive is the company that makes the software: ARCYN MAX, ARCYN Launcher, ARCYN Performance and ARCYN Connect. <Text href="/companies/arcyn-interactive">Its profile</Text> says more.</>],
-    ["Why a group, when there is one company?", "Because the second one should be able to begin on its own. A company that makes tools for players and one that does something else in technology need different names, products and plans. What they can share is ownership, experience and standards."],
+    ["Which companies belong to it?", <>Two. <Text href="/companies/arcyn-interactive">ARCYN Interactive</Text> makes ARCYN MAX, ARCYN Launcher, ARCYN Performance and ARCYN Connect for people who play. <Text href="/companies/blackstone-mechanics">BlackStone Mechanics</Text> develops game engines for people who build games.</>],
+    ["Why two companies, and not one?", "Because an application for players and an engine for developers need different names, products and plans. An engine takes years, an application gets better every week. What the companies share is ownership, experience and standards."],
     ["Is the group looking for partners?", <>It is open to them. <Text href="/contact?type=Partnership">Write to us</Text> with what you do and what you have in mind.</>],
     ["Where do I get help with an ARCYN application?", <>On <Text href={`${site.address}/support`}>the support page of ARCYN Interactive</Text>, or inside the application, in Settings under Report a problem.</>],
   ];
@@ -36,18 +36,21 @@ export default async function About() {
 
       <section aria-labelledby="structure" className="shell py-20 md:py-28">
         <h2 id="structure" className="text-[clamp(2.1rem,4.4vw,4rem)] leading-[1.03] font-semibold tracking-[-0.035em]">How the group is organized</h2>
-        <div className="mt-14 grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.5fr)]">
+        <div className="mt-14 grid lg:grid-cols-[minmax(0,1fr)_minmax(0,2.5fr)]">
           <div className="flex items-center gap-5 bg-(--deep) p-7 text-white lg:p-9"><Emblem className="size-14 shrink-0" /><div><p className="text-xl font-semibold">LuTore Corp.</p><p className="text-(--mist)">Parent company</p></div></div>
-          <div className="grid border-(--deep) max-lg:border-l-2 max-lg:pl-6 lg:pl-0">
-            {companies.map((c) => (
-              <Link key={c.slug} href={`/companies/${c.slug}`} className="group flex items-center gap-5 bg-(--mist) p-7 max-lg:mt-4 lg:p-9"><CompanyLogo company={c} className="size-14" /><span><span className="block text-xl font-semibold underline-offset-4 group-hover:underline">{c.name}</span><span className="text-(--soft)">Subsidiary</span></span></Link>
-            ))}
+          <div className="grid gap-1 border-(--deep) max-lg:border-l-2 max-lg:pl-6 lg:pl-1">
+            {companies.map((c) => {
+              const work = c.works?.map((w) => ({ name: w.name, about: w.state, href: w.href })) ?? facts.products.map((p) => ({ name: p.name, about: p.category, href: `${site.address}/products/${p.slug}` }));
+              return (
+                <div key={c.slug} className="grid max-lg:mt-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)]">
+                  <Link href={`/companies/${c.slug}`} className="group flex items-center gap-5 bg-(--mist) p-7 lg:p-9"><CompanyLogo company={c} className="size-14" /><span><span className="block text-xl font-semibold underline-offset-4 group-hover:underline">{c.name}</span><span className="text-(--soft)">Subsidiary</span></span></Link>
+                  <ul className="grid content-center lg:border-y lg:border-r lg:border-(--rule)">{work.map((w) => <li key={w.name} className="border-t border-(--rule) first:border-t-0"><Link href={w.href} className="flex items-baseline justify-between gap-6 px-1 py-4 hover:underline lg:px-7"><span className="font-semibold">{w.name}</span><span className="text-right text-(--soft)">{w.about}</span></Link></li>)}</ul>
+                </div>
+              );
+            })}
           </div>
-          <ul className="grid border-(--deep) max-lg:border-l-2 max-lg:pl-6 lg:border-t lg:border-r lg:border-b lg:border-(--rule)">
-            {facts.products.map((p) => <li key={p.slug} className="border-t border-(--rule) max-lg:first:mt-4 lg:first:border-t-0"><Link href={`${site.address}/products/${p.slug}`} className="flex items-baseline justify-between gap-6 px-1 py-4 hover:underline lg:px-7"><span className="font-semibold">{p.name}</span><span className="text-right text-(--soft)">{p.category}</span></Link></li>)}
-          </ul>
         </div>
-        <p className="mt-8 max-w-[64ch] text-lg text-(--soft)">There is room for more than there is today. A new company gets a place of its own beside ARCYN Interactive once it exists, and not before.</p>
+        <p className="mt-8 max-w-[64ch] text-lg text-(--soft)">There is room for more than there is today. A new company gets a place of its own beside the others once it exists, and not before.</p>
       </section>
 
       {dates.length > 0 && (
@@ -58,7 +61,7 @@ export default async function About() {
               <li key={m.title} className="relative pb-10 pl-8 last:pb-0">
                 <Emblem className="absolute top-1 -left-[0.7rem] size-5 rounded-full bg-(--paper) text-(--sign)" />
                 <time dateTime={m.date} className="text-(--soft)">{formatDate(m.date)}</time>
-                <h3 className="mt-0.5 text-2xl leading-tight font-semibold tracking-[-0.02em]"><Link href={`${site.address}${m.href}`} className="underline-offset-4 hover:underline">{m.title}</Link></h3>
+                <h3 className="mt-0.5 text-2xl leading-tight font-semibold tracking-[-0.02em]"><Link href={m.href.startsWith("http") ? m.href : `${site.address}${m.href}`} className="underline-offset-4 hover:underline">{m.title}</Link></h3>
                 <p className="mt-2 max-w-[60ch] text-(--soft)">{m.text}</p>
               </li>
             ))}

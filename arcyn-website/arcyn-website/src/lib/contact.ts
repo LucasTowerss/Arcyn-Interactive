@@ -3,6 +3,9 @@ export const INQUIRY_TYPES = ["General inquiry", "Technical support", "Business 
 /** What people write to LuTore Corp. about. */
 export const GROUP_TYPES = ["Business inquiry", "Partnership", "Press", "General inquiry"] as const;
 
+/** And to BlackStone Mechanics. */
+export const ENGINE_TYPES = ["InnerRock Engine", "Partnership", "Press", "General inquiry"] as const;
+
 export interface ContactMessage {
   name: string;
   email: string;

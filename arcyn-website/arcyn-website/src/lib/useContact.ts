@@ -6,8 +6,9 @@ import { cleanMessage, validateMessage, type ContactErrors, type ContactMessage 
 
 const EMPTY: ContactMessage = { name: "", email: "", subject: "", type: "", message: "" };
 
-/** Everything a contact form does, without how it looks. `mail`: the site can also send emails. */
-export function useContact(app: "website" | "lutore", types: readonly string[], mail = false) {
+/** Everything a contact form does, without how it looks. `mail`: the site can also send emails.
+ * `company`: which company of the group it is for, when it isn't the group itself. */
+export function useContact(app: "website" | "lutore", types: readonly string[], mail = false, company?: string) {
   const [values, setValues] = useState(EMPTY);
   const [errors, setErrors] = useState<ContactErrors>({});
   const [state, setState] = useState<"idle" | "sending" | "sent">("idle");
@@ -51,7 +52,7 @@ export function useContact(app: "website" | "lutore", types: readonly string[], 
       // People don't see that field and need more than two seconds. Programs that fill in forms
       // are told all is well, so they don't try again differently.
       if (!trap.current?.value && seconds >= 2) {
-        await sendMessage(app, message);
+        await sendMessage(app, message, company);
         // The message is safe already. The email only says that it is there.
         if (mail) await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...message, seconds }) }).catch(() => {});
       }

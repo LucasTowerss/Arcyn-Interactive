@@ -119,9 +119,9 @@ export async function fromLink(): Promise<{ session?: Session; type?: string; fa
 /** Where a message of a contact form goes: to the same table as the problem reports of the
  * applications. Visitors can add to it, and only the owner of the project can read it. The
  * database counts how many arrive from one place in a day. */
-export async function sendMessage(app: "website" | "lutore", m: { name: string; email: string; type: string; subject: string; message: string }) {
+export async function sendMessage(app: "website" | "lutore", m: { name: string; email: string; type: string; subject: string; message: string }, company?: string) {
   try {
-    await call("/rest/v1/rpc/report_problem", { body: { p: { app, version: "form", message: m.message, contact: m.email, details: { Type: m.type, Subject: m.subject, Name: m.name } } } });
+    await call("/rest/v1/rpc/report_problem", { body: { p: { app, version: "form", message: m.message, contact: m.email, details: { ...(company && { Company: company }), Type: m.type, Subject: m.subject, Name: m.name } } } });
   } catch (e) {
     if (e instanceof AccountError && e.code === "54000") throw new AccountError(e.code, "Several messages came from your connection today already. Try again tomorrow.");
     throw e instanceof AccountError && e.code === "offline" ? new AccountError(e.code, "Your message could not be sent. Check your connection and try again.") : new AccountError("failed", "Your message could not be sent. Nothing you wrote is lost: try again in a moment.");

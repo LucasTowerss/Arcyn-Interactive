@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Fault } from "@/components/blackstone/Marks";
 import { Mark } from "@/components/brand/Mark";
 import { Emblem } from "./Emblem";
 import type { Company } from "@/content/companies";
@@ -6,7 +7,7 @@ import type { Company } from "@/content/companies";
 export function CompanyLogo({ company, className }: { company: Company; className?: string }) {
   return (
     <span className={`grid shrink-0 place-items-center bg-(--deep) text-white ${className ?? ""}`}>
-      {company.logo === "arcyn" ? <Mark className="size-[56%]" /> : <Emblem className="size-1/2" />}
+      {company.logo === "arcyn" ? <Mark className="size-[56%]" /> : company.logo === "blackstone" ? <Fault className="size-[54%]" /> : <Emblem className="size-1/2" />}
     </span>
   );
 }

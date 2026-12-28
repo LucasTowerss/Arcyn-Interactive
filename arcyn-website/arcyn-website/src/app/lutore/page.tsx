@@ -4,11 +4,13 @@ import { ProductIcon } from "@/components/brand/ProductIcon";
 import { Torus } from "@/components/lutore/Emblem";
 import { NewsRows } from "@/components/lutore/News";
 import { Go, groupMetadata, Reach, Text, TITLE } from "@/components/lutore/Page";
+import { Fault } from "@/components/blackstone/Marks";
 import { site } from "@/config/site";
+import { engine } from "@/content/blackstone";
 import { STATUS } from "@/content/types";
 import { groupFacts, groupNews } from "@/lib/group";
 
-export const metadata = groupMetadata("LuTore Corp.", "LuTore Corp. is the parent company of ARCYN Interactive. It develops and owns companies in software and gaming technology.", "/");
+export const metadata = groupMetadata("LuTore Corp.", "LuTore Corp. is the parent company of ARCYN Interactive and BlackStone Mechanics. It develops and owns companies in software and gaming technology.", "/");
 
 const ROLE: [string, string][] = [
   ["It owns", "LuTore Corp. holds its companies for the long run. They are built to stay, not to be passed on."],
@@ -37,7 +39,7 @@ export default async function Home() {
         <Torus className="absolute top-1/2 left-[62%] h-[150%] -translate-x-[18%] -translate-y-1/2 text-[#7fc4bd] max-lg:left-[46%] max-lg:h-[118%] max-lg:opacity-55 max-sm:-top-10 max-sm:left-[34%] max-sm:h-[62%] max-sm:translate-y-0" />
         <div className="shell relative flex min-h-[calc(100svh-4.5rem)] flex-col justify-end pt-40 pb-16 md:pb-24">
           <h1 className="max-w-[13ch] text-[clamp(2.9rem,8.2vw,8rem)] leading-[0.96] font-semibold tracking-[-0.045em]">We build companies that build technology.</h1>
-          <p className="mt-8 max-w-[46ch] text-xl leading-normal text-(--mist) md:text-2xl md:leading-normal">LuTore Corp. is the parent company of ARCYN Interactive. We develop and own companies in software and gaming, and plan them for the long term.</p>
+          <p className="mt-8 max-w-[46ch] text-xl leading-normal text-(--mist) md:text-2xl md:leading-normal">LuTore Corp. is the parent company of ARCYN Interactive and BlackStone Mechanics. We develop and own companies in software and gaming, and plan them for the long term.</p>
           <div className="mt-10 flex flex-wrap gap-3">
             <Go href="/companies" tone="light">See our companies</Go>
             <Go href="/about" tone="line">About LuTore Corp.</Go>
@@ -62,7 +64,7 @@ export default async function Home() {
           <dl className="mt-12 grid gap-x-10 gap-y-12 sm:grid-cols-2 xl:grid-cols-4">
             {counted.map(([n, text]) => <div key={text} className="flex flex-col-reverse justify-end"><dt className="mt-3 max-w-[22ch] text-lg text-(--soft)">{text}</dt><dd className="tnum text-[clamp(4.5rem,9vw,8.5rem)] leading-[0.85] font-semibold tracking-[-0.055em] text-(--sign)">{n}</dd></div>)}
           </dl>
-          <p className="mt-12 max-w-[60ch] text-(--soft)">Counted from the public release history of our companies each time this site is published. LuTore Corp. is at its beginning, and these numbers say so.</p>
+          <p className="mt-12 max-w-[60ch] text-(--soft)">Counted from the public release history of our companies each time this site is published. The engine of BlackStone Mechanics isn’t counted, because it isn’t released. LuTore Corp. is at its beginning, and these numbers say so.</p>
         </div>
       </section>
 
@@ -70,7 +72,7 @@ export default async function Home() {
         <div className="shell pt-20 md:pt-28">
           <div className="grid items-end gap-x-16 gap-y-6 lg:grid-cols-[1.35fr_1fr]">
             <h2 id="companies" className="text-[clamp(2.6rem,6.6vw,6.25rem)] leading-[0.98] font-semibold tracking-[-0.045em]">ARCYN Interactive</h2>
-            <div><p className="max-w-[46ch] text-xl text-(--mist)">The software company of the group. It makes applications for people who play on a PC: separate programs, one account, one design language.</p><p className="mt-5"><Link href="/companies/arcyn-interactive" className="font-medium underline decoration-1 underline-offset-4 hover:decoration-2">Read the company profile</Link></p></div>
+            <div><p className="max-w-[46ch] text-xl text-(--mist)">It makes applications for people who play on a PC: separate programs, one account, one design language.</p><p className="mt-5"><Link href="/companies/arcyn-interactive" className="font-medium underline decoration-1 underline-offset-4 hover:decoration-2">Read the company profile</Link></p></div>
           </div>
           <Image src="/images/launcher-3/home.webp" alt="ARCYN Launcher: game covers standing along a curved horizon" width={1600} height={1000} sizes="(min-width: 1500px) 1400px, 94vw" className="mt-14 h-auto w-full border border-white/15" />
         </div>
@@ -88,7 +90,25 @@ export default async function Home() {
         </ul>
       </section>
 
-      <section aria-labelledby="ways" className="shell py-24 md:py-36">
+      <section aria-labelledby="blackstone">
+        <div className="shell pt-20 md:pt-28">
+          <div className="grid items-end gap-x-16 gap-y-6 lg:grid-cols-[1.35fr_1fr]">
+            <h2 id="blackstone" className="text-[clamp(2.6rem,6.6vw,6.25rem)] leading-[0.98] font-semibold tracking-[-0.045em]">BlackStone Mechanics</h2>
+            <div><p className="max-w-[46ch] text-xl text-(--soft)">It develops game engines, the software underneath a game. The newest company of the group, and the one for people who build games.</p><p className="mt-5"><Text href="/companies/blackstone-mechanics">Read the company profile</Text></p></div>
+          </div>
+          <Image src="/images/blackstone/stone.webp" alt="Black basalt columns rising out of the mist, the scene on the website of BlackStone Mechanics" width={2000} height={1125} sizes="(min-width: 1500px) 1400px, 94vw" className="mt-14 h-auto w-full" />
+        </div>
+        <div className="shell pb-20 md:pb-28">
+          <Link href={`${site.blackstone.href}/innerrock`} className="group grid items-center gap-x-8 gap-y-2 border-b border-(--rule) py-7 sm:grid-cols-[4rem_minmax(0,17rem)_1fr_8.5rem]">
+            <span className="grid size-14 place-items-center bg-[#121414] text-white"><Fault className="size-8" /></span>
+            <span className="text-xl font-semibold underline-offset-4 group-hover:underline">{engine.name} {engine.version}</span>
+            <span className="max-w-[58ch] text-(--soft)">{engine.summary}</span>
+            <span className="font-medium sm:text-right">{engine.state}</span>
+          </Link>
+        </div>
+      </section>
+
+      <section aria-labelledby="ways" className="border-t border-(--rule)"><div className="shell py-24 md:py-36">
         <div className="flex flex-wrap items-end justify-between gap-x-16 gap-y-6">
           <h2 id="ways" className={`${TITLE} max-w-[16ch]`}>What every company of ours has to keep</h2>
           <p className="flex flex-wrap gap-x-8 gap-y-2"><Text href="/principles">Our principles</Text><Text href="/technology">The technology behind them</Text></p>
@@ -96,7 +116,7 @@ export default async function Home() {
         <ul className="mt-14 grid gap-x-16 md:grid-cols-2">
           {WAYS.map(([name, text]) => <li key={name} className="border-t-2 border-(--deep) pt-5 pb-12"><h3 className="text-2xl leading-tight font-semibold tracking-[-0.02em]">{name}</h3><p className="mt-3 max-w-[50ch] text-lg text-(--soft)">{text}</p></li>)}
         </ul>
-      </section>
+      </div></section>
 
       <section aria-labelledby="news" className="bg-(--mist)">
         <div className="shell py-20 md:py-28">

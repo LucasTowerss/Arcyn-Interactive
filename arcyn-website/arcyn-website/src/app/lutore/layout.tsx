@@ -25,7 +25,7 @@ export default function Layout({ children }: { children: ReactNode }) {
       <main id="content" tabIndex={-1} className="flex-1 outline-none">{children}</main>
       <footer className="bg-(--deep) text-(--mist)">
         <div className="shell flex flex-wrap items-start justify-between gap-x-16 gap-y-10 py-14">
-          <div><Logo className="text-white" /><p className="mt-4 max-w-[30ch]">Parent company of ARCYN Interactive. Software and gaming technology.</p></div>
+          <div><Logo className="text-white" /><p className="mt-4 max-w-[30ch]">Parent company of ARCYN Interactive and BlackStone Mechanics. Software and gaming technology.</p></div>
           <nav aria-label="Footer" className="flex flex-wrap gap-x-16 gap-y-8">
             <div><h2 className="font-semibold text-white">LuTore Corp.</h2><ul className="mt-2">{HERE.map(([n, h]) => <li key={h}><Link href={h} className="inline-block py-1.5 hover:text-white hover:underline">{n}</Link></li>)}</ul></div>
             <div><h2 className="font-semibold text-white">Reach us</h2><ul className="mt-2">{MORE.map(([n, h]) => <li key={h}><Link href={h} className="inline-block py-1.5 hover:text-white hover:underline">{n}</Link></li>)}</ul></div>

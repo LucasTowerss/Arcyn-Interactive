@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Touch } from "@/components/blackstone/Demos";
 import { Hero } from "@/components/blackstone/Hero";
@@ -8,7 +9,7 @@ import { site } from "@/config/site";
 import { blackstoneNews, engine } from "@/content/blackstone";
 import { formatDate } from "@/lib/format";
 
-export const metadata = pageOf("BlackStone Mechanics", "BlackStone Mechanics develops game engines. Its first one, InnerRock Engine 0.1.0, is in development. A subsidiary of LuTore Corp.", "/");
+export const metadata = pageOf("BlackStone Mechanics", "BlackStone Mechanics develops game engines. Its first one, InnerRock Engine 0.1.0, is out in Early Access for Windows. A subsidiary of LuTore Corp.", "/");
 
 const WAYS: [string, string][] = [
   ["Built from below", "What carries the rest comes first. A beautiful light on a weak foundation has to be built twice."],
@@ -22,7 +23,7 @@ export default function Home() {
     <>
       <Hero>
         <h1 className="max-w-[12ch] text-[clamp(2.6rem,6.1vw,6.6rem)] leading-[0.94] font-[850] tracking-[-0.06em]">We build what games stand on.</h1>
-        <p className={`mt-7 max-w-[31ch] md:max-w-[36ch] ${LEAD}`}>BlackStone Mechanics develops game engines. Our first one is called InnerRock, and it is in development.</p>
+        <p className={`mt-7 max-w-[31ch] md:max-w-[36ch] ${LEAD}`}>BlackStone Mechanics develops game engines. Our first one is called InnerRock, and you can try it now.</p>
         <div className="mt-9 mb-14 flex flex-wrap gap-3"><Cut href="/innerrock">InnerRock Engine {engine.version}</Cut><Cut href="/mechanics" tone="green">See how engines work</Cut></div>
       </Hero>
 
@@ -42,14 +43,15 @@ export default function Home() {
           <Core className="size-40 text-white md:size-72" />
           <div>
             <h2 className="text-[clamp(2.6rem,7vw,6.75rem)] leading-[0.92] font-[850] tracking-[-0.06em]">InnerRock Engine</h2>
-            <p className={`mt-6 max-w-[48ch] text-(--slate) ${LEAD}`}>Our first engine, and the one everything here is about. Version {engine.version} is in development. There is nothing to download yet, and we don’t name a date before we can keep it.</p>
-            <dl className="mt-9 flex flex-wrap gap-x-14 gap-y-5">{([["Version", engine.version], ["State", engine.state], ["Download", engine.download ? "Available" : "Not yet"]] as const).map(([k, v]) => <div key={k}><dt className="text-(--slate)">{k}</dt><dd className="slab text-2xl font-bold tracking-[-0.035em]">{v}</dd></div>)}</dl>
-            <div className="mt-10"><Cut href="/innerrock" tone="green">Everything about InnerRock</Cut></div>
+            <p className={`mt-6 max-w-[48ch] text-(--slate) ${LEAD}`}>Our first engine, and the one everything here is about. Water, landscapes, materials and light, with an editor made to be understood and scripts in C++. Version {engine.version} is an early one, and free to download.</p>
+            <dl className="mt-9 flex flex-wrap gap-x-14 gap-y-5">{([["Version", engine.version], ["State", engine.state], ["Download", "For Windows"]] as const).map(([k, v]) => <div key={k}><dt className="text-(--slate)">{k}</dt><dd className="slab text-2xl font-bold tracking-[-0.035em]">{v}</dd></div>)}</dl>
+            <div className="mt-10"><Cut href="/innerrock" tone="green">See it and download it</Cut></div>
           </div>
         </div>
+        <figure className="shell pb-16 md:pb-24"><Image src="/images/blackstone/innerrock-valley.webp" alt="A forest between rocky mountains under a cloudy sky" width={1280} height={720} sizes="94vw" className="h-auto w-full" /><figcaption className="mt-3 text-(--slate)">A picture from InnerRock, calculated by the engine.</figcaption></figure>
         <div className="shell border-t border-(--seam) pt-16 pb-20 md:pt-24 md:pb-28">
           <h2 className={`${H2} max-w-[18ch]`}>A cut through an engine</h2>
-          <p className="mt-5 mb-10 max-w-[56ch] text-lg text-(--slate)">Six layers, from what people touch down to what carries it all. Choose one. This is how engines are built in general, and how InnerRock is planned.</p>
+          <p className="mt-5 mb-10 max-w-[56ch] text-lg text-(--slate)">Six layers, from what people touch down to what carries it all. Choose one. This is how engines are built in general, and InnerRock has all six.</p>
           <Strata />
         </div>
       </Dark>
@@ -74,7 +76,7 @@ export default function Home() {
 
       <section className="bg-(--green)">
         <div className="shell flex flex-wrap items-end justify-between gap-x-16 gap-y-10 py-20 md:py-28">
-          <div><h2 className={`${H2} max-w-[17ch]`}>Making a game, or thinking about one?</h2><p className={`mt-5 max-w-[46ch] ${LEAD}`}>Tell us what your engine keeps you from doing. It is the most useful thing we can read right now.</p></div>
+          <div><h2 className={`${H2} max-w-[17ch]`}>Making a game, or thinking about one?</h2><p className={`mt-5 max-w-[46ch] ${LEAD}`}>Try InnerRock, or tell us what your engine keeps you from doing. It is the most useful thing we can read right now.</p></div>
           <Cut href="/contact">Write to us</Cut>
         </div>
       </section>

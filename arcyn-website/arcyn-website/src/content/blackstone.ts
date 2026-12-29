@@ -5,13 +5,13 @@ export const engine = {
   name: "InnerRock Engine",
   short: "InnerRock",
   version: "0.1.0",
-  state: "In development",
-  /** Set it once somebody can download it. Until then every page says that there is nothing to download. */
-  download: null as string | null,
-  summary: "A game engine in development: the software underneath a game that draws it, moves it, plays its sound and reads what the player does.",
+  state: "Early Access",
+  /** The installer in public/files. */
+  download: "/files/InnerRock-Engine-0.1.0-setup.exe",
+  summary: "A game engine for Windows: the software underneath a game that draws it, moves it, plays its sound and reads what the player does.",
 };
 
-/** What an engine is made of, from the surface down. Said about engines in general, and planned for InnerRock. */
+/** What an engine is made of, from the surface down. Said about engines in general. */
 export const layers: { id: string; name: string; short: string; job: string; parts: string[]; hard: string }[] = [
   { id: "editor", name: "Editor", short: "Where a game is put together", job: "The part people see. It opens a project, shows its worlds, and lets someone place a lamp, change its color and see the result without waiting.", parts: ["Project and files", "World view", "Properties", "Undo"], hard: "Everything has to be undoable, including what the engine did by itself." },
   { id: "script", name: "Scripting", short: "The rules of one game", job: "An engine doesn’t know what a coin is worth or when a door opens. Scripting is where a game tells it, in code or in blocks, while the game is running.", parts: ["Game rules", "Events", "Reloading while running", "Errors that name the line"], hard: "A mistake in a game’s rules must stop the rule, not the engine." },
@@ -22,6 +22,16 @@ export const layers: { id: string; name: string; short: string; job: string; par
 ];
 
 export const blackstoneNews: Article[] = [
+  {
+    slug: "innerrock-engine-0-1-0-early-access",
+    title: "InnerRock Engine 0.1.0 is out in Early Access",
+    date: "2026-12-28",
+    category: "Release",
+    summary: "The first version anyone can download: water, landscapes, materials, C++ scripts and an editor that joins them, for Windows.",
+    image: "/images/blackstone/innerrock-storm.webp",
+    imageAlt: "A wooden crate floating in rough sea in front of a rocky island, a picture from InnerRock Engine",
+    body: "",
+  },
   {
     slug: "innerrock-engine-0-1-0-in-development",
     title: "InnerRock Engine 0.1.0 is in development",
@@ -34,6 +44,12 @@ export const blackstoneNews: Article[] = [
   },
 ];
 export const newsText: Record<string, string[]> = {
+  "innerrock-engine-0-1-0-early-access": [
+    "InnerRock Engine 0.1.0 can be downloaded from today. It runs on Windows 10 and 11, installs without an administrator, and brings the C++ compiler for your scripts along.",
+    "You get water that can be simply animated or physically simulated, landscapes made with one click and shaped with brushes, 49 materials, volumetric clouds, an editor for the screens of your game, and a button that turns a project into a finished Windows program. Wood is our favorite detail: its grain lines up between objects that touch.",
+    "It is an early version. Its speed on real graphics cards hasn’t been measured, there is no manual, and the installer isn’t signed yet. The complete list of known limits stands next to the download. Please keep copies of your projects.",
+    "The picture above comes from InnerRock. Tell us what works on your PC and what doesn’t: that decides what comes next.",
+  ],
   "innerrock-engine-0-1-0-in-development": [
     "BlackStone Mechanics develops game engines. It is a subsidiary of LuTore Corp., next to ARCYN Interactive, and has a website of its own from today.",
     "Its first engine is called InnerRock. Version 0.1.0 is in development. There is nothing to download yet, and there is no date.",

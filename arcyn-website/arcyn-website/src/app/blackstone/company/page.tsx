@@ -23,7 +23,7 @@ export default function Company() {
       </section>
       <section className="shell grid gap-x-16 gap-y-10 py-20 md:py-28 lg:grid-cols-[1fr_1.6fr]">
         <h2 className={H2}>In short</h2>
-        <Facts rows={[["Name", "BlackStone Mechanics"], ["Field", "Game engine development"], ["Belongs to", <A key="l" href={site.parent.href}>LuTore Corp.</A>], ["Works on", <><A key="i" href="/innerrock">{engine.name} {engine.version}</A>, {engine.state.toLowerCase()}</>], ["Released products", "None yet"], ["Contact", <A key="c" href="/contact">The form on this website</A>]]} />
+        <Facts rows={[["Name", "BlackStone Mechanics"], ["Field", "Game engine development"], ["Belongs to", <A key="l" href={site.parent.href}>LuTore Corp.</A>], ["Works on", <><A key="i" href="/innerrock">{engine.name} {engine.version}</A>, {engine.state.toLowerCase()}</>], ["Released products", `${engine.name}, first version since December 28, 2026`], ["Contact", <A key="c" href="/contact">The form on this website</A>]]} />
       </section>
       <Dark seed={6}>
         <div className="shell pt-14 pb-20 md:pt-24 md:pb-28">

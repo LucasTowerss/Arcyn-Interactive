@@ -44,7 +44,7 @@ const config: NextConfig = {
         stone("/sitemap.xml", "/blackstone/sitemap.xml"),
         stone("/robots.txt", "/blackstone/robots.txt"),
         stone("/favicon.ico", "/images/blackstone/favicon.ico"),
-        stone(`/:path((?!_next/|images/|og/|blackstone|(?:${STONE.join("|")})$|sitemap\\.xml|robots\\.txt).+)`, "/blackstone/missing"),
+        stone(`/:path((?!_next/|images/|og/|files/InnerRock-|blackstone|(?:${STONE.join("|")})$|sitemap\\.xml|robots\\.txt).+)`, "/blackstone/missing"),
         own("/", "/lutore"),
         own(`/:page(${GROUP.join("|")})`, "/lutore/:page"),
         own("/companies/:slug", "/lutore/companies/:slug"),

@@ -25,6 +25,10 @@ export function Cut({ href, tone = "stone", children }: { href: string; tone?: "
   const look = { stone: "bg-(--stone) text-white hover:bg-[#2c3233]", green: "bg-(--green) text-[#121414] hover:bg-[#cdd85a]", plain: "bg-current/12 hover:bg-current/20" }[tone];
   return <Link href={href} className={`cut inline-flex min-h-14 items-center px-7 text-[1.0625rem] font-semibold transition-colors ${look}`}><span className={tone === "plain" ? "" : ""}>{children}</span></Link>;
 }
+/** The same, for a file. */
+export function Get({ href, tone = "green", children }: { href: string; tone?: "stone" | "green"; children: ReactNode }) {
+  return <a href={href} download className={`cut inline-flex min-h-14 items-center px-7 text-[1.0625rem] font-semibold transition-colors ${tone === "green" ? "bg-(--green) text-[#121414] hover:bg-[#cdd85a]" : "bg-(--stone) text-white hover:bg-[#2c3233]"}`}>{children}</a>;
+}
 export const A = ({ href, children }: { href: string; children: ReactNode }) => <Link href={href} className="font-semibold text-(--moss) underline decoration-2 underline-offset-4 hover:decoration-4">{children}</Link>;
 
 /** Stone between two stretches of light. */

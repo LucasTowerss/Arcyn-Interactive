@@ -45,7 +45,9 @@ export async function milestones(): Promise<Milestone[]> {
     if (phone) out.push({ rank: 2, date: phone.date!, title: `${p.name} comes to Android`, text: "The first application of the group for phones, with the same account and conversations.", href: `/news/${article(p, phone.version, true)}` });
   }
   const first = blackstoneNews.at(-1);
-  if (first) out.push({ rank: 3, date: first.date, title: "BlackStone Mechanics joins the group", text: `The second company of the group develops game engines. Its first one, ${engine.name} ${engine.version}, is in development.`, href: `${site.blackstone.href}/news` });
+  if (first) out.push({ rank: 3, date: first.date, title: "BlackStone Mechanics joins the group", text: `The second company of the group develops game engines. Its first one is called InnerRock.`, href: `${site.blackstone.href}/news` });
+  const release = blackstoneNews.find((a) => a.category === "Release");
+  if (release) out.push({ rank: 4, date: release.date, title: `${engine.name} opens to the public`, text: `Version ${engine.version} is the first one anyone can download.`, href: `${site.blackstone.href}/innerrock` });
   return out.sort((a, b) => a.date.localeCompare(b.date) || a.rank - b.rank);
 }
 

@@ -21,7 +21,7 @@ const WAYS: [string, string][] = [
   ["People decide, software proposes", "A program shows what it wants to change, why, and what speaks against it. Nothing happens before someone agrees, and changed settings can be put back."],
   ["No invented numbers", "What can’t be measured stays empty. No product of the group promises a result it hasn’t measured on that very PC."],
   ["Private by construction", "Messages are locked on the sender’s device and opened on the receiver’s. We designed them so that we can’t read them ourselves."],
-  ["Updates that prove their origin", "Every application checks a signature before it installs a new version. A changed file is refused, wherever it came from."],
+  ["Updates that prove their origin", "Every ARCYN application checks a signature before it installs a new version. A changed file is refused, wherever it came from."],
 ];
 
 export default async function Home() {
@@ -64,7 +64,7 @@ export default async function Home() {
           <dl className="mt-12 grid gap-x-10 gap-y-12 sm:grid-cols-2 xl:grid-cols-4">
             {counted.map(([n, text]) => <div key={text} className="flex flex-col-reverse justify-end"><dt className="mt-3 max-w-[22ch] text-lg text-(--soft)">{text}</dt><dd className="tnum text-[clamp(4.5rem,9vw,8.5rem)] leading-[0.85] font-semibold tracking-[-0.055em] text-(--sign)">{n}</dd></div>)}
           </dl>
-          <p className="mt-12 max-w-[60ch] text-(--soft)">Counted from the public release history of our companies each time this site is published. The engine of BlackStone Mechanics isn’t counted, because it isn’t released. LuTore Corp. is at its beginning, and these numbers say so.</p>
+          <p className="mt-12 max-w-[60ch] text-(--soft)">Counted from the public release history of our companies each time this site is published. These are the applications of ARCYN Interactive. The engine of BlackStone Mechanics is a tool for developers and isn’t counted here. LuTore Corp. is at its beginning, and these numbers say so.</p>
         </div>
       </section>
 

@@ -48,7 +48,7 @@ export default function Mechanics() {
         <p>The map shows a world from above, with the player in the middle. Green is what the engine draws.</p>
       </Mechanism>
       <section className="bg-(--chalk)"><div className="shell grid gap-x-16 gap-y-10 py-20 md:py-28 lg:grid-cols-[1fr_1.6fr]"><h2 className={H2}>Words of the trade</h2><Facts rows={WORDS} /></div></section>
-      <section className="bg-(--green)"><div className="shell flex flex-wrap items-end justify-between gap-x-16 gap-y-8 py-16 md:py-24"><div><h2 className={`${H2} max-w-[20ch]`}>All of this, in one engine</h2><p className={`mt-4 max-w-[46ch] ${LEAD}`}>That is what we work on. It is called InnerRock, and you can try it.</p></div><Cut href="/innerrock">InnerRock Engine 0.3.0</Cut></div></section>
+      <section className="bg-(--green)"><div className="shell flex flex-wrap items-end justify-between gap-x-16 gap-y-8 py-16 md:py-24"><div><h2 className={`${H2} max-w-[20ch]`}>All of this, in one engine</h2><p className={`mt-4 max-w-[46ch] ${LEAD}`}>That is what we work on. It is called InnerRock, and you can try it.</p></div><Cut href="/innerrock">InnerRock Engine 0.4.0</Cut></div></section>
       <p className="shell py-10 text-lg text-(--slate)">Did we explain something wrong, or too briefly? <A href="/contact">Tell us</A>, and we will correct it.</p>
     </>
   );

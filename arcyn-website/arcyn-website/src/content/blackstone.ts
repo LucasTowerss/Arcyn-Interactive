@@ -4,10 +4,10 @@ import type { Article } from "./types";
 export const engine = {
   name: "InnerRock Engine",
   short: "InnerRock",
-  version: "0.3.0",
+  version: "0.4.0",
   state: "Early Access",
   /** The installer in public/files. */
-  download: "/files/InnerRock-Engine-0.3.0-setup.exe",
+  download: "/files/InnerRock-Engine-0.4.0-setup.exe",
   summary: "A game engine for Windows: the software underneath a game that draws it, moves it, plays its sound and reads what the player does.",
 };
 
@@ -22,6 +22,16 @@ export const layers: { id: string; name: string; short: string; job: string; par
 ];
 
 export const blackstoneNews: Article[] = [
+  {
+    slug: "innerrock-engine-0-4-0",
+    title: "InnerRock Engine 0.4.0: water that looks like water",
+    date: "2026-12-29",
+    category: "Release",
+    summary: "Wind ripples as steep as at sea, sun glitter, breaking white water, real foam patterns and light that dances on the sea floor.",
+    image: "/images/blackstone/innerrock-surf.webp",
+    imageAlt: "Breaking waves with white foam running up a sandy beach, wooden crates floating behind them, a picture from InnerRock Engine",
+    body: "",
+  },
   {
     slug: "innerrock-engine-0-3-0",
     title: "InnerRock Engine 0.3.0: a real shore, deeper ground, greener grass and new clouds",
@@ -64,6 +74,13 @@ export const blackstoneNews: Article[] = [
   },
 ];
 export const newsText: Record<string, string[]> = {
+  "innerrock-engine-0-4-0": [
+    "Version 0.4.0 has one subject: water. Install it over the old one; your projects stay where they are.",
+    "The old water looked like plastic because its small ripples were too flat. They are now as steep as oceanographers measured them, and gusts of wind pass over the surface as darker patches. The sun is mirrored by thousands of small facets, so it glitters into the distance.",
+    "Waves at the shore are uneven, tumble as white water and let the light through at the crest. Foam forms nets with holes of very different size and thins out to threads before it disappears. On the sea floor, the waves above focus the light into moving bright lines.",
+    "Lakes, rivers and seas have more natural colors. Water in your projects that still has our old default colors gets them too. Colors you chose yourself stay.",
+    "The new water costs a little more work: 5 to 11 percent in our comparison of the three lower quality levels, with the sea filling the picture. We still haven’t measured the speed on real graphics cards. If it is slow, choose a lower quality with the gauge at the top right.",
+  ],
   "innerrock-engine-0-3-0": [
     "Version 0.3.0 is about how the world looks. Install it over the old one; your projects stay where they are.",
     "The place where water meets land is new. Waves rise as they come closer, break, run up the sand and draw back. They leave lines of foam and a dark, wet strip that mirrors the sky. Things that float, and people who swim, feel these waves too. New islands get gentle beaches instead of steep banks.",

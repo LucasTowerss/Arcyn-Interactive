@@ -51,10 +51,10 @@ export const companies: Company[] = [
     name: "BlackStone Mechanics",
     relation: "Subsidiary of LuTore Corp.",
     field: "Game engine development",
-    summary: "Develops game engines: the software underneath a game. Its first one, InnerRock Engine 0.1.0, is out in Early Access.",
+    summary: `Develops game engines: the software underneath a game. Its first one, InnerRock Engine ${engine.version}, is out in Early Access.`,
     about: [
       "BlackStone Mechanics is the game engine developer of LuTore Corp. It works on the part of a game nobody sees: what draws it, moves it, plays its sound and reads what the player does.",
-      `Its first engine is called InnerRock. Version ${engine.version} is out in Early Access for Windows. It is the first one anyone can download, and says openly what it can’t do yet.`,
+      `Its first engine is called InnerRock. Version ${engine.version} is out in Early Access for Windows. It says openly what it can’t do yet.`,
       "Where ARCYN Interactive makes software for people who play, BlackStone Mechanics makes it for people who build games. The two are separate companies with separate plans.",
     ],
     focus: [

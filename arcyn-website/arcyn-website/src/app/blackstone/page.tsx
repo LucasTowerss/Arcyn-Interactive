@@ -9,7 +9,7 @@ import { site } from "@/config/site";
 import { blackstoneNews, engine } from "@/content/blackstone";
 import { formatDate } from "@/lib/format";
 
-export const metadata = pageOf("BlackStone Mechanics", "BlackStone Mechanics develops game engines. Its first one, InnerRock Engine 0.1.0, is out in Early Access for Windows. A subsidiary of LuTore Corp.", "/");
+export const metadata = pageOf("BlackStone Mechanics", "BlackStone Mechanics develops game engines. Its first one, InnerRock Engine 0.2.0, is out in Early Access for Windows. A subsidiary of LuTore Corp.", "/");
 
 const WAYS: [string, string][] = [
   ["Built from below", "What carries the rest comes first. A beautiful light on a weak foundation has to be built twice."],
@@ -48,7 +48,7 @@ export default function Home() {
             <div className="mt-10"><Cut href="/innerrock" tone="green">See it and download it</Cut></div>
           </div>
         </div>
-        <figure className="shell pb-16 md:pb-24"><Image src="/images/blackstone/innerrock-valley.webp" alt="A forest between rocky mountains under a cloudy sky" width={1280} height={720} sizes="94vw" className="h-auto w-full" /><figcaption className="mt-3 text-(--slate)">A picture from InnerRock, calculated by the engine.</figcaption></figure>
+        <figure className="shell pb-16 md:pb-24"><Image src="/images/blackstone/innerrock-river.webp" alt="A crash-test dummy standing at a river in front of a forest" width={1280} height={720} sizes="94vw" className="h-auto w-full" /><figcaption className="mt-3 text-(--slate)">A picture from InnerRock, calculated by the engine.</figcaption></figure>
         <div className="shell border-t border-(--seam) pt-16 pb-20 md:pt-24 md:pb-28">
           <h2 className={`${H2} max-w-[18ch]`}>A cut through an engine</h2>
           <p className="mt-5 mb-10 max-w-[56ch] text-lg text-(--slate)">Six layers, from what people touch down to what carries it all. Choose one. This is how engines are built in general, and InnerRock has all six.</p>

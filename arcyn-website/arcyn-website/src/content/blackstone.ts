@@ -4,10 +4,10 @@ import type { Article } from "./types";
 export const engine = {
   name: "InnerRock Engine",
   short: "InnerRock",
-  version: "0.1.0",
+  version: "0.2.0",
   state: "Early Access",
   /** The installer in public/files. */
-  download: "/files/InnerRock-Engine-0.1.0-setup.exe",
+  download: "/files/InnerRock-Engine-0.2.0-setup.exe",
   summary: "A game engine for Windows: the software underneath a game that draws it, moves it, plays its sound and reads what the player does.",
 };
 
@@ -22,6 +22,16 @@ export const layers: { id: string; name: string; short: string; job: string; par
 ];
 
 export const blackstoneNews: Article[] = [
+  {
+    slug: "innerrock-engine-0-2-0",
+    title: "InnerRock Engine 0.2.0: a character, a real game camera and new water physics",
+    date: "2026-12-29",
+    category: "Release",
+    summary: "A jointed dummy that walks, runs, jumps and swims, a camera with wheel zoom, water that pushes back, scanned surfaces, and a much faster start.",
+    image: "/images/blackstone/innerrock-river.webp",
+    imageAlt: "A crash-test dummy standing at a river in front of a forest, a picture from InnerRock Engine",
+    body: "",
+  },
   {
     slug: "innerrock-engine-0-1-0-early-access",
     title: "InnerRock Engine 0.1.0 is out in Early Access",
@@ -44,6 +54,14 @@ export const blackstoneNews: Article[] = [
   },
 ];
 export const newsText: Record<string, string[]> = {
+  "innerrock-engine-0-2-0": [
+    "Version 0.2.0 answers the first complaints about 0.1.0. Install it over the old one; your projects stay where they are.",
+    "Players now have a body: a crash-test dummy with joints. Its steps are worked out from its real speed, so its feet stay where they stand, also on slopes. The mouse wheel moves the camera from far away all the way into its eyes, and you look around while you hold the right mouse button. Which button, how far and how fast is up to the developer, in the editor or from a script.",
+    "Water physics is new. The water presses on every wet part of a body, so wood tilts and rolls like wood, waves carry things along, a raft feels who stands on it, and splashes throw drops. Rivers visibly flow.",
+    "Bark, rock, ground and leaves are made from scans. Stones, twigs and fallen leaves lie on the ground as real objects, clouds drift and change, reeds and water weed grow where trees used to stand in the water.",
+    "The window opens sooner, because the engine prepares itself in the background. While a game runs, its light calculation no longer holds it up. If something in a game goes wrong, the game stops and the editor stays open with your project. We couldn’t reproduce the crash on Play that was reported to us, so please write to us if you still see it.",
+    "The speed on real graphics cards still isn’t measured. The list of known limits stands next to the download.",
+  ],
   "innerrock-engine-0-1-0-early-access": [
     "InnerRock Engine 0.1.0 can be downloaded from today. It runs on Windows 10 and 11, installs without an administrator, and brings the C++ compiler for your scripts along.",
     "You get water that can be simply animated or physically simulated, landscapes made with one click and shaped with brushes, 49 materials, volumetric clouds, an editor for the screens of your game, and a button that turns a project into a finished Windows program. Wood is our favorite detail: its grain lines up between objects that touch.",

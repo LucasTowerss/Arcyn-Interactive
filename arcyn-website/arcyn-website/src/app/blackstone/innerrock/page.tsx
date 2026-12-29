@@ -6,13 +6,15 @@ import { engine } from "@/content/blackstone";
 import { formatSize } from "@/lib/format";
 import { installerFacts } from "@/lib/installers";
 
-export const metadata = pageOf("InnerRock Engine 0.1.0", "InnerRock is a game engine for Windows by BlackStone Mechanics. Download the Early Access version 0.1.0, see what it can do, and read what it can’t do yet.", "/innerrock");
+export const metadata = pageOf("InnerRock Engine 0.2.0", "InnerRock is a game engine for Windows by BlackStone Mechanics. Download the Early Access version 0.2.0, see what it can do, and read what it can’t do yet.", "/innerrock");
 
 const DOES: [string, string][] = [
-  ["Water you can choose", "From a simple animated surface to physically simulated waves, with foam, reflections and clear shallows. Things float in it, and sand gets darker where it is wet."],
-  ["Landscapes in one click", "Hills, mountains, an island, a canyon, dunes, a river valley or a plain. Every number makes another one. Then raise, smooth, erode, paint and plant with brushes."],
-  ["Materials that fit together", "49 of them, from oak and granite to rusted metal. The grain of wood lines up between objects that touch, without you doing anything."],
-  ["Light and weather", "Sun and sky for every hour, volumetric clouds, light that bounces off things, rain-wet ground. Shadows can be switched off for each object."],
+  ["A character from the first minute", "A crash-test dummy that walks, runs, jumps, falls and swims. Its movements are worked out from its real speed, so its feet don’t slide. Put your own model in its place whenever you like."],
+  ["The camera is yours to set", "The wheel zooms from far away into the eyes, and holding the right mouse button looks around. Change the button, the distances and the speed in the editor or from a script."],
+  ["Water you can choose", "From a simple animated surface to physically simulated waves, with foam, reflections and clear shallows. It presses on every wet part of a body: wood tilts and rolls, waves carry things along, and hard hits throw drops."],
+  ["Landscapes in one click", "Hills, mountains, an island, a canyon, dunes, a river valley or a plain. Every number makes another one. Then raise, smooth, erode, paint and plant with brushes. Stones, twigs and fallen leaves lie there as real objects."],
+  ["Materials that fit together", "49 of them, from oak and granite to rusted metal, many made from scans of the real thing. The grain of wood lines up between objects that touch, without you doing anything."],
+  ["Light and weather", "Sun and sky for every hour, volumetric clouds that drift and change, light that bounces off things, rain-wet ground. Shadows can be switched off for each object."],
   ["Screens for your game", "Place texts, buttons and bars where you want them, right on top of the picture, and connect them to values in your game."],
   ["C++ you can read", "Scripts are short C++ files. The compiler comes with the installer, and mistakes are explained in plain words with the line they are in."],
   ["Made to be found", "Press Ctrl and K and type what you want to do. Everything can be undone, and the history shows each step by its name."],
@@ -22,6 +24,7 @@ const LIMITS: [string, string][] = [
   ["Its speed isn’t measured yet", "We tested it with a graphics driver that runs on the processor, not on a range of graphics cards. So we name no frame rate and no minimum PC. If it is slow, choose a lower quality with the gauge at the top right."],
   ["Windows will probably warn you", "The installer isn’t signed yet. Compare its fingerprint with the one next to the download if you want to be sure that it is ours."],
   ["The first Play takes longer", "The first time a script runs, the C++ compiler prepares itself. That can take a minute or more."],
+  ["A crash we couldn’t find", "Someone saw 0.1.0 close when pressing Play. We couldn’t make it happen. Errors in a game now stop only the game, and details are kept in the file InnerRock-error.txt in the temporary folder of Windows. Please send us what it says."],
   ["Some parts are barely tested", "Controllers, sounds and imported 3D models are in this version, but we haven’t tried them widely."],
   ["It doesn’t update itself", "New versions appear here and in our news. Installing one over the old one leaves your projects alone."],
   ["There is no manual", "The editor has a help page, and the header file InnerRock.h explains what scripts can use. The editor speaks English only."],
@@ -29,17 +32,19 @@ const LIMITS: [string, string][] = [
 ];
 const NUMBER: [string, string, string][] = [
   ["0", "Not finished", "While the first number is a zero, anything may still change, also things that worked yesterday. Keep copies of your projects."],
-  ["1", "First version", "The first one anyone can open. Good for trying the engine and starting something with it."],
+  ["2", "Second version", "It counts up when something new comes in. The second one brought the character, the camera and new water physics."],
   ["0", "No corrections yet", "The last number counts them. Tell us what goes wrong, and it will become a one."],
 ];
 const picture = (name: string, alt: string, text: string, width = 1280, height = 720) => ({ src: `/images/blackstone/innerrock-${name}.webp`, alt, text, width, height });
 const SEEN = [
-  picture("valley", "A forest in a valley between rocky mountains", "A generated landscape with its trees and rocks."),
+  picture("river", "The dummy standing at a river in front of a forest", "The River valley example. The river is simulated and flows by itself."),
+  picture("splash", "The dummy falling into a pool with floating wood and a ball", "The Water lab example, just after a jump.", 1280, 720),
+  picture("swim", "The dummy swimming in a green river", "What is under water stays visible, depending on how clear it is."),
   picture("wood", "A dark wooden table in front of a wall of light wooden boards", "Wood: the grain runs on from board to board.", 960, 540),
 ];
 
 export default async function InnerRock() {
-  const file = (await installerFacts({ version: engine.version, date: "2026-12-28", notes: [], installer: { url: engine.download, platform: "Windows" } }))!;
+  const file = (await installerFacts({ version: engine.version, date: "2026-12-29", notes: [], installer: { url: engine.download, platform: "Windows" } }))!;
   return (
     <>
       <div className="shell grid items-end gap-x-16 gap-y-10 pt-16 pb-16 md:pt-28 md:pb-24 lg:grid-cols-[1fr_auto]">
@@ -51,14 +56,14 @@ export default async function InnerRock() {
         <Core className="size-36 md:size-60" />
       </div>
 
-      <figure className="shell pb-20 md:pb-28"><Image src="/images/blackstone/innerrock-editor.webp" priority alt="The InnerRock editor: the list of objects on the left, a beach with floating crates in the middle, sun and weather on the right, materials below" width={1440} height={834} sizes="94vw" className="h-auto w-full" /><figcaption className="mt-3 text-(--slate)">The editor with the Island example, one of the projects you can start from.</figcaption></figure>
+      <figure className="shell pb-20 md:pb-28"><Image src="/images/blackstone/innerrock-editor-2.webp" priority alt="The InnerRock editor: the list of objects on the left, a beach with floating crates in the middle, the settings of the player and its camera on the right, materials below" width={1440} height={860} sizes="94vw" className="h-auto w-full" /><figcaption className="mt-3 text-(--slate)">The editor with the Island example, one of the projects you can start from.</figcaption></figure>
 
       <section className="bg-(--chalk)">
         <div className="shell py-20 md:py-32">
           <h2 className={`${H2} max-w-[18ch]`}>What it can do today</h2>
           <ul className="mt-12 grid gap-x-16 gap-y-12 md:grid-cols-2">{DOES.map(([n, x]) => <li key={n}><h3 className="text-[clamp(1.5rem,2.4vw,2.1rem)] leading-tight font-bold tracking-[-0.04em]">{n}</h3><p className="mt-3 max-w-[50ch] text-lg text-(--slate)">{x}</p></li>)}</ul>
           <div className="mt-20 grid gap-x-6 gap-y-10 md:grid-cols-2">{SEEN.map((s) => <figure key={s.src}><Image src={s.src} alt={s.alt} width={s.width} height={s.height} sizes="(min-width: 768px) 46vw, 94vw" className="h-auto w-full" /><figcaption className="mt-3 text-(--slate)">{s.text}</figcaption></figure>)}</div>
-          <p className="mt-8 text-(--slate)">All pictures on this page were made by InnerRock.</p>
+          <p className="mt-8 max-w-[70ch] text-(--slate)">All pictures on this page were made by InnerRock. Its scans of bark, rock, ground and leaves come from Poly Haven and ambientCG, whose authors gave them to everyone (CC0).</p>
         </div>
       </section>
 

@@ -4,10 +4,10 @@ import type { Article } from "./types";
 export const engine = {
   name: "InnerRock Engine",
   short: "InnerRock",
-  version: "0.2.0",
+  version: "0.3.0",
   state: "Early Access",
   /** The installer in public/files. */
-  download: "/files/InnerRock-Engine-0.2.0-setup.exe",
+  download: "/files/InnerRock-Engine-0.3.0-setup.exe",
   summary: "A game engine for Windows: the software underneath a game that draws it, moves it, plays its sound and reads what the player does.",
 };
 
@@ -22,6 +22,16 @@ export const layers: { id: string; name: string; short: string; job: string; par
 ];
 
 export const blackstoneNews: Article[] = [
+  {
+    slug: "innerrock-engine-0-3-0",
+    title: "InnerRock Engine 0.3.0: a real shore, deeper ground, greener grass and new clouds",
+    date: "2026-12-29",
+    category: "Release",
+    summary: "Waves break and run up the beach, the forest floor has depth, rock has cracks, grass is green and full, and clouds build towers.",
+    image: "/images/blackstone/innerrock-shore.webp",
+    imageAlt: "A crash-test dummy on a sandy beach with a foaming shoreline, green grass, a cliff and white clouds, a picture from InnerRock Engine",
+    body: "",
+  },
   {
     slug: "innerrock-engine-0-2-0",
     title: "InnerRock Engine 0.2.0: a character, a real game camera and new water physics",
@@ -54,6 +64,13 @@ export const blackstoneNews: Article[] = [
   },
 ];
 export const newsText: Record<string, string[]> = {
+  "innerrock-engine-0-3-0": [
+    "Version 0.3.0 is about how the world looks. Install it over the old one; your projects stay where they are.",
+    "The place where water meets land is new. Waves rise as they come closer, break, run up the sand and draw back. They leave lines of foam and a dark, wet strip that mirrors the sky. Things that float, and people who swim, feel these waves too. New islands get gentle beaches instead of steep banks.",
+    "The ground is no longer flat. Up close, leaves, stones and clods cover and shade each other, and the forest floor looks like fallen leaves. Rock has cracks, lichen and darker crevices. Grass is greener and fuller, with seed heads and small flowers.",
+    "Clouds have a flat foot and tops that swell into towers, and they keep changing while they drift. The sun is stronger, it is darker under trees, and leaves let light through. False shadows on steep slopes are gone.",
+    "We still haven’t measured the speed on real graphics cards. If it is slow on your PC, choose a lower quality with the gauge at the top right, and tell us which graphics card you have.",
+  ],
   "innerrock-engine-0-2-0": [
     "Version 0.2.0 answers the first complaints about 0.1.0. Install it over the old one; your projects stay where they are.",
     "Players now have a body: a crash-test dummy with joints. Its steps are worked out from its real speed, so its feet stay where they stand, also on slopes. The mouse wheel moves the camera from far away all the way into its eyes, and you look around while you hold the right mouse button. Which button, how far and how fast is up to the developer, in the editor or from a script.",

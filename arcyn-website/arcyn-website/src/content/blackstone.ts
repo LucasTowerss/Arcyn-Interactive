@@ -4,10 +4,10 @@ import type { Article } from "./types";
 export const engine = {
   name: "InnerRock Engine",
   short: "InnerRock",
-  version: "0.4.0",
+  version: "0.5.0",
   state: "Early Access",
   /** The installer in public/files. */
-  download: "/files/InnerRock-Engine-0.4.0-setup.exe",
+  download: "/files/InnerRock-Engine-0.5.0-setup.exe",
   summary: "A game engine for Windows: the software underneath a game that draws it, moves it, plays its sound and reads what the player does.",
 };
 
@@ -22,6 +22,16 @@ export const layers: { id: string; name: string; short: string; job: string; par
 ];
 
 export const blackstoneNews: Article[] = [
+  {
+    slug: "innerrock-engine-0-5-0",
+    title: "InnerRock Engine 0.5.0: a more human character, bark with depth, better foam and a sharper picture",
+    date: "2026-12-29",
+    category: "Release",
+    summary: "New proportions and movements, swimming included. Bark you can look into, white water that rolls with the wave, rivers that flow, and footprints in the sand.",
+    image: "/images/blackstone/innerrock-surf-2.webp",
+    imageAlt: "A wave of white foam rolling over clear green water towards a beach, wooden crates floating behind it, a picture from InnerRock Engine",
+    body: "",
+  },
   {
     slug: "innerrock-engine-0-4-0",
     title: "InnerRock Engine 0.4.0: water that looks like water",
@@ -74,6 +84,13 @@ export const blackstoneNews: Article[] = [
   },
 ];
 export const newsText: Record<string, string[]> = {
+  "innerrock-engine-0-5-0": [
+    "Version 0.5.0 answers what we were told about 0.4.0. Install it over the old one; your projects stay where they are.",
+    "The character has human proportions and new movements. Its heel touches the ground first, the foot rolls over the ball, hips and shoulders turn against each other. In the water it swims a crawl, dives with a breaststroke and treads water when it stays in place.",
+    "The bark of trees has furrows with shadows in them. Twigs nearby are no flat sheets any more, so single leaves can be told apart. The whole picture is sharper, also at the lower quality levels. Shadows are crisp where things touch and get softer further away.",
+    "Foam on breaking waves is now a heap of bubbles that rolls along with the wave. The water below it turns milky, and spray flies off the crest. In rivers everything on the surface drifts with the current, and trees no longer stand in the water. Sand is loose and keeps footprints until a wave washes them away.",
+    "In our comparison with 0.4.0, the new version took 2 to 13 percent more time per picture at the two lower quality levels, depending on the view. That was measured with a graphics driver that runs on the processor. We still haven’t measured the speed on real graphics cards. If it is slow, choose a lower quality with the gauge at the top right.",
+  ],
   "innerrock-engine-0-4-0": [
     "Version 0.4.0 has one subject: water. Install it over the old one; your projects stay where they are.",
     "The old water looked like plastic because its small ripples were too flat. They are now as steep as oceanographers measured them, and gusts of wind pass over the surface as darker patches. The sun is mirrored by thousands of small facets, so it glitters into the distance.",

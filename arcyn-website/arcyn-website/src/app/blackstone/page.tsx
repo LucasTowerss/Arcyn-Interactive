@@ -9,7 +9,7 @@ import { site } from "@/config/site";
 import { blackstoneNews, engine } from "@/content/blackstone";
 import { formatDate } from "@/lib/format";
 
-export const metadata = pageOf("BlackStone Mechanics", "BlackStone Mechanics develops game engines. Its first one, InnerRock Engine 0.4.0, is out in Early Access for Windows. A subsidiary of LuTore Corp.", "/");
+export const metadata = pageOf("BlackStone Mechanics", "BlackStone Mechanics develops game engines. Its first one, InnerRock Engine 0.5.0, is out in Early Access for Windows. A subsidiary of LuTore Corp.", "/");
 
 const WAYS: [string, string][] = [
   ["Built from below", "What carries the rest comes first. A beautiful light on a weak foundation has to be built twice."],

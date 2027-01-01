@@ -4,10 +4,10 @@ import type { Article } from "./types";
 export const engine = {
   name: "InnerRock Engine",
   short: "InnerRock",
-  version: "0.5.0",
+  version: "0.6.0",
   state: "Early Access",
   /** The installer in public/files. */
-  download: "/files/InnerRock-Engine-0.5.0-setup.exe",
+  download: "/files/InnerRock-Engine-0.6.0-setup.exe",
   summary: "A game engine for Windows: the software underneath a game that draws it, moves it, plays its sound and reads what the player does.",
 };
 
@@ -22,6 +22,16 @@ export const layers: { id: string; name: string; short: string; job: string; par
 ];
 
 export const blackstoneNews: Article[] = [
+  {
+    slug: "innerrock-engine-0-6-0",
+    title: "InnerRock Engine 0.6.0: trees that stay sharp in the distance, and a character that moves like a person",
+    date: "2026-12-31",
+    category: "Release",
+    summary: "Trees a little further away are no longer grainy and blurred. The character has a new body and moves with recordings of real people.",
+    image: "/images/blackstone/innerrock-sprint-wide.webp",
+    imageAlt: "A crash-test dummy in the middle of a long stride, running from grass onto fallen leaves between trees, a picture from InnerRock Engine",
+    body: "",
+  },
   {
     slug: "innerrock-engine-0-5-0",
     title: "InnerRock Engine 0.5.0: a more human character, bark with depth, better foam and a sharper picture",
@@ -84,6 +94,15 @@ export const blackstoneNews: Article[] = [
   },
 ];
 export const newsText: Record<string, string[]> = {
+  "innerrock-engine-0-6-0": [
+    "Version 0.6.0 is about trees and the character. Install it over the old one; your projects stay where they are.",
+    "Trees a little further away looked grainy and blurred, most of all while the camera turned. They had lost most of their twigs too early, and the edges of their leaves flickered. Now they keep their twigs and needles much longer, the change to simpler trees happens in small steps, and the edges stay calm.",
+    "The character has a new body. It is one closed figure that bends at shoulders, elbows, hips and knees, with a face, real hands and shoes. Before, it was put together from separate pieces.",
+    "Standing, walking, running, sprinting and jumping now come from recordings of real people, fitted to the speed of your character. Its feet still stay where they stand. Swimming is calculated, as before.",
+    "We also repaired the view while swimming. When the camera was right at the surface, the lower part of the picture could turn grey.",
+    "In our comparison with 0.5.0, the new version took about as long per picture on Medium and 3 to 5 percent longer on High. That was one view, measured with a graphics driver that runs on the processor. We still haven’t measured the speed on real graphics cards. If it is slow, choose a lower quality with the gauge at the top right.",
+    "The movements are made from data obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.",
+  ],
   "innerrock-engine-0-5-0": [
     "Version 0.5.0 answers what we were told about 0.4.0. Install it over the old one; your projects stay where they are.",
     "The character has human proportions and new movements. Its heel touches the ground first, the foot rolls over the ball, hips and shoulders turn against each other. In the water it swims a crawl, dives with a breaststroke and treads water when it stays in place.",

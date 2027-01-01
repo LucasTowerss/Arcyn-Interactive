@@ -6,10 +6,10 @@ import { engine } from "@/content/blackstone";
 import { formatSize } from "@/lib/format";
 import { installerFacts } from "@/lib/installers";
 
-export const metadata = pageOf("InnerRock Engine 0.5.0", "InnerRock is a game engine for Windows by BlackStone Mechanics. Download the Early Access version 0.5.0, see what it can do, and read what it can’t do yet.", "/innerrock");
+export const metadata = pageOf("InnerRock Engine 0.6.0", "InnerRock is a game engine for Windows by BlackStone Mechanics. Download the Early Access version 0.6.0, see what it can do, and read what it can’t do yet.", "/innerrock");
 
 const DOES: [string, string][] = [
-  ["A character from the first minute", "A crash-test dummy with human proportions that walks, runs, jumps, falls and swims, with a crawl, a breaststroke and treading water. Its movements are worked out from its real speed, so its feet don’t slide. It leaves footprints in sand. Put your own model in its place whenever you like."],
+  ["A character from the first minute", "A crash-test dummy with a body that bends like one. It walks, runs, sprints and jumps with movements recorded from people, fitted to its real speed, so its feet don’t slide. It also swims, dives and treads water. It leaves footprints in sand. Put your own model in its place whenever you like."],
   ["The camera is yours to set", "The wheel zooms from far away into the eyes, and holding the right mouse button looks around. Change the button, the distances and the speed in the editor or from a script."],
   ["Water you can choose", "From a simple animated surface to physically simulated waves, with foam, reflections and clear shallows. Waves break at the shore, the sun glitters on wind ripples, and light dances on the sea floor. Water presses on every wet part of a body: wood tilts and rolls, waves carry things along, and hard hits throw drops."],
   ["Landscapes in one click", "Hills, mountains, an island, a canyon, dunes, a river valley or a plain. Every number makes another one. Then raise, smooth, erode, paint and plant with brushes. Up close the ground has real depth, and stones, twigs and fallen leaves lie on it as objects."],
@@ -32,23 +32,25 @@ const LIMITS: [string, string][] = [
 ];
 const NUMBER: [string, string, string][] = [
   ["0", "Not finished", "While the first number is a zero, anything may still change, also things that worked yesterday. Keep copies of your projects."],
-  ["5", "Fifth version", "It counts up when something new comes in. The fifth one brought a new character, bark with depth and better foam."],
+  ["6", "Sixth version", "It counts up when something new comes in. The sixth one brought a new body, recorded movements and sharper trees in the distance."],
   ["0", "No corrections yet", "The last number counts them. Tell us what goes wrong, and it will become a one."],
 ];
 const picture = (name: string, alt: string, text: string, width = 1280, height = 720) => ({ src: `/images/blackstone/innerrock-${name}.webp`, alt, text, width, height });
 const SEEN = [
   picture("surf-2", "A wave of white foam rolling over clear green water towards a beach, crates floating behind it", "The Island example. White water rolls to the shore."),
-  picture("steps", "The dummy walking along a beach, footprints behind it", "Loose sand keeps footprints until a wave washes them away."),
+  picture("sprint", "The dummy in the middle of a long stride, running from grass onto fallen leaves between trees", "The character sprints, with movements recorded from people."),
+  picture("shore-2", "The dummy walking through high grass above a beach, crates floating in the waves behind it", "A walk above the beach in the Island example."),
   picture("bark", "A thick tree trunk with deep furrows in its bark, sunlight falling on it", "Bark has real furrows, with shadows in them."),
-  picture("swim-2", "The dummy treading water, seen from below, with light dancing on the sea floor", "Treading water, seen from below."),
+  picture("crawl", "The dummy swimming a crawl, seen from below the surface, with rays of sunlight in the water", "A crawl, seen from below."),
+  picture("portrait", "The dummy close up in front of a valley with pines and leafy trees", "Trees keep their twigs and needles in the distance."),
   picture("river-2", "A wide river between green banks with trees", "The River valley example."),
   picture("evening-2", "The low sun glittering on the sea, a green wave with light shining through its crest", "The evening sun shines through the crest of a wave."),
-  picture("forest-2", "The dummy between birches and oaks on a slope covered with leaves, a river behind the trees", "The forest in the River valley example."),
+  picture("forest-3", "The dummy between birches, oaks and pines on a slope covered with leaves, a river behind the trees", "The forest in the River valley example."),
   picture("wood", "A dark wooden table in front of a wall of light wooden boards", "Wood: the grain runs on from board to board.", 960, 540),
 ];
 
 export default async function InnerRock() {
-  const file = (await installerFacts({ version: engine.version, date: "2026-12-29", notes: [], installer: { url: engine.download, platform: "Windows" } }))!;
+  const file = (await installerFacts({ version: engine.version, date: "2026-12-31", notes: [], installer: { url: engine.download, platform: "Windows" } }))!;
   return (
     <>
       <div className="shell grid items-end gap-x-16 gap-y-10 pt-16 pb-16 md:pt-28 md:pb-24 lg:grid-cols-[1fr_auto]">
@@ -60,14 +62,14 @@ export default async function InnerRock() {
         <Core className="size-36 md:size-60" />
       </div>
 
-      <figure className="shell pb-20 md:pb-28"><Image src="/images/blackstone/innerrock-editor-5.webp" priority alt="The InnerRock editor: the list of objects on the left, a beach with breaking waves and floating crates in the middle, the settings of the player and its camera on the right, materials below" width={1440} height={860} sizes="94vw" className="h-auto w-full" /><figcaption className="mt-3 text-(--slate)">The editor with the Island example, one of the projects you can start from.</figcaption></figure>
+      <figure className="shell pb-20 md:pb-28"><Image src="/images/blackstone/innerrock-editor-6.webp" priority alt="The InnerRock editor: the list of objects on the left, a beach with breaking waves and floating crates in the middle, the settings of the player and its camera on the right, materials below" width={1440} height={860} sizes="94vw" className="h-auto w-full" /><figcaption className="mt-3 text-(--slate)">The editor with the Island example, one of the projects you can start from.</figcaption></figure>
 
       <section className="bg-(--chalk)">
         <div className="shell py-20 md:py-32">
           <h2 className={`${H2} max-w-[18ch]`}>What it can do today</h2>
           <ul className="mt-12 grid gap-x-16 gap-y-12 md:grid-cols-2">{DOES.map(([n, x]) => <li key={n}><h3 className="text-[clamp(1.5rem,2.4vw,2.1rem)] leading-tight font-bold tracking-[-0.04em]">{n}</h3><p className="mt-3 max-w-[50ch] text-lg text-(--slate)">{x}</p></li>)}</ul>
           <div className="mt-20 grid gap-x-6 gap-y-10 md:grid-cols-2">{SEEN.map((s) => <figure key={s.src}><Image src={s.src} alt={s.alt} width={s.width} height={s.height} sizes="(min-width: 768px) 46vw, 94vw" className="h-auto w-full" /><figcaption className="mt-3 text-(--slate)">{s.text}</figcaption></figure>)}</div>
-          <p className="mt-8 max-w-[70ch] text-(--slate)">All pictures on this page were made by InnerRock. Its scans of bark, rock, ground and leaves come from Poly Haven and ambientCG, whose authors gave them to everyone (CC0).</p>
+          <p className="mt-8 max-w-[70ch] text-(--slate)">All pictures on this page were made by InnerRock. Its scans of bark, rock, ground and leaves come from Poly Haven and ambientCG, whose authors gave them to everyone (CC0). The movements of the character are made from recordings of mocap.cs.cmu.edu, a database created with funding from NSF EIA-0196217.</p>
         </div>
       </section>
 
